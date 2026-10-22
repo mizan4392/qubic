@@ -1,0 +1,39 @@
+import { registerAs } from '@nestjs/config'
+
+/**
+ * Validated application configuration.
+ *
+ * Values are read once at boot and fail fast when a required variable is
+ * missing, so a misconfigured deployment never starts in a broken state.
+ */
+export default registerAs('app', () => {
+  const port = Number.parseInt(process.env.PORT ?? '4000', 10)
+  const nodeEnv = process.env.NODE_ENV ?? 'development'
+  const apiVersion = Number.parseInt(process.env.API_VERSION ?? '1', 10)
+
+  const corsOrigins = (process.env.CORS_ORIGINS ?? '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean)
+
+  if (corsOrigins.length === 0) {
+    throw new Error(
+      'Missing required environment variable: CORS_ORIGINS. ' +
+        'Set it to a comma-separated allowlist of the website and admin origins, ' +
+        'e.g. "https://travel.example.com,https://admin.travel.example.com".',
+    )
+  }
+
+  if (corsOrigins.includes('*')) {
+    throw new Error('CORS_ORIGINS must not contain "*". List the allowed origins explicitly.')
+  }
+
+  return {
+    nodeEnv,
+    port,
+    isProduction: nodeEnv === 'production',
+    apiPrefix: process.env.API_PREFIX ?? 'api',
+    apiVersion,
+    corsOrigins,
+  }
+})

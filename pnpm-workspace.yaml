@@ -1,0 +1,8 @@
+overrides:
+  schema-utils: 4.7.0
+
+onlyBuiltDependencies:
+  - '@swc/core'
+  - esbuild
+  - sharp
+  - unrs-resolver
