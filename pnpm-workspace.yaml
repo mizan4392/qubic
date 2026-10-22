@@ -6,3 +6,5 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - unrs-resolver
+  - '@scarf/scarf'
+  - bcrypt

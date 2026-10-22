@@ -37,3 +37,27 @@ export default registerAs('app', () => {
     corsOrigins,
   }
 })
+
+/**
+ * Validates required environment variables at startup.
+ * Throws if any required variable is missing.
+ */
+export function validateEnv(): void {
+  const required = [
+    'CORS_ORIGINS',
+    'DB_HOST',
+    'DB_PORT',
+    'DB_USERNAME',
+    'DB_PASSWORD',
+    'DB_NAME',
+  ]
+
+  const missing = required.filter((key) => !process.env[key])
+
+  if (missing.length > 0) {
+    throw new Error(
+      `Missing required environment variables: ${missing.join(', ')}. ` +
+        'Please check your .env file.',
+    )
+  }
+}

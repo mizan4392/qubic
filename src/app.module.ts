@@ -1,7 +1,11 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
+import { ConsoleModule } from 'nestjs-console'
 import appConfig from './config/app.config'
+import databaseConfig from './config/database.config'
+import { DatabaseModule } from './database/database.module'
 import { HealthModule } from './health/health.module'
+import { SeedModule } from './database/seeds/seed.module'
 
 @Module({
   imports: [
@@ -9,9 +13,12 @@ import { HealthModule } from './health/health.module'
       isGlobal: true,
       cache: true,
       envFilePath: ['.env.local', '.env'],
-      load: [appConfig],
+      load: [appConfig, databaseConfig],
     }),
+    ConsoleModule,
+    DatabaseModule,
     HealthModule,
+    SeedModule,
   ],
 })
 export class AppModule {}

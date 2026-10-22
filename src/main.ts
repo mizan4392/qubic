@@ -2,11 +2,16 @@ import 'reflect-metadata'
 import { Logger, ValidationPipe } from '@nestjs/common'
 import { ConfigService } from '@nestjs/config'
 import { NestFactory } from '@nestjs/core'
+import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import helmet from 'helmet'
 import { AppModule } from './app.module'
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter'
+import { validateEnv } from './config/app.config'
 
 async function bootstrap(): Promise<void> {
+  // Validate environment early
+  validateEnv()
+
   const app = await NestFactory.create(AppModule, { bufferLogs: false })
   const config = app.get(ConfigService)
 
@@ -14,6 +19,7 @@ async function bootstrap(): Promise<void> {
   const apiPrefix = config.get<string>('app.apiPrefix', 'api')
   const apiVersion = config.get<number>('app.apiVersion', 1)
   const corsOrigins = config.get<string[]>('app.corsOrigins', [])
+  const nodeEnv = config.get<string>('app.nodeEnv', 'development')
 
   app.use(helmet())
 
@@ -39,6 +45,35 @@ async function bootstrap(): Promise<void> {
 
   app.useGlobalFilters(new AllExceptionsFilter())
 
+  // Swagger documentation (only in non-production environments)
+  if (nodeEnv !== 'production') {
+    const swaggerConfig = new DocumentBuilder()
+      .setTitle('Qubic International Travel API')
+      .setDescription('REST API for the public website and admin panel')
+      .setVersion('1.0')
+      .addTag('health', 'Health check endpoints')
+      .addTag('auth', 'Authentication endpoints')
+      .addTag('services', 'Travel services')
+      .addTag('destinations', 'Travel destinations')
+      .addTag('guides', 'Visa guides and articles')
+      .addTag('pages', 'Content pages')
+      .addTag('faqs', 'Frequently asked questions')
+      .addTag('testimonials', 'Customer testimonials')
+      .addTag('settings', 'Site settings')
+      .addTag('inquiries', 'Customer inquiries')
+      .addBearerAuth()
+      .build()
+
+    const document = SwaggerModule.createDocument(app, swaggerConfig)
+    SwaggerModule.setup(`${apiPrefix}/v${apiVersion}/docs`, app, document, {
+      swaggerOptions: {
+        persistAuthorization: true,
+        tagsSorter: 'alpha',
+        operationsSorter: 'alpha',
+      },
+    })
+  }
+
   app.enableShutdownHooks()
 
   await app.listen(port, '0.0.0.0')
@@ -46,6 +81,9 @@ async function bootstrap(): Promise<void> {
   const logger = new Logger('Bootstrap')
   logger.log(`API ready on http://localhost:${port}/${apiPrefix}/v${apiVersion}`)
   logger.log(`Health check: http://localhost:${port}/${apiPrefix}/v${apiVersion}/health`)
+  if (nodeEnv !== 'production') {
+    logger.log(`Swagger docs: http://localhost:${port}/${apiPrefix}/v${apiVersion}/docs`)
+  }
   logger.log(`CORS origins: ${corsOrigins.join(', ')}`)
 }
 
