@@ -6,6 +6,7 @@ import databaseConfig from './config/database.config'
 import { DatabaseModule } from './database/database.module'
 import { HealthModule } from './health/health.module'
 import { SeedModule } from './database/seeds/seed.module'
+import { PublicModule } from './public/public.module'
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { SeedModule } from './database/seeds/seed.module'
     DatabaseModule,
     HealthModule,
     SeedModule,
+    PublicModule,
   ],
 })
 export class AppModule {}
