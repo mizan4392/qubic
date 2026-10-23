@@ -8,6 +8,7 @@ import { HealthModule } from './health/health.module'
 import { SeedModule } from './database/seeds/seed.module'
 import { PublicModule } from './public/public.module'
 import { AuthModule } from './auth/auth.module'
+import { AdminModule } from './admin/admin.module'
 
 @Module({
   imports: [
@@ -23,6 +24,7 @@ import { AuthModule } from './auth/auth.module'
     SeedModule,
     PublicModule,
     AuthModule,
+    AdminModule,
   ],
 })
 export class AppModule {}
