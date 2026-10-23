@@ -6,7 +6,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger'
 import helmet from 'helmet'
 import { AppModule } from './app.module'
 import { AllExceptionsFilter } from './common/filters/all-exceptions.filter'
-import { validateEnv } from './config/app.config'
+import { validateEnv, appConfig } from './config/app.config'
 
 async function bootstrap(): Promise<void> {
   // Validate environment early

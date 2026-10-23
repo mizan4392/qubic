@@ -1,12 +1,13 @@
 import { Module } from '@nestjs/common'
 import { ConfigModule } from '@nestjs/config'
 import { ConsoleModule } from 'nestjs-console'
-import appConfig from './config/app.config'
+import { appConfig, authConfig } from './config/app.config'
 import databaseConfig from './config/database.config'
 import { DatabaseModule } from './database/database.module'
 import { HealthModule } from './health/health.module'
 import { SeedModule } from './database/seeds/seed.module'
 import { PublicModule } from './public/public.module'
+import { AuthModule } from './auth/auth.module'
 
 @Module({
   imports: [
@@ -21,6 +22,7 @@ import { PublicModule } from './public/public.module'
     HealthModule,
     SeedModule,
     PublicModule,
+    AuthModule,
   ],
 })
 export class AppModule {}

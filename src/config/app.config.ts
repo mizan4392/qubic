@@ -6,7 +6,7 @@ import { registerAs } from '@nestjs/config'
  * Values are read once at boot and fail fast when a required variable is
  * missing, so a misconfigured deployment never starts in a broken state.
  */
-export default registerAs('app', () => {
+export const appConfig = registerAs('app', () => {
   const port = Number.parseInt(process.env.PORT ?? '4000', 10)
   const nodeEnv = process.env.NODE_ENV ?? 'development'
   const apiVersion = Number.parseInt(process.env.API_VERSION ?? '1', 10)
@@ -61,3 +61,30 @@ export function validateEnv(): void {
     )
   }
 }
+
+/**
+ * Authentication configuration.
+ */
+export const authConfig = registerAs('auth', () => {
+  const jwtSecret = process.env.AUTH_JWT_SECRET
+  const jwtExpiresIn = process.env.AUTH_JWT_EXPIRES_IN ?? '1h'
+  const cookieName = process.env.AUTH_COOKIE_NAME ?? 'admin_session'
+  const cookieDomain = process.env.AUTH_COOKIE_DOMAIN
+  const adminOrigin = process.env.ADMIN_ORIGIN
+
+  if (!jwtSecret) {
+    throw new Error('Missing required environment variable: AUTH_JWT_SECRET')
+  }
+
+  if (jwtSecret.length < 32) {
+    throw new Error('AUTH_JWT_SECRET must be at least 32 characters long')
+  }
+
+  return {
+    jwtSecret,
+    jwtExpiresIn,
+    cookieName,
+    cookieDomain,
+    adminOrigin,
+  }
+})
