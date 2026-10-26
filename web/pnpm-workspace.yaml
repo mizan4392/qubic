@@ -1,0 +1,5 @@
+onlyBuiltDependencies:
+  - unrs-resolver
+  - esbuild
+  - sharp
+  - '@swc/core'
