@@ -35,6 +35,21 @@ export class Inquiry extends BaseEntity {
   @Column({ type: 'text', nullable: true })
   message!: string | null
 
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  origin!: string | null
+
+  @Column({ type: 'varchar', length: 10, nullable: true })
+  destination!: string | null
+
+  @Column({ type: 'varchar', length: 20, nullable: true, name: 'departure_date' })
+  departureDate!: string | null
+
+  @Column({ type: 'varchar', length: 20, nullable: true, name: 'return_date' })
+  returnDate!: string | null
+
+  @Column({ type: 'varchar', length: 30, nullable: true, name: 'inquiry_type' })
+  inquiryType!: string | null
+
   @Column({
     type: 'enum',
     enum: InquiryStatus,

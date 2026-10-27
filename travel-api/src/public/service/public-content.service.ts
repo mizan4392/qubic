@@ -246,6 +246,11 @@ export class PublicContentService {
     phone?: string | null
     service?: string | null
     message?: string | null
+    origin?: string | null
+    destination?: string | null
+    departureDate?: string | null
+    returnDate?: string | null
+    inquiryType?: string | null
   }): Promise<Inquiry> {
     // Normalize email
     const normalizedEmail = data.email.trim().toLowerCase()
@@ -265,6 +270,11 @@ export class PublicContentService {
       phone: normalizedPhone,
       service: normalizedService,
       message: normalizedMessage,
+      origin: data.origin?.trim().toUpperCase() || null,
+      destination: data.destination?.trim().toUpperCase() || null,
+      departureDate: data.departureDate?.trim() || null,
+      returnDate: data.returnDate?.trim() || null,
+      inquiryType: data.inquiryType?.trim() || null,
       status: InquiryStatus.NEW,
       source: InquirySource.WEBSITE,
     })

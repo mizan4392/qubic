@@ -41,6 +41,44 @@ export class CreateInquiryPublicDto {
   @Length(0, 5000)
   @Transform(({ value }) => value?.trim())
   message?: string | null
+
+  @ApiPropertyOptional({ example: 'JFK' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 10)
+  @Transform(({ value }) => value?.trim().toUpperCase())
+  origin?: string | null
+
+  @ApiPropertyOptional({ example: 'LHR' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 10)
+  @Transform(({ value }) => value?.trim().toUpperCase())
+  destination?: string | null
+
+  @ApiPropertyOptional({ example: '2026-12-01' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Transform(({ value }) => value?.trim())
+  departureDate?: string | null
+
+  @ApiPropertyOptional({ example: '2026-12-15' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Transform(({ value }) => value?.trim())
+  returnDate?: string | null
+
+  @ApiPropertyOptional({ example: 'flight-ticket' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @IsIn(['contact', 'visa-assistance', 'flight-ticket'])
+  @Transform(({ value }) => value?.trim())
+  inquiryType?: string | null
 }
 
 /**
@@ -80,6 +118,36 @@ export class InquiryPublicDto {
   @IsOptional()
   @IsString()
   message?: string | null
+
+  @ApiPropertyOptional({ example: 'JFK' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  origin?: string | null
+
+  @ApiPropertyOptional({ example: 'LHR' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  destination?: string | null
+
+  @ApiPropertyOptional({ example: '2026-12-01' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  departureDate?: string | null
+
+  @ApiPropertyOptional({ example: '2026-12-15' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  returnDate?: string | null
+
+  @ApiPropertyOptional({ example: 'flight-ticket' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  inquiryType?: string | null
 
   @ApiProperty({ example: '2026-10-22T01:04:59.404Z' })
   @Expose()
