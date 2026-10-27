@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
+import { PUBLIC_API } from '@/lib/api/public'
+import type { SiteSettings } from '@/lib/types/api'
 // @ts-ignore
 import '@/styles/globals.css'
 
@@ -78,7 +80,13 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  let settings: SiteSettings | null = null
+  try {
+    settings = await PUBLIC_API.siteSettings()
+  } catch {
+    settings = null
+  }
   return (
     <html lang="en" className={inter.variable}>
       <head>
@@ -94,11 +102,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to main content
         </a>
-        <Header />
+        <Header settings={settings} />
         <main id="main-content" className="flex-1" role="main">
           {children}
         </main>
-        <Footer />
+        <Footer settings={settings} />
       </body>
     </html>
   )
