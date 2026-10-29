@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: GuidePageProps): Promise<Meta
         description: guide.seoDescription || guide.description || undefined,
         images: guide.seoImage ? [guide.seoImage] : undefined,
       },
+      robots: { index: !guide.noindex, follow: true },
     }
   } catch {
     return { title: 'Guide Not Found' }

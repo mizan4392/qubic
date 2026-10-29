@@ -28,6 +28,7 @@ export async function generateMetadata({ params }: DestinationPageProps): Promis
         description: dest.seoDescription || dest.description || undefined,
         images: dest.seoImage ? [dest.seoImage] : undefined,
       },
+      robots: { index: !dest.noindex, follow: true },
     }
   } catch {
     return { title: 'Destination Not Found' }

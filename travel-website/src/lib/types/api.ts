@@ -31,6 +31,7 @@ export interface Service {
   description?: string | null
   icon?: string | null
   order?: number
+  noindex?: boolean
   content: Record<string, unknown>
   seoTitle?: string | null
   seoDescription?: string | null
@@ -48,6 +49,7 @@ export interface Destination {
   imageUrl?: string | null
   price?: string | null
   order?: number
+  noindex?: boolean
   seoTitle?: string | null
   seoDescription?: string | null
   seoImage?: string | null
@@ -66,6 +68,7 @@ export interface GuideArticle {
   steps: string[]
   faqs: Array<{ question: string; answer: string }>
   order?: number
+  noindex?: boolean
   seoTitle?: string | null
   seoDescription?: string | null
   seoImage?: string | null
@@ -80,6 +83,7 @@ export interface ContentPage {
   description?: string | null
   content: Record<string, unknown>
   order?: number
+  noindex?: boolean
   seoTitle?: string | null
   seoDescription?: string | null
   seoImage?: string | null

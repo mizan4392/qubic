@@ -27,6 +27,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
         description: service.seoDescription || service.description || undefined,
         images: service.seoImage ? [service.seoImage] : undefined,
       },
+      robots: { index: !service.noindex, follow: true },
     }
   } catch {
     return { title: 'Service Not Found' }

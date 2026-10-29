@@ -33,6 +33,9 @@ export class Destination extends BaseEntity {
   @Column({ type: 'boolean', default: false })
   published!: boolean
 
+  @Column({ type: 'boolean', default: false })
+  noindex!: boolean
+
   // SEO fields
   @Column({ type: 'varchar', length: 200, nullable: true, name: 'seo_title' })
   seoTitle!: string | null

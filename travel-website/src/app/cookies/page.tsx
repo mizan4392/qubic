@@ -12,6 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     return {
       title: page.seoTitle || page.title,
       description: page.seoDescription || page.description || undefined,
+      robots: { index: !page.noindex, follow: true },
     }
   } catch {
     return { title: 'Cookie Policy' }

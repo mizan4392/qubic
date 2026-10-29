@@ -36,6 +36,9 @@ export class GuideArticle extends BaseEntity {
   @Column({ type: 'boolean', default: false })
   published!: boolean
 
+  @Column({ type: 'boolean', default: false })
+  noindex!: boolean
+
   @Column({ type: 'int', default: 0 })
   order!: number
 

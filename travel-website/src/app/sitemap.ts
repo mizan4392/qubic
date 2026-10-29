@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { PUBLIC_API } from '@/lib/api/public'
 
+export const revalidate = 60
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
   const routes: MetadataRoute.Sitemap = [
@@ -23,16 +25,33 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       PUBLIC_API.pages(1, 100),
     ])
 
-    for (const s of services.items) {
+    const hiddenStaticPaths = new Set<string>()
+    const staticPagePaths: Record<string, string> = {
+      'about-us': '/about',
+      about: '/about',
+      contact: '/contact',
+      'privacy-policy': '/privacy',
+      privacy: '/privacy',
+      'cookie-policy': '/cookies',
+      cookies: '/cookies',
+    }
+    for (const page of pages.items) {
+      const path = staticPagePaths[page.slug]
+      if (page.noindex && path) hiddenStaticPaths.add(`${baseUrl}${path}`)
+    }
+    const retainedRoutes = routes.filter((route) => !hiddenStaticPaths.has(route.url))
+    routes.splice(0, routes.length, ...retainedRoutes)
+
+    for (const s of services.items.filter((item) => !item.noindex)) {
       routes.push({ url: `${baseUrl}/services/${s.slug}`, lastModified: new Date(s.updatedAt || new Date()), changeFrequency: 'weekly', priority: 0.7 })
     }
-    for (const d of destinations.items) {
+    for (const d of destinations.items.filter((item) => !item.noindex)) {
       routes.push({ url: `${baseUrl}/destinations/${d.slug}`, lastModified: new Date(d.updatedAt || new Date()), changeFrequency: 'weekly', priority: 0.7 })
     }
-    for (const g of guides.items) {
+    for (const g of guides.items.filter((item) => !item.noindex)) {
       routes.push({ url: `${baseUrl}/guides/${g.slug}`, lastModified: new Date(g.updatedAt || new Date()), changeFrequency: 'weekly', priority: 0.7 })
     }
-    for (const p of pages.items) {
+    for (const p of pages.items.filter((item) => !item.noindex)) {
       routes.push({ url: `${baseUrl}/${p.slug}`, lastModified: new Date(p.updatedAt || new Date()), changeFrequency: 'monthly', priority: 0.5 })
     }
   } catch {

@@ -47,6 +47,13 @@ export class CreateServiceDto {
   @IsBoolean()
   published?: boolean = false
 
+  @ApiPropertyOptional({ description: 'Exclude this page from search indexing', default: false })
+  @Expose()
+  @IsOptional()
+  @Type(() => Boolean)
+  @IsBoolean()
+  noindex?: boolean = false
+
   @ApiPropertyOptional({ description: 'Flexible content JSON', example: { processingTime: '5-15 business days', price: 'From $50' } })
   @Expose()
   @IsOptional()
@@ -106,6 +113,13 @@ export class UpdateServiceDto {
   @IsBoolean()
   published?: boolean
 
+  @ApiPropertyOptional({ description: 'Exclude this page from search indexing' })
+  @Expose()
+  @IsOptional()
+  @Type(() => Boolean)
+  @IsBoolean()
+  noindex?: boolean
+
   @ApiPropertyOptional({ description: 'Flexible content JSON' })
   @Expose()
   @IsOptional()
@@ -150,6 +164,10 @@ export class ServiceAdminDto {
   @ApiProperty({ example: true })
   @Expose()
   published!: boolean
+
+  @ApiProperty({ example: false })
+  @Expose()
+  noindex!: boolean
 
   @ApiProperty({ example: { processingTime: '5-15 business days', price: 'From $50' } })
   @Expose()

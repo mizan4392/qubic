@@ -132,6 +132,11 @@ export class ServicePublicDto {
   @Min(0)
   order?: number
 
+  @ApiProperty({ example: false })
+  @Expose()
+  @IsBoolean()
+  noindex!: boolean
+
   @ApiProperty({ example: { processingTime: '5-15 business days', validity: 'Up to 90 days', price: 'From $50' } })
   @Expose()
   @IsOptional()
@@ -215,6 +220,11 @@ export class DestinationPublicDto {
   @IsInt()
   @Min(0)
   order?: number
+
+  @ApiProperty({ example: false })
+  @Expose()
+  @IsBoolean()
+  noindex!: boolean
 
   @ApiPropertyOptional({ example: 'Bali Travel Package | Qubic International Travel' })
   @Expose()
@@ -307,6 +317,11 @@ export class GuideArticlePublicDto {
   @Min(0)
   order?: number
 
+  @ApiProperty({ example: false })
+  @Expose()
+  @IsBoolean()
+  noindex!: boolean
+
   @ApiPropertyOptional({ example: 'Schengen Visa Guide | Qubic International Travel' })
   @Expose()
   @IsOptional()
@@ -372,6 +387,11 @@ export class ContentPagePublicDto {
   @IsInt()
   @Min(0)
   order?: number
+
+  @ApiProperty({ example: false })
+  @Expose()
+  @IsBoolean()
+  noindex!: boolean
 
   @ApiPropertyOptional({ example: 'About Qubic International Travel' })
   @Expose()

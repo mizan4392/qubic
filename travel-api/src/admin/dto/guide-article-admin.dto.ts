@@ -66,6 +66,13 @@ export class CreateGuideArticleDto {
   @IsBoolean()
   published?: boolean = false
 
+  @ApiPropertyOptional({ description: 'Exclude this page from search indexing', default: false })
+  @Expose()
+  @IsOptional()
+  @Type(() => Boolean)
+  @IsBoolean()
+  noindex?: boolean = false
+
   @ApiPropertyOptional({ description: 'SEO fields' })
   @Expose()
   @IsOptional()
@@ -142,6 +149,13 @@ export class UpdateGuideArticleDto {
   @IsBoolean()
   published?: boolean
 
+  @ApiPropertyOptional({ description: 'Exclude this page from search indexing' })
+  @Expose()
+  @IsOptional()
+  @Type(() => Boolean)
+  @IsBoolean()
+  noindex?: boolean
+
   @ApiPropertyOptional({ description: 'SEO fields' })
   @Expose()
   @IsOptional()
@@ -194,6 +208,10 @@ export class GuideArticleAdminDto {
   @ApiProperty({ example: true })
   @Expose()
   published!: boolean
+
+  @ApiProperty({ example: false })
+  @Expose()
+  noindex!: boolean
 
   @ApiPropertyOptional({ example: 'Schengen Visa Guide | Qubic International Travel' })
   @Expose()

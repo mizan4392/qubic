@@ -28,6 +28,17 @@ import { UpdateInquiryDto, InquiryAdminDto } from '../dto/inquiry-admin.dto'
 export class AdminContentService {
   private readonly logger = new Logger(AdminContentService.name)
 
+  private flattenSeo<T extends {
+    seo?: {
+      seoTitle?: string | null
+      seoDescription?: string | null
+      seoImage?: string | null
+    }
+  }>(dto: T): Omit<T, 'seo'> & NonNullable<T['seo']> {
+    const { seo, ...fields } = dto
+    return { ...fields, ...seo } as Omit<T, 'seo'> & NonNullable<T['seo']>
+  }
+
   constructor(
     @InjectRepository(Service)
     private readonly serviceRepo: Repository<Service>,
@@ -101,7 +112,7 @@ export class AdminContentService {
 
   async updateSiteSettings(dto: UpdateSiteSettingsDto): Promise<SiteSettings> {
     const settings = await this.siteSettingsRepo.findOne({ where: {} })
-    const data = { ...dto, updatedAt: new Date() }
+    const data = { ...this.flattenSeo(dto), updatedAt: new Date() }
 
     if (settings) {
       await this.siteSettingsRepo.update(settings.id, data)
@@ -163,7 +174,7 @@ export class AdminContentService {
     }
 
     const service = this.serviceRepo.create({
-      ...dto,
+      ...this.flattenSeo(dto),
       slug: dto.slug,
       content: dto.content ?? {},
       published: dto.published ?? false,
@@ -189,7 +200,7 @@ export class AdminContentService {
       }
     }
 
-    await this.serviceRepo.update(id, { ...dto, updatedAt: new Date() } as any)
+    await this.serviceRepo.update(id, { ...this.flattenSeo(dto), updatedAt: new Date() } as any)
     return this.getServiceById(id)
   }
 
@@ -253,7 +264,7 @@ export class AdminContentService {
     }
 
     const destination = this.destinationRepo.create({
-      ...dto,
+      ...this.flattenSeo(dto),
       slug: dto.slug,
       published: dto.published ?? false,
       order: dto.order ?? 0,
@@ -278,7 +289,7 @@ export class AdminContentService {
       }
     }
 
-    await this.destinationRepo.update(id, { ...dto, updatedAt: new Date() })
+    await this.destinationRepo.update(id, { ...this.flattenSeo(dto), updatedAt: new Date() })
     return this.getDestinationById(id)
   }
 
@@ -342,7 +353,7 @@ export class AdminContentService {
     }
 
     const guide = this.guideArticleRepo.create({
-      ...dto,
+      ...this.flattenSeo(dto),
       slug: dto.slug,
       content: dto.content ?? {},
       requirements: dto.requirements ?? [],
@@ -371,7 +382,7 @@ export class AdminContentService {
       }
     }
 
-    await this.guideArticleRepo.update(id, { ...dto, updatedAt: new Date() } as any)
+    await this.guideArticleRepo.update(id, { ...this.flattenSeo(dto), updatedAt: new Date() } as any)
     return this.getGuideArticleById(id)
   }
 
@@ -435,7 +446,7 @@ export class AdminContentService {
     }
 
     const page = this.contentPageRepo.create({
-      ...dto,
+      ...this.flattenSeo(dto),
       slug: dto.slug,
       content: dto.content ?? {},
       published: dto.published ?? false,
@@ -461,7 +472,7 @@ export class AdminContentService {
       }
     }
 
-    await this.contentPageRepo.update(id, { ...dto, updatedAt: new Date() } as any)
+    await this.contentPageRepo.update(id, { ...this.flattenSeo(dto), updatedAt: new Date() } as any)
     return this.getContentPageById(id)
   }
 

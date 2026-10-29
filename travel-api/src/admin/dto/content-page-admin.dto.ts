@@ -42,6 +42,13 @@ export class CreateContentPageDto {
   @IsBoolean()
   published?: boolean = false
 
+  @ApiPropertyOptional({ description: 'Exclude this page from search indexing', default: false })
+  @Expose()
+  @IsOptional()
+  @Type(() => Boolean)
+  @IsBoolean()
+  noindex?: boolean = false
+
   @ApiPropertyOptional({ description: 'SEO fields' })
   @Expose()
   @IsOptional()
@@ -91,6 +98,13 @@ export class UpdateContentPageDto {
   @IsBoolean()
   published?: boolean
 
+  @ApiPropertyOptional({ description: 'Exclude this page from search indexing' })
+  @Expose()
+  @IsOptional()
+  @Type(() => Boolean)
+  @IsBoolean()
+  noindex?: boolean
+
   @ApiPropertyOptional({ description: 'SEO fields' })
   @Expose()
   @IsOptional()
@@ -127,6 +141,10 @@ export class ContentPageAdminDto {
   @ApiProperty({ example: true })
   @Expose()
   published!: boolean
+
+  @ApiProperty({ example: false })
+  @Expose()
+  noindex!: boolean
 
   @ApiPropertyOptional({ example: 'About Qubic International Travel' })
   @Expose()
