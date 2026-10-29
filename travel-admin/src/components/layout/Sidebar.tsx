@@ -11,6 +11,7 @@ import {
   MapPin,
   Menu,
   MessageCircle,
+  Search,
   Settings,
   ShieldCheck,
   Star,
@@ -25,7 +26,8 @@ const adminLinks = [
   { href: "/admin/guides", label: "Guide articles", icon: BookOpen },
   { href: "/admin/faqs", label: "FAQs", icon: MessageCircle },
   { href: "/admin/testimonials", label: "Testimonials", icon: Star },
-  { href: "/admin/content-pages", label: "Content pages", icon: Folder },
+  { href: "/admin/pages", label: "Content pages", icon: Folder },
+  { href: "/admin/seo", label: "SEO review", icon: Search },
   { href: "/admin/settings", label: "Site settings", icon: Settings },
 ];
 
