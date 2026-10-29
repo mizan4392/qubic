@@ -618,7 +618,7 @@ export class AdminContentService {
 
   // ============ INQUIRIES ============
 
-  async getInquiries(pagination: AdminPaginationQueryDto & { status?: string }): Promise<AdminPaginatedResponseDto<InquiryAdminDto>> {
+  async getInquiries(pagination: AdminPaginationQueryDto & { status?: string; inquiryType?: string }): Promise<AdminPaginatedResponseDto<InquiryAdminDto>> {
     const page = pagination.page ?? 1
     const limit = pagination.limit ?? 20
     const sortBy = pagination.sortBy ?? 'createdAt'
@@ -629,12 +629,19 @@ export class AdminContentService {
     if (pagination.status) {
       query.andWhere('inquiry.status = :status', { status: pagination.status })
     }
+    if (pagination.inquiryType) {
+      query.andWhere('inquiry.inquiryType = :inquiryType', { inquiryType: pagination.inquiryType })
+    }
     if (pagination.search) {
-      query.andWhere('(inquiry.name ILIKE :search OR inquiry.email ILIKE :search)', { search: `%${pagination.search}%` })
+      query.andWhere(
+        '(inquiry.name ILIKE :search OR inquiry.email ILIKE :search OR inquiry.phone ILIKE :search OR inquiry.service ILIKE :search OR inquiry.message ILIKE :search)',
+        { search: `%${pagination.search}%` },
+      )
     }
 
+    const sortColumn = pagination.sortBy === 'name' ? 'name' : 'createdAt'
     query
-      .orderBy(`inquiry.${sortBy}`, sortOrder)
+      .orderBy(`inquiry.${sortColumn}`, sortOrder)
       .skip((page - 1) * limit)
       .take(limit)
 
@@ -656,10 +663,9 @@ export class AdminContentService {
       throw new NotFoundException('Inquiry not found')
     }
 
-    const updateData: Partial<Inquiry> = {
-      ...dto,
-      updatedAt: new Date(),
-    }
+    const updateData: Partial<Inquiry> = { updatedAt: new Date() }
+    if (dto.status !== undefined) updateData.status = dto.status
+    if (dto.adminNotes !== undefined) updateData.adminNotes = dto.adminNotes
 
     // Handle status transitions with timestamps
     if (dto.status && dto.status !== inquiry.status) {

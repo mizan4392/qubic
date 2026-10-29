@@ -12,6 +12,7 @@ import type {
   SiteSettingsAdminDto,
   CurrentAdminDto,
   InquiryAdminDto,
+  InquiryStatus,
 } from "@/lib/types/api"
 
 export type { CurrentAdminDto, InquiryAdminDto }
@@ -81,6 +82,7 @@ export const ADMIN_API = {
 
   inquiries: (q: AdminPaginationQuery) =>
     api.get<AdminPaginatedResponse<InquiryAdminDto>>("/admin/inquiries", q),
-  updateInquiry: (id: string, data: unknown) =>
+  getInquiry: (id: string) => api.get<InquiryAdminDto>(`/admin/inquiries/${id}`),
+  updateInquiry: (id: string, data: { status?: InquiryStatus; adminNotes?: string | null }) =>
     api.patch<InquiryAdminDto>(`/admin/inquiries/${id}`, data),
 }

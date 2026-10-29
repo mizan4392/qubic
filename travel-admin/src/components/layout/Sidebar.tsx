@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Folder,
   LayoutDashboard,
+  Mail,
   MapPin,
   Menu,
   MessageCircle,
@@ -27,6 +28,7 @@ const adminLinks = [
   { href: "/admin/faqs", label: "FAQs", icon: MessageCircle },
   { href: "/admin/testimonials", label: "Testimonials", icon: Star },
   { href: "/admin/pages", label: "Content pages", icon: Folder },
+  { href: "/admin/inquiries", label: "Inquiries", icon: Mail },
   { href: "/admin/seo", label: "SEO review", icon: Search },
   { href: "/admin/settings", label: "Site settings", icon: Settings },
 ];

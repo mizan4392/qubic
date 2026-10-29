@@ -5,7 +5,12 @@ export interface AdminPaginationQuery {
   sortOrder?: "ASC" | "DESC"
   search?: string
   published?: boolean
+  status?: InquiryStatus
+  inquiryType?: InquiryType
 }
+
+export type InquiryStatus = "new" | "contacted" | "closed"
+export type InquiryType = "contact" | "visa-assistance" | "flight-ticket"
 
 export interface AdminPaginatedResponse<T> {
   items: T[]
@@ -157,11 +162,18 @@ export interface InquiryAdminDto {
   name: string
   email: string
   phone?: string | null
+  service?: string | null
   message: string
-  inquiryType?: string | null
-  route?: string | null
-  travelDate?: string | null
-  status?: string
+  origin?: string | null
+  destination?: string | null
+  departureDate?: string | null
+  returnDate?: string | null
+  inquiryType?: InquiryType | string | null
+  status: InquiryStatus
+  source?: string
+  adminNotes?: string | null
+  contactedAt?: string | null
+  closedAt?: string | null
   createdAt?: string
   updatedAt?: string
 }

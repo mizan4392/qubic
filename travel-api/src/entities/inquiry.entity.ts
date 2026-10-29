@@ -35,6 +35,9 @@ export class Inquiry extends BaseEntity {
   @Column({ type: 'text', nullable: true })
   message!: string | null
 
+  @Column({ type: 'text', nullable: true, name: 'admin_notes' })
+  adminNotes!: string | null
+
   @Column({ type: 'varchar', length: 10, nullable: true })
   origin!: string | null
 

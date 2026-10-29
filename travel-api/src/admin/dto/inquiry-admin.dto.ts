@@ -10,7 +10,7 @@ export class UpdateInquiryDto {
   @IsIn(Object.values(InquiryStatus))
   status?: InquiryStatus
 
-  @ApiPropertyOptional({ description: 'Internal admin notes', maxLength: 2000 })
+  @ApiPropertyOptional({ description: 'Private internal admin notes', maxLength: 2000 })
   @Expose()
   @IsOptional()
   @IsString()
@@ -38,6 +38,26 @@ export class InquiryAdminDto {
   @ApiPropertyOptional({ example: 'tourist-visa-assistance' })
   @Expose()
   service?: string | null
+
+  @ApiPropertyOptional({ example: 'JFK' })
+  @Expose()
+  origin?: string | null
+
+  @ApiPropertyOptional({ example: 'LHR' })
+  @Expose()
+  destination?: string | null
+
+  @ApiPropertyOptional({ example: '2026-12-01' })
+  @Expose()
+  departureDate?: string | null
+
+  @ApiPropertyOptional({ example: '2026-12-15' })
+  @Expose()
+  returnDate?: string | null
+
+  @ApiPropertyOptional({ example: 'flight-ticket' })
+  @Expose()
+  inquiryType?: string | null
 
   @ApiPropertyOptional({ example: 'I would like to apply for a tourist visa...' })
   @Expose()
@@ -117,6 +137,12 @@ export class AdminPaginationQueryDto {
   @IsOptional()
   @IsIn(Object.values(InquiryStatus))
   status?: InquiryStatus
+
+  @ApiPropertyOptional({ description: 'Filter by inquiry type', enum: ['contact', 'visa-assistance', 'flight-ticket'] })
+  @Expose()
+  @IsOptional()
+  @IsIn(['contact', 'visa-assistance', 'flight-ticket'])
+  inquiryType?: string
 }
 
 export class AdminPaginatedResponseDto<T> {

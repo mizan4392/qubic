@@ -12,7 +12,7 @@ import { CreateContentPageDto, UpdateContentPageDto, ContentPageAdminDto } from 
 import { CreateFaqDto, UpdateFaqDto, FaqAdminDto } from '../dto/faq-admin.dto'
 import { CreateTestimonialDto, UpdateTestimonialDto, TestimonialAdminDto } from '../dto/testimonial-admin.dto'
 import { UpdateSiteSettingsDto, SiteSettingsAdminDto } from '../dto/site-settings-admin.dto'
-import { UpdateInquiryDto, InquiryAdminDto } from '../dto/inquiry-admin.dto'
+import { UpdateInquiryDto, InquiryAdminDto, AdminPaginationQueryDto as InquiryPaginationQueryDto } from '../dto/inquiry-admin.dto'
 
 /**
  * Admin CRUD controller for all content types.
@@ -434,7 +434,7 @@ export class AdminContentController {
   @ApiQuery({ name: 'sortOrder', required: false, enum: ['ASC', 'DESC'], example: 'DESC' })
   @ApiQuery({ name: 'status', required: false, enum: ['new', 'contacted', 'closed'] })
   @ApiQuery({ name: 'search', required: false, type: String })
-  async getInquiries(@Query() pagination: any): Promise<any> {
+  async getInquiries(@Query() pagination: InquiryPaginationQueryDto): Promise<AdminPaginatedResponseDto<InquiryAdminDto>> {
     return this.adminContentService.getInquiries(pagination)
   }
 
@@ -444,7 +444,7 @@ export class AdminContentController {
   @ApiResponse({ status: 200, description: 'Inquiry found' })
   @ApiResponse({ status: 404, description: 'Inquiry not found' })
   @ApiParam({ name: 'id', description: 'Inquiry UUID' })
-  async getInquiryById(@Param('id') id: string): Promise<any> {
+  async getInquiryById(@Param('id') id: string): Promise<InquiryAdminDto> {
     return this.adminContentService.getInquiryById(id)
   }
 
@@ -454,7 +454,7 @@ export class AdminContentController {
   @ApiResponse({ status: 200, description: 'Inquiry updated' })
   @ApiResponse({ status: 404, description: 'Inquiry not found' })
   @ApiParam({ name: 'id', description: 'Inquiry UUID' })
-  async updateInquiry(@Param('id') id: string, @Body() dto: any): Promise<any> {
+  async updateInquiry(@Param('id') id: string, @Body() dto: UpdateInquiryDto): Promise<InquiryAdminDto> {
     return this.adminContentService.updateInquiry(id, dto)
   }
 

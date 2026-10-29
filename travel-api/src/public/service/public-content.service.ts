@@ -9,6 +9,7 @@ import { ContentPage } from '../../entities/content-page.entity'
 import { Faq } from '../../entities/faq.entity'
 import { Testimonial } from '../../entities/testimonial.entity'
 import { Inquiry, InquiryStatus, InquirySource } from '../../entities/inquiry.entity'
+import { InquiryPublicDto } from '../dto/inquiry-public.dto'
 import { PaginationQueryDto, PaginatedResponseDto } from '../dto/pagination.dto'
 
 /**
@@ -251,7 +252,7 @@ export class PublicContentService {
     departureDate?: string | null
     returnDate?: string | null
     inquiryType?: string | null
-  }): Promise<Inquiry> {
+  }): Promise<InquiryPublicDto> {
     // Normalize email
     const normalizedEmail = data.email.trim().toLowerCase()
 
@@ -280,8 +281,21 @@ export class PublicContentService {
     })
 
     const saved = await this.inquiryRepo.save(inquiry)
-    this.logger.log(`New inquiry created: ${saved.id} from ${saved.email}`)
+    this.logger.log(`New inquiry created: ${saved.id}`)
 
-    return saved
+    return {
+      id: saved.id,
+      name: saved.name,
+      email: saved.email,
+      phone: saved.phone,
+      service: saved.service,
+      message: saved.message,
+      origin: saved.origin,
+      destination: saved.destination,
+      departureDate: saved.departureDate,
+      returnDate: saved.returnDate,
+      inquiryType: saved.inquiryType,
+      createdAt: saved.createdAt,
+    }
   }
 }
