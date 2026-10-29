@@ -1,4 +1,4 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -8,19 +8,21 @@ import { EmptyState } from '@/components/states/EmptyState'
 import { ErrorState } from '@/components/states/ErrorState'
 import { PUBLIC_API } from '@/lib/api/public'
 import type { Service } from '@/lib/types/api'
+import { buildStaticMetadata } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = {
-  title: 'Our Services',
-  description: 'Explore our premium travel services including visa assistance, curated destinations, and expert travel guides.',
-}
+export const metadata: Metadata = buildStaticMetadata(
+  'Travel services',
+  'Browse the travel services available on this website.',
+  '/services',
+)
 
 export default async function ServicesPage() {
   let services: Service[] = []
   let error = false
   try {
     const res = await PUBLIC_API.services(1, 100)
-    services = res.items
+    services = res.items.filter((service) => service.published !== false)
   } catch {
     error = true
   }
@@ -33,9 +35,13 @@ export default async function ServicesPage() {
     <div className="section">
       <div className="container">
         <div className="section-header">
-          <Badge variant="primary" className="mb-4">Our Services</Badge>
+          <Badge variant="primary" className="mb-4">
+            Our Services
+          </Badge>
           <h1 className="section-title">What We Offer</h1>
-          <p className="section-subtitle">Professional travel and visa services tailored to your needs.</p>
+          <p className="section-subtitle">
+            Professional travel and visa services tailored to your needs.
+          </p>
         </div>
 
         {services.length === 0 ? (
@@ -50,7 +56,10 @@ export default async function ServicesPage() {
                 <div className="text-3xl mb-4">{service.icon || '✈️'}</div>
                 <h3 className="heading-md mb-2">{service.title}</h3>
                 <p className="body-sm text-surface-600 mb-4">{service.description}</p>
-                <Link href={`/services/${service.slug}`} className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1">
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
+                >
                   Learn more <ArrowRight className="w-4 h-4" />
                 </Link>
               </Card>

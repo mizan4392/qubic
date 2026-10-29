@@ -1,32 +1,28 @@
-import { Metadata } from 'next'
-import { ErrorState } from '@/components/states/ErrorState'
+import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import { ContentPageRenderer } from '@/components/content/ContentPageRenderer'
-import { PUBLIC_API } from '@/lib/api/public'
-import type { ContentPage } from '@/lib/types/api'
+import { getPublicPage } from '@/lib/api/content'
+import { buildContentMetadata } from '@/lib/seo'
+import { buildContentPageStructuredData } from '@/lib/structured-data'
+import { JsonLd } from '@/components/seo/JsonLd'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const page = await PUBLIC_API.pageBySlug('about-us')
-    return {
-      title: page.seoTitle || page.title,
-      description: page.seoDescription || page.description || undefined,
-      robots: { index: !page.noindex, follow: true },
-    }
-  } catch {
-    return { title: 'About Us' }
-  }
+  const page = await getPublicPage('about-us')
+  if (!page || page.published === false) notFound()
+  return buildContentMetadata(page, '/about')
 }
 
 export default async function AboutPage() {
-  let page: ContentPage | null = null
-  try {
-    page = await PUBLIC_API.pageBySlug('about-us')
-  } catch {
-    return <ErrorState title="Unable to load about page" />
-  }
-  if (!page) return <ErrorState title="About page not found" />
+  const page = await getPublicPage('about-us')
+  if (!page || page.published === false) notFound()
+  const structuredData = buildContentPageStructuredData(page, '/about')
 
-  return <ContentPageRenderer page={page} />
+  return (
+    <>
+      <JsonLd data={structuredData} />
+      <ContentPageRenderer page={page} />
+    </>
+  )
 }

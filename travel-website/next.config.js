@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const { getSeoRedirects } = require('./scripts/seo-redirects.cjs')
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -13,6 +15,9 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion'],
+  },
+  async redirects() {
+    return getSeoRedirects(process.env.SEO_SLUG_REDIRECTS)
   },
 }
 

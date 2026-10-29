@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from 'next'
 import { Inter } from 'next/font/google'
 import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
-import { PUBLIC_API } from '@/lib/api/public'
-import type { SiteSettings } from '@/lib/types/api'
+import { getPublicSiteSettings } from '@/lib/api/content'
+import { getSiteUrl } from '@/lib/seo'
+import { buildSiteStructuredData } from '@/lib/structured-data'
+import { JsonLd } from '@/components/seo/JsonLd'
 // @ts-ignore
 import '@/styles/globals.css'
 
@@ -23,70 +25,61 @@ export const viewport: Viewport = {
   maximumScale: 5,
 }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
-  title: {
-    default: 'Qubic International Travel | Your World, Simplified.',
-    template: '%s | Qubic International Travel',
-  },
-  description:
-    'Premium travel services including visa assistance, curated destinations, and expert travel guides. Your world, simplified.',
-  keywords: ['travel', 'visa', 'destinations', 'guides', 'tourism', 'vacation', 'holiday'],
-  authors: [{ name: 'Qubic International Travel' }],
-  creator: 'Qubic International Travel',
-  publisher: 'Qubic International Travel',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getPublicSiteSettings()
+  const siteName = settings?.siteName?.trim()
+  const description =
+    settings?.seoDescription?.trim() ||
+    settings?.tagline?.trim() ||
+    'Travel information and services.'
+
+  return {
+    metadataBase: getSiteUrl(),
+    title: {
+      default: settings?.seoTitle?.trim() || siteName || 'Travel information',
+      template: siteName ? `%s | ${siteName}` : '%s | Travel information',
+    },
+    description,
+    robots: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: '/',
-    siteName: 'Qubic International Travel',
-    title: 'Qubic International Travel | Your World, Simplified.',
-    description:
-      'Premium travel services including visa assistance, curated destinations, and expert travel guides.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Qubic International Travel',
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-video-preview': -1,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
       },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Qubic International Travel',
-    description:
-      'Premium travel services including visa assistance, curated destinations, and expert travel guides.',
-    images: ['/og-image.jpg'],
-    creator: '@qubictravel',
-  },
-
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
-  },
-  manifest: '/site.webmanifest',
+    },
+    openGraph: {
+      type: 'website',
+      url: '/',
+      ...(siteName ? { siteName, title: siteName } : { title: description }),
+      description,
+      images: [
+        {
+          url: '/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: 'Travel information, services, destinations, and guides',
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      images: ['/opengraph-image'],
+    },
+    icons: {
+      ...(settings?.faviconUrl ? { icon: settings.faviconUrl } : {}),
+    },
+    manifest: '/site.webmanifest',
+  }
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  let settings: SiteSettings | null = null
-  try {
-    settings = await PUBLIC_API.siteSettings()
-  } catch {
-    settings = null
-  }
+  const settings = await getPublicSiteSettings()
+  const structuredData = buildSiteStructuredData(settings)
+
   return (
     <html lang="en" className={inter.variable}>
       <head>
@@ -96,6 +89,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
       </head>
       <body className="min-h-screen flex flex-col">
+        {structuredData.length > 0 && <JsonLd data={structuredData} />}
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-brand-600"

@@ -1,13 +1,13 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, CheckCircle } from 'lucide-react'
+import { ArrowRight, CheckCircle } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
-import { ErrorState } from '@/components/states/ErrorState'
-import { PUBLIC_API } from '@/lib/api/public'
-import type { Service } from '@/lib/types/api'
+import { getPublicService } from '@/lib/api/content'
+import { buildContentMetadata } from '@/lib/seo'
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
 
 export const revalidate = 60
 
@@ -17,33 +17,15 @@ interface ServicePageProps {
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug } = await params
-  try {
-    const service = await PUBLIC_API.serviceBySlug(slug)
-    return {
-      title: service.seoTitle || service.title,
-      description: service.seoDescription || service.description || undefined,
-      openGraph: {
-        title: service.seoTitle || service.title,
-        description: service.seoDescription || service.description || undefined,
-        images: service.seoImage ? [service.seoImage] : undefined,
-      },
-      robots: { index: !service.noindex, follow: true },
-    }
-  } catch {
-    return { title: 'Service Not Found' }
-  }
+  const service = await getPublicService(slug)
+  if (!service || service.published === false) notFound()
+  return buildContentMetadata(service, `/services/${encodeURIComponent(service.slug)}`)
 }
 
 export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const { slug } = await params
-  let service: Service | null = null
-  try {
-    service = await PUBLIC_API.serviceBySlug(slug)
-  } catch {
-    return <ErrorState title="Unable to load service" />
-  }
-
-  if (!service) notFound()
+  const service = await getPublicService(slug)
+  if (!service || service.published === false) notFound()
 
   const content = service.content || {}
   const features = Array.isArray(content.features) ? (content.features as string[]) : []
@@ -52,14 +34,26 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
   return (
     <div>
-      <section className="section bg-gradient-to-b from-brand-50 via-white to-surface-50" aria-labelledby="service-title">
+      <section
+        className="section bg-gradient-to-b from-brand-50 via-white to-surface-50"
+        aria-labelledby="service-title"
+      >
         <div className="container">
-          <Link href="/services" className="inline-flex items-center gap-2 text-surface-600 hover:text-brand-600 transition-colors duration-fast mb-8">
-            <ArrowLeft className="w-5 h-5" /> Back to Services
-          </Link>
+          <Breadcrumbs
+            items={[
+              { name: 'Home', path: '/' },
+              { name: 'Services', path: '/services' },
+              { name: service.title, path: `/services/${encodeURIComponent(service.slug)}` },
+            ]}
+          />
           <div className="max-w-4xl mx-auto">
-            <Badge variant="primary" className="mb-4 inline-block">Service</Badge>
-            <h1 id="service-title" className="text-4xl lg:text-5xl font-bold text-surface-950 tracking-tight mb-4">
+            <Badge variant="primary" className="mb-4 inline-block">
+              Service
+            </Badge>
+            <h1
+              id="service-title"
+              className="text-4xl lg:text-5xl font-bold text-surface-950 tracking-tight mb-4"
+            >
               {service.title}
             </h1>
             <p className="text-lg lg:text-xl text-surface-600 mb-8">{service.description}</p>
@@ -111,13 +105,15 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
 
       <section className="section bg-gradient-to-r from-brand-600 via-brand-700 to-brand-800">
         <div className="container text-center">
-          <h2 className="display-md text-white mb-4">Ready to Get Started?</h2>
+          <h2 className="display-md text-white mb-4">Questions about this service?</h2>
           <p className="body-lg text-brand-100 mb-8 max-w-2xl mx-auto">
-            Contact us for a free consultation.
+            Contact us with your question about this service.
           </p>
-          <Link href="/contact"><Button size="lg" variant="secondary">
-            Contact Us <ArrowRight className="w-5 h-5" />
-          </Button></Link>
+          <Link href="/contact">
+            <Button size="lg" variant="secondary">
+              Contact <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

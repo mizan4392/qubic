@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Globe, Shield, Clock, MapPin, Star } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -7,9 +8,43 @@ import { EmptyState } from '@/components/states/EmptyState'
 import { ErrorState } from '@/components/states/ErrorState'
 import { PUBLIC_API } from '@/lib/api/public'
 import { brandConfig } from '@/lib/brand'
+import { getPublicSiteSettings } from '@/lib/api/content'
+import { canonicalUrl } from '@/lib/seo'
 import type { SiteSettings, Service, Destination, Testimonial } from '@/lib/types/api'
 
 export const revalidate = 60
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getPublicSiteSettings()
+  const siteName = settings?.siteName?.trim()
+  const title = settings?.seoTitle?.trim() || siteName || 'Travel information'
+  const description =
+    settings?.seoDescription?.trim() ||
+    settings?.tagline?.trim() ||
+    'Travel information and services.'
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: canonicalUrl('/') },
+    openGraph: {
+      type: 'website',
+      url: canonicalUrl('/'),
+      title,
+      description,
+      images: [
+        {
+          url: '/opengraph-image',
+          width: 1200,
+          height: 630,
+          alt: 'Travel information, services, destinations, and guides',
+        },
+      ],
+      ...(siteName ? { siteName } : {}),
+    },
+    twitter: { card: 'summary_large_image', title, description, images: ['/opengraph-image'] },
+  }
+}
 
 async function loadHomepage() {
   try {
@@ -34,12 +69,15 @@ export default async function HomePage() {
 
   const { settings, servicesRes, destinationsRes, testimonialsRes } = result
 
-  const siteSettings: SiteSettings | null =
-    settings.status === 'fulfilled' ? settings.value : null
+  const siteSettings: SiteSettings | null = settings.status === 'fulfilled' ? settings.value : null
   const services: Service[] =
-    servicesRes.status === 'fulfilled' ? servicesRes.value.items : []
+    servicesRes.status === 'fulfilled'
+      ? servicesRes.value.items.filter((service) => service.published !== false)
+      : []
   const destinations: Destination[] =
-    destinationsRes.status === 'fulfilled' ? destinationsRes.value.items : []
+    destinationsRes.status === 'fulfilled'
+      ? destinationsRes.value.items.filter((destination) => destination.published !== false)
+      : []
   const testimonials: Testimonial[] =
     testimonialsRes.status === 'fulfilled' ? testimonialsRes.value.items : []
 
@@ -52,16 +90,22 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-surface-50">
         <div className="container section">
           <div className="max-w-3xl mx-auto text-center">
-            <Badge variant="primary" className="mb-4">Premium Travel Services</Badge>
+            <Badge variant="primary" className="mb-4">
+              Travel information
+            </Badge>
             <h1 className="display-xl text-surface-950 mb-6">{heroTitle}</h1>
             <p className="body-lg text-surface-600 mb-8">{heroSubtitle}</p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/services"><Button size="lg">
-                Explore Services <ArrowRight className="w-5 h-5" />
-              </Button></Link>
-              <Link href="/contact"><Button size="lg" variant="outline">
-                Get in Touch
-              </Button></Link>
+              <Link href="/services">
+                <Button size="lg">
+                  Explore Services <ArrowRight className="w-5 h-5" />
+                </Button>
+              </Link>
+              <Link href="/contact">
+                <Button size="lg" variant="outline">
+                  Get in Touch
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -71,9 +115,13 @@ export default async function HomePage() {
       <section className="section bg-white">
         <div className="container">
           <div className="section-header">
-            <Badge variant="primary" className="mb-4">Our Services</Badge>
+            <Badge variant="primary" className="mb-4">
+              Our Services
+            </Badge>
             <h2 className="section-title">What We Offer</h2>
-            <p className="section-subtitle">Professional travel and visa services tailored to your needs.</p>
+            <p className="section-subtitle">
+              Professional travel and visa services tailored to your needs.
+            </p>
           </div>
 
           {services.length === 0 ? (
@@ -88,7 +136,10 @@ export default async function HomePage() {
                   <div className="text-3xl mb-4">{service.icon || '✈️'}</div>
                   <h3 className="heading-md mb-2">{service.title}</h3>
                   <p className="body-sm text-surface-600 mb-4">{service.description}</p>
-                  <Link href={`/services/${service.slug}`} className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1">
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
+                  >
                     Learn more <ArrowRight className="w-4 h-4" />
                   </Link>
                 </Card>
@@ -102,7 +153,9 @@ export default async function HomePage() {
       <section className="section bg-surface-50">
         <div className="container">
           <div className="section-header">
-            <Badge variant="accent" className="mb-4">Destinations</Badge>
+            <Badge variant="accent" className="mb-4">
+              Destinations
+            </Badge>
             <h2 className="section-title">Explore the World</h2>
             <p className="section-subtitle">Curated destinations with expert local knowledge.</p>
           </div>
@@ -118,7 +171,11 @@ export default async function HomePage() {
                 <Card key={dest.id} variant="hover" className="overflow-hidden">
                   <div className="aspect-video bg-surface-200 relative">
                     {dest.imageUrl && (
-                      <img src={dest.imageUrl} alt={dest.title} className="w-full h-full object-cover" />
+                      <img
+                        src={dest.imageUrl}
+                        alt={dest.title}
+                        className="w-full h-full object-cover"
+                      />
                     )}
                   </div>
                   <div className="p-6">
@@ -130,7 +187,10 @@ export default async function HomePage() {
                     {dest.price && (
                       <p className="text-brand-600 font-semibold mb-2">{dest.price}</p>
                     )}
-                    <Link href={`/destinations/${dest.slug}`} className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1">
+                    <Link
+                      href={`/destinations/${dest.slug}`}
+                      className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
+                    >
                       View details <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>
@@ -146,7 +206,9 @@ export default async function HomePage() {
         <section className="section bg-white">
           <div className="container">
             <div className="section-header">
-              <Badge variant="success" className="mb-4">Testimonials</Badge>
+              <Badge variant="success" className="mb-4">
+                Testimonials
+              </Badge>
               <h2 className="section-title">What Our Travelers Say</h2>
             </div>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -176,9 +238,11 @@ export default async function HomePage() {
           <p className="body-lg text-brand-100 mb-8 max-w-2xl mx-auto">
             Contact us today for a free consultation and let us help you plan your perfect trip.
           </p>
-          <Link href="/contact"><Button size="lg" variant="secondary">
-            Get Started <ArrowRight className="w-5 h-5" />
-          </Button></Link>
+          <Link href="/contact">
+            <Button size="lg" variant="secondary">
+              Get Started <ArrowRight className="w-5 h-5" />
+            </Button>
+          </Link>
         </div>
       </section>
     </>

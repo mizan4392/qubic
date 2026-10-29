@@ -1,26 +1,21 @@
 // Design tokens and brand configuration
 export const brandConfig = {
-  name: 'Qubic International Travel',
-  tagline: 'Your World, Simplified.',
-  description: 'Premium travel services including visa assistance, curated destinations, and expert travel guides.',
-  
+  name: 'Travel information',
+  tagline: 'Travel information and services.',
+  description: 'Browse published travel information and available services.',
+
   // Social links
-  social: {
-    facebook: 'https://facebook.com/qubictravel',
-    instagram: 'https://instagram.com/qubictravel',
-    twitter: 'https://twitter.com/qubictravel',
-    linkedin: 'https://linkedin.com/company/qubictravel',
-  },
-  
+  social: {},
+
   // Contact info
   contact: {
-    email: 'hello@qubictravel.com',
-    phone: '+1 (555) 123-4567',
-    whatsapp: '+15551234567',
-    address: '123 Travel Street, Suite 100, New York, NY 10001',
-    hours: 'Mon-Fri 9am-6pm EST',
+    email: '',
+    phone: '',
+    whatsapp: '',
+    address: '',
+    hours: '',
   },
-  
+
   // Navigation
   nav: {
     main: [

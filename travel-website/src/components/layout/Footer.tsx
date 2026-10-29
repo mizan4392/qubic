@@ -7,8 +7,8 @@ interface FooterProps {
 }
 
 export function Footer({ settings }: FooterProps) {
-  const email = settings?.email || brandConfig.contact.email
-  const phone = settings?.phone || brandConfig.contact.phone
+  const email = settings?.email?.trim()
+  const phone = settings?.phone?.trim()
   const siteName = settings?.siteName || brandConfig.name
   const tagline = settings?.tagline || brandConfig.tagline
 
@@ -46,8 +46,8 @@ export function Footer({ settings }: FooterProps) {
           </div>
           <div>
             <h4 className="font-semibold mb-4">Contact</h4>
-            <p className="body-sm text-surface-600">{email}</p>
-            <p className="body-sm text-surface-600">{phone}</p>
+            {email && <p className="body-sm text-surface-600">{email}</p>}
+            {phone && <p className="body-sm text-surface-600">{phone}</p>}
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-surface-200 text-center body-sm text-surface-500">

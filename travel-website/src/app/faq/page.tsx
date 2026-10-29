@@ -1,14 +1,16 @@
-import { Metadata } from 'next'
+import type { Metadata } from 'next'
 import { EmptyState } from '@/components/states/EmptyState'
 import { ErrorState } from '@/components/states/ErrorState'
 import { PUBLIC_API } from '@/lib/api/public'
 import type { Faq } from '@/lib/types/api'
+import { buildStaticMetadata } from '@/lib/seo'
 
 export const revalidate = 60
-export const metadata: Metadata = {
-  title: 'FAQ',
-  description: 'Find answers to frequently asked questions about Qubic International Travel services.',
-}
+export const metadata: Metadata = buildStaticMetadata(
+  'Frequently asked questions',
+  'Answers to questions about the services and information published on this website.',
+  '/faq',
+)
 
 export default async function FAQPage() {
   let faqs: Faq[] = []
@@ -38,10 +40,15 @@ export default async function FAQPage() {
         ) : (
           <div className="max-w-3xl mx-auto space-y-4">
             {faqs.map((faq, i) => (
-              <details key={faq.id} className="bg-white border border-surface-200 rounded-xl p-6 group">
+              <details
+                key={faq.id}
+                className="bg-white border border-surface-200 rounded-xl p-6 group"
+              >
                 <summary className="font-semibold text-surface-900 cursor-pointer list-none flex items-center justify-between">
                   <span>{faq.question}</span>
-                  <span className="text-brand-600 group-open:rotate-180 transition-transform">▼</span>
+                  <span className="text-brand-600 group-open:rotate-180 transition-transform">
+                    ▼
+                  </span>
                 </summary>
                 <p className="mt-4 body text-surface-600">{faq.answer}</p>
               </details>
