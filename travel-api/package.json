@@ -23,11 +23,11 @@
     "test:e2e": "jest --config ./test/jest-e2e.json --runInBand",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
-    "seed:run": "nestjs-command seed:run",
-    "seed:force": "nestjs-command seed:run:force --yes",
+    "seed:run": "ts-node -r tsconfig-paths/register src/console.ts seed run",
+    "seed:force": "ts-node -r tsconfig-paths/register src/console.ts seed run:force",
     "migration:generate": "typeorm migration:create src/database/migrations",
-    "migration:run": "typeorm migration:run -d src/data-source.ts",
-    "migration:revert": "typeorm migration:revert -d src/data-source.ts"
+    "migration:run": "typeorm-ts-node-commonjs migration:run -d src/data-source.ts",
+    "migration:revert": "typeorm-ts-node-commonjs migration:revert -d src/data-source.ts"
   },
   "dependencies": {
     "@nestjs/common": "11.2.7",

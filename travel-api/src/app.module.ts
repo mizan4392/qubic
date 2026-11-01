@@ -16,7 +16,7 @@ import { AdminModule } from './admin/admin.module'
       isGlobal: true,
       cache: true,
       envFilePath: ['.env.local', '.env'],
-      load: [appConfig, databaseConfig],
+      load: [appConfig, authConfig, databaseConfig],
     }),
     ConsoleModule,
     DatabaseModule,

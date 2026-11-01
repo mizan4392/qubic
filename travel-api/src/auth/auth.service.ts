@@ -39,9 +39,11 @@ export class AuthService {
   async validateAdmin(email: string, password: string): Promise<AdminUser> {
     const normalizedEmail = email.trim().toLowerCase()
 
-    const admin = await this.adminUserRepo.findOne({
-      where: { email: normalizedEmail },
-    })
+    const admin = await this.adminUserRepo
+      .createQueryBuilder('admin')
+      .addSelect('admin.passwordHash')
+      .where('admin.email = :email', { email: normalizedEmail })
+      .getOne()
 
     if (!admin) {
       this.logger.warn(`Login attempt for non-existent admin: ${normalizedEmail}`)
@@ -51,6 +53,11 @@ export class AuthService {
     if (!admin.isActive) {
       this.logger.warn(`Login attempt for inactive admin: ${normalizedEmail}`)
       throw new UnauthorizedException('Account is inactive')
+    }
+
+    if (!admin.passwordHash) {
+      this.logger.error(`Admin account has no password hash: ${normalizedEmail}`)
+      throw new UnauthorizedException('Invalid credentials')
     }
 
     const isPasswordValid = await bcrypt.compare(password, admin.passwordHash)

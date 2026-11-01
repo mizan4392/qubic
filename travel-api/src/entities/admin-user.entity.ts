@@ -16,7 +16,7 @@ export class AdminUser extends BaseEntity {
   @Column({ type: 'varchar', length: 255, unique: true })
   email!: string
 
-  @Column({ type: 'varchar', length: 255, select: false })
+  @Column({ type: 'varchar', length: 255, select: false, name: 'password_hash' })
   passwordHash!: string
 
   @Column({ type: 'varchar', length: 100, nullable: true })
@@ -29,7 +29,7 @@ export class AdminUser extends BaseEntity {
   })
   role!: AdminRole
 
-  @Column({ type: 'boolean', default: true })
+  @Column({ type: 'boolean', default: true, name: 'is_active' })
   isActive!: boolean
 
   @Column({ type: 'timestamptz', nullable: true, name: 'last_login_at' })

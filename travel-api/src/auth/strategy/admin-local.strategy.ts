@@ -4,7 +4,7 @@ import { Strategy } from 'passport-local'
 import { InjectRepository } from '@nestjs/typeorm'
 import { Repository } from 'typeorm'
 import * as bcrypt from 'bcrypt'
-import { AdminUser, AdminRole } from '../../entities/admin-user.entity'
+import { AdminUser } from '../../entities/admin-user.entity'
 
 /**
  * Local strategy for admin email/password authentication.
@@ -26,9 +26,11 @@ export class AdminLocalStrategy extends PassportStrategy(Strategy, 'admin-local'
   async validate(email: string, password: string): Promise<AdminUser> {
     const normalizedEmail = email.trim().toLowerCase()
 
-    const admin = await this.adminUserRepo.findOne({
-      where: { email: normalizedEmail },
-    })
+    const admin = await this.adminUserRepo
+      .createQueryBuilder('admin')
+      .addSelect('admin.passwordHash')
+      .where('admin.email = :email', { email: normalizedEmail })
+      .getOne()
 
     if (!admin) {
       throw new UnauthorizedException('Invalid credentials')
@@ -36,6 +38,10 @@ export class AdminLocalStrategy extends PassportStrategy(Strategy, 'admin-local'
 
     if (!admin.isActive) {
       throw new UnauthorizedException('Account is inactive')
+    }
+
+    if (!admin.passwordHash) {
+      throw new UnauthorizedException('Invalid credentials')
     }
 
     const isPasswordValid = await bcrypt.compare(password, admin.passwordHash)

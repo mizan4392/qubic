@@ -1,4 +1,5 @@
 import { registerAs } from '@nestjs/config'
+import type { LogLevel } from 'typeorm'
 
 /**
  * Database configuration.
@@ -8,6 +9,10 @@ import { registerAs } from '@nestjs/config'
  */
 export default registerAs('database', () => {
   const isTest = process.env.NODE_ENV === 'test'
+  const logging: LogLevel[] =
+    process.env.NODE_ENV === 'development'
+      ? ['error', 'warn', 'query']
+      : ['error']
 
   return {
     type: 'postgres' as const,
@@ -19,7 +24,7 @@ export default registerAs('database', () => {
     entities: [__dirname + '/../entities/*.entity{.ts,.js}'],
     migrations: [__dirname + '/../database/migrations/*{.ts,.js}'],
     synchronize: isTest, // Only enable sync in test environment
-    logging: process.env.NODE_ENV === 'development' ? ['error', 'warn', 'query'] : ['error'],
+    logging,
     ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : false,
   }
 })

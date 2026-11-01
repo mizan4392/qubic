@@ -1,5 +1,5 @@
 import { DataSource } from 'typeorm'
-import { ConfigModule, ConfigService } from '@nestjs/config'
+import { ConfigModule } from '@nestjs/config'
 import databaseConfig from './config/database.config'
 import { AdminUser } from './entities/admin-user.entity'
 import { Service } from './entities/service.entity'
@@ -17,8 +17,7 @@ ConfigModule.forRoot({
   load: [databaseConfig],
 })
 
-const configService = new ConfigService()
-const dbConfig = configService.get('database')
+const dbConfig = databaseConfig()
 
 export const AppDataSource = new DataSource({
   ...dbConfig,

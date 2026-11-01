@@ -3,7 +3,7 @@ import { SeedService } from './seed.service'
 
 /**
  * CLI command for database seeding.
- * Usage: pnpm seed:run (or npx nestjs-command seed:run)
+ * Usage: pnpm seed:run
  */
 @Console({
   command: 'seed',
