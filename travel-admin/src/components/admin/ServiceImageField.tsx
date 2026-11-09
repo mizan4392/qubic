@@ -14,6 +14,7 @@ interface ServiceImageFieldProps {
   onImageUrlChange: (value: string | null) => void
   onImageAltChange: (value: string) => void
   onUploadingChange: (value: boolean) => void
+  onPendingUploadChange: (value: boolean) => void
 }
 
 export function ServiceImageField({
@@ -22,6 +23,7 @@ export function ServiceImageField({
   onImageUrlChange,
   onImageAltChange,
   onUploadingChange,
+  onPendingUploadChange,
 }: ServiceImageFieldProps) {
   const [file, setFile] = useState<File | null>(null)
   const [uploading, setUploading] = useState(false)
@@ -45,21 +47,25 @@ export function ServiceImageField({
     setError("")
     if (!selected) {
       setFile(null)
+      onPendingUploadChange(false)
       return
     }
 
     if (!ACCEPTED_TYPES.includes(selected.type)) {
       setFile(null)
+      onPendingUploadChange(false)
       setError("Choose a JPEG, PNG, or WebP image.")
       return
     }
     if (selected.size > MAX_FILE_SIZE) {
       setFile(null)
+      onPendingUploadChange(false)
       setError("Choose an image that is 5 MB or smaller.")
       return
     }
 
     setFile(selected)
+    onPendingUploadChange(true)
   }
 
   async function uploadImage() {
@@ -72,6 +78,7 @@ export function ServiceImageField({
       const result = await ADMIN_API.uploadServiceImage(file)
       onImageUrlChange(result.imageUrl)
       setFile(null)
+      onPendingUploadChange(false)
     } catch (cause) {
       setError(
         cause instanceof Error
@@ -88,6 +95,7 @@ export function ServiceImageField({
     onImageUrlChange(null)
     onImageAltChange("")
     setFile(null)
+    onPendingUploadChange(false)
     setError("")
   }
 
@@ -102,7 +110,7 @@ export function ServiceImageField({
         </h2>
         <p className="mt-1 text-sm leading-5 text-surface-600">
           Upload a JPEG, PNG, or WebP image up to 5 MB. It will appear on the
-          public service cards.
+          public service cards. After upload, save the service to store its URL.
         </p>
       </div>
 
@@ -120,7 +128,10 @@ export function ServiceImageField({
             type="file"
             accept="image/jpeg,image/png,image/webp"
             className="sr-only"
-            onChange={(event) => selectFile(event.currentTarget.files?.[0])}
+            onChange={(event) => {
+              selectFile(event.currentTarget.files?.[0])
+              event.currentTarget.value = ""
+            }}
             aria-describedby="service-image-help service-image-error"
           />
           <p id="service-image-help" className="mt-2 text-xs text-surface-500">

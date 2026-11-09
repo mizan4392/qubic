@@ -26,6 +26,7 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
   const router = useRouter()
   const [saving, setSaving] = useState(false)
   const [uploadingImage, setUploadingImage] = useState(false)
+  const [imageUploadPending, setImageUploadPending] = useState(false)
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle")
   const [saveMessage, setSaveMessage] = useState<string | undefined>()
   const [toast, setToast] = useState<{
@@ -79,6 +80,7 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
       return
     }
     setSlugError(undefined)
+    setSaveMessage(undefined)
 
     setSaving(true)
     setSaveStatus("saving")
@@ -189,6 +191,7 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
             onImageUrlChange={setImageUrl}
             onImageAltChange={setImageAlt}
             onUploadingChange={setUploadingImage}
+            onPendingUploadChange={setImageUploadPending}
           />
 
           <JsonField
@@ -227,11 +230,13 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
         <Button
           type="submit"
           variant="primary"
-          disabled={saving || uploadingImage || saveStatus === "saving"}
+          disabled={saving || uploadingImage || imageUploadPending || saveStatus === "saving"}
           fullWidth
         >
           {uploadingImage
             ? "Uploading image..."
+            : imageUploadPending
+              ? "Upload image to continue"
             : saving
               ? "Saving..."
               : mode === "create"
@@ -248,6 +253,19 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
           Cancel
         </Button>
       </FormActions>
+
+      {saveMessage && (
+        <p
+          role={saveStatus === "error" ? "alert" : "status"}
+          className={
+            saveStatus === "error"
+              ? "text-sm font-medium text-red-700"
+              : "text-sm text-surface-600"
+          }
+        >
+          {saveMessage}
+        </p>
+      )}
 
       {toast && (
         <div className="fixed bottom-4 right-4 z-50">
