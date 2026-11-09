@@ -1,4 +1,5 @@
 import type { Metadata, MetadataRoute } from 'next'
+import { API_CONFIG } from '@/lib/api/client'
 
 export interface SeoContent {
   title: string
@@ -8,6 +9,7 @@ export interface SeoContent {
   seoDescription?: string | null
   seoImage?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   noindex?: boolean
   published?: boolean
   createdAt?: string | null
@@ -91,7 +93,9 @@ function imageUrl(image: string | null | undefined, siteUrl: URL): string | unde
   if (!image?.trim()) return undefined
 
   try {
-    const url = new URL(image, siteUrl)
+    const apiOrigin = new URL(API_CONFIG.baseUrl).origin
+    const baseUrl = image.startsWith('/uploads/') ? apiOrigin : siteUrl
+    const url = new URL(image, baseUrl)
     return ['http:', 'https:'].includes(url.protocol) ? url.toString() : undefined
   } catch {
     return undefined
@@ -129,7 +133,7 @@ export function buildContentMetadata(
       url: canonical,
       title,
       description,
-      images: [{ url: socialImage, alt: content.title }],
+      images: [{ url: socialImage, alt: content.imageAlt || content.title }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [socialImage] },
   }

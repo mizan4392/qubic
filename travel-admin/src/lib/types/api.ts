@@ -26,13 +26,14 @@ export interface AdminSeoFields {
   seoImage?: string | null
 }
 
-
 export interface ServiceAdminDto {
   id: string
   title: string
   slug: string
   description?: string | null
   icon?: string | null
+  imageUrl?: string | null
+  imageAlt?: string | null
   order: number
   published: boolean
   noindex: boolean

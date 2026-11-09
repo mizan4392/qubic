@@ -32,6 +32,20 @@ export class CreateServiceDto {
   @Length(0, 100)
   icon?: string | null
 
+  @ApiPropertyOptional({ description: 'Uploaded service image path', maxLength: 500 })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 500)
+  imageUrl?: string | null
+
+  @ApiPropertyOptional({ description: 'Accessible alternative text for the service image', maxLength: 200 })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 200)
+  imageAlt?: string | null
+
   @ApiPropertyOptional({ description: 'Display order', minimum: 0, default: 0 })
   @Expose()
   @IsOptional()
@@ -98,6 +112,20 @@ export class UpdateServiceDto {
   @Length(0, 100)
   icon?: string | null
 
+  @ApiPropertyOptional({ description: 'Uploaded service image path', maxLength: 500 })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 500)
+  imageUrl?: string | null
+
+  @ApiPropertyOptional({ description: 'Accessible alternative text for the service image', maxLength: 200 })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 200)
+  imageAlt?: string | null
+
   @ApiPropertyOptional({ description: 'Display order', minimum: 0 })
   @Expose()
   @IsOptional()
@@ -156,6 +184,14 @@ export class ServiceAdminDto {
   @ApiPropertyOptional({ example: 'passport' })
   @Expose()
   icon?: string | null
+
+  @ApiPropertyOptional({ example: '/uploads/7f1227e4-19a2-4c60-9de4-a38e84d8203d.webp' })
+  @Expose()
+  imageUrl?: string | null
+
+  @ApiPropertyOptional({ example: 'Travel consultant assisting a customer' })
+  @Expose()
+  imageAlt?: string | null
 
   @ApiProperty({ example: 1 })
   @Expose()

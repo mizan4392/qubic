@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/Badge'
 import { getPublicService } from '@/lib/api/content'
 import { buildContentMetadata } from '@/lib/seo'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { apiAssetUrl } from '@/lib/api/client'
 
 export const revalidate = 60
 
@@ -46,17 +47,33 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               { name: service.title, path: `/services/${encodeURIComponent(service.slug)}` },
             ]}
           />
-          <div className="max-w-4xl mx-auto">
-            <Badge variant="primary" className="mb-4 inline-block">
-              Service
-            </Badge>
-            <h1
-              id="service-title"
-              className="text-4xl lg:text-5xl font-bold text-surface-950 tracking-tight mb-4"
-            >
-              {service.title}
-            </h1>
-            <p className="text-lg lg:text-xl text-surface-600 mb-8">{service.description}</p>
+          <div
+            className={
+              service.imageUrl
+                ? 'grid items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(18rem,0.9fr)]'
+                : 'mx-auto max-w-4xl'
+            }
+          >
+            <div className="max-w-4xl">
+              <Badge variant="primary" className="mb-4 inline-block">
+                Service
+              </Badge>
+              <h1
+                id="service-title"
+                className="mb-4 text-4xl font-bold tracking-tight text-surface-950 lg:text-5xl"
+              >
+                {service.title}
+              </h1>
+              <p className="mb-8 text-lg text-surface-600 lg:text-xl">{service.description}</p>
+            </div>
+            {service.imageUrl && (
+              <img
+                src={apiAssetUrl(service.imageUrl) ?? service.imageUrl}
+                alt={service.imageAlt || service.title}
+                className="aspect-[4/3] w-full rounded-2xl object-cover shadow-md"
+                fetchPriority="high"
+              />
+            )}
           </div>
         </div>
       </section>

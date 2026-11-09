@@ -9,6 +9,7 @@ import { ErrorState } from '@/components/states/ErrorState'
 import { PUBLIC_API } from '@/lib/api/public'
 import type { Service } from '@/lib/types/api'
 import { buildStaticMetadata } from '@/lib/seo'
+import { apiAssetUrl } from '@/lib/api/client'
 
 export const revalidate = 60
 export const metadata: Metadata = buildStaticMetadata(
@@ -52,16 +53,43 @@ export default async function ServicesPage() {
         ) : (
           <div className="grid-auto-fit-md">
             {services.map((service) => (
-              <Card key={service.id} variant="hover" className="p-6">
-                <div className="text-3xl mb-4">{service.icon || '✈️'}</div>
-                <h3 className="heading-md mb-2">{service.title}</h3>
-                <p className="body-sm text-surface-600 mb-4">{service.description}</p>
-                <Link
-                  href={`/services/${service.slug}`}
-                  className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
-                >
-                  Learn more <ArrowRight className="w-4 h-4" />
-                </Link>
+              <Card
+                key={service.id}
+                variant="hover"
+                className={service.imageUrl ? 'overflow-hidden' : 'p-6'}
+              >
+                {service.imageUrl ? (
+                  <>
+                    <img
+                      src={apiAssetUrl(service.imageUrl) ?? service.imageUrl}
+                      alt={service.imageAlt || service.title}
+                      className="aspect-[16/10] w-full object-cover"
+                      loading="lazy"
+                    />
+                    <div className="p-5 sm:p-6">
+                      <h3 className="heading-md mb-2">{service.title}</h3>
+                      <p className="body-sm mb-4 text-surface-600">{service.description}</p>
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+                      >
+                        Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-3xl mb-4">{service.icon || '✈️'}</div>
+                    <h3 className="heading-md mb-2">{service.title}</h3>
+                    <p className="body-sm text-surface-600 mb-4">{service.description}</p>
+                    <Link
+                      href={`/services/${service.slug}`}
+                      className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
+                    >
+                      Learn more <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </>
+                )}
               </Card>
             ))}
           </div>

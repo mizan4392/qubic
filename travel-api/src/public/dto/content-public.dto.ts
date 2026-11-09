@@ -125,6 +125,18 @@ export class ServicePublicDto {
   @IsString()
   icon?: string | null
 
+  @ApiPropertyOptional({ example: '/uploads/7f1227e4-19a2-4c60-9de4-a38e84d8203d.webp' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  imageUrl?: string | null
+
+  @ApiPropertyOptional({ example: 'Travel consultant assisting a customer' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  imageAlt?: string | null
+
   @ApiPropertyOptional({ example: 1 })
   @Expose()
   @IsOptional()

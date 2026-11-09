@@ -30,6 +30,8 @@ export interface Service {
   slug: string
   description?: string | null
   icon?: string | null
+  imageUrl?: string | null
+  imageAlt?: string | null
   order?: number
   noindex?: boolean
   published?: boolean

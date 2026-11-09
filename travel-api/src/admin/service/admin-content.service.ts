@@ -176,6 +176,8 @@ export class AdminContentService {
     const service = this.serviceRepo.create({
       ...this.flattenSeo(dto),
       slug: dto.slug,
+      imageUrl: dto.imageUrl ?? null,
+      imageAlt: dto.imageAlt ?? null,
       content: dto.content ?? {},
       published: dto.published ?? false,
       order: dto.order ?? 0,
@@ -200,7 +202,11 @@ export class AdminContentService {
       }
     }
 
-    await this.serviceRepo.update(id, { ...this.flattenSeo(dto), updatedAt: new Date() } as any)
+    const changes = this.flattenSeo(dto)
+    if (dto.imageUrl !== undefined) changes.imageUrl = dto.imageUrl
+    if (dto.imageAlt !== undefined) changes.imageAlt = dto.imageAlt
+
+    await this.serviceRepo.update(id, { ...changes, updatedAt: new Date() } as any)
     return this.getServiceById(id)
   }
 

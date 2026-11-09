@@ -10,6 +10,7 @@ import { SeoFields } from "../forms/SeoFields"
 import { FeaturedField } from "../forms/FeaturedField"
 import { OrderField } from "../forms/OrderField"
 import { JsonField } from "../forms/JsonField"
+import { ServiceImageField } from "./ServiceImageField"
 import { Toast } from "../ui/Toast"
 import { ADMIN_API } from "@/lib/api/admin"
 import { slugify } from "@/lib/utils"
@@ -24,15 +25,21 @@ interface ServiceFormProps {
 export function ServiceForm({ mode, initial }: ServiceFormProps) {
   const router = useRouter()
   const [saving, setSaving] = useState(false)
+  const [uploadingImage, setUploadingImage] = useState(false)
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle")
   const [saveMessage, setSaveMessage] = useState<string | undefined>()
-  const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null)
+  const [toast, setToast] = useState<{
+    message: string
+    type: "success" | "error"
+  } | null>(null)
 
   const [title, setTitle] = useState(initial?.title ?? "")
   const [slug, setSlug] = useState(initial?.slug ?? "")
   const [autoSlug, setAutoSlug] = useState(!initial)
   const [description, setDescription] = useState(initial?.description ?? "")
   const [icon, setIcon] = useState(initial?.icon ?? "")
+  const [imageUrl, setImageUrl] = useState<string | null>(initial?.imageUrl ?? null)
+  const [imageAlt, setImageAlt] = useState(initial?.imageAlt ?? "")
   const [order, setOrder] = useState(initial?.order ?? 0)
   const [published, setPublished] = useState(initial?.published ?? false)
   const [content, setContent] = useState(initial?.content ?? {})
@@ -66,6 +73,11 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
       setSlugError(err)
       return
     }
+    if (imageUrl && !imageAlt.trim()) {
+      setSaveStatus("error")
+      setSaveMessage("Add a description for the service image before saving.")
+      return
+    }
     setSlugError(undefined)
 
     setSaving(true)
@@ -76,6 +88,8 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
         slug,
         description: description || null,
         icon: icon || null,
+        imageUrl,
+        imageAlt: imageUrl ? imageAlt.trim() : null,
         order,
         published,
         noindex,
@@ -93,7 +107,10 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
 
       setSaveStatus("saved")
       setSaveMessage(mode === "create" ? "Service created." : "Service saved.")
-      setToast({ message: mode === "create" ? "Service created." : "Service saved.", type: "success" })
+      setToast({
+        message: mode === "create" ? "Service created." : "Service saved.",
+        type: "success",
+      })
 
       if (mode === "create") {
         router.push(`/admin/services/${saved.id}/edit`)
@@ -166,6 +183,14 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
             <OrderField value={order} onChange={setOrder} />
           </div>
 
+          <ServiceImageField
+            imageUrl={imageUrl}
+            imageAlt={imageAlt}
+            onImageUrlChange={setImageUrl}
+            onImageAltChange={setImageAlt}
+            onUploadingChange={setUploadingImage}
+          />
+
           <JsonField
             label="Flexible content"
             value={content}
@@ -192,13 +217,26 @@ export function ServiceForm({ mode, initial }: ServiceFormProps) {
           seoTitle: seo.seoTitle,
           seoDescription: seo.seoDescription,
           seoImage: seo.seoImage,
+          imageUrl,
+          imageAlt,
           noindex,
         })}
       />
 
       <FormActions>
-        <Button type="submit" variant="primary" disabled={saving || saveStatus === "saving"} fullWidth>
-          {saving ? "Saving..." : mode === "create" ? "Create service" : "Save changes"}
+        <Button
+          type="submit"
+          variant="primary"
+          disabled={saving || uploadingImage || saveStatus === "saving"}
+          fullWidth
+        >
+          {uploadingImage
+            ? "Uploading image..."
+            : saving
+              ? "Saving..."
+              : mode === "create"
+                ? "Create service"
+                : "Save changes"}
         </Button>
         <Button
           type="button"

@@ -1,10 +1,19 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000/api/v1'
-const REVALIDATE = Number(process.env.NEXT_REVALIDATE_SECONDS || "60")
+const REVALIDATE = Number(process.env.NEXT_REVALIDATE_SECONDS || '60')
 
 export const API_CONFIG = {
   baseUrl: API_BASE_URL,
   revalidate: REVALIDATE,
 } as const
+
+export function apiAssetUrl(path: string | null | undefined): string | null {
+  if (!path) return null
+  try {
+    return new URL(path, new URL(API_CONFIG.baseUrl).origin).toString()
+  } catch {
+    return null
+  }
+}
 
 export class ApiError extends Error {
   constructor(
@@ -17,7 +26,10 @@ export class ApiError extends Error {
   }
 }
 
-async function fetchApi<T>(endpoint: string, options?: { revalidate?: number; tags?: string[] }): Promise<T> {
+async function fetchApi<T>(
+  endpoint: string,
+  options?: { revalidate?: number; tags?: string[] },
+): Promise<T> {
   const url = `${API_CONFIG.baseUrl}${endpoint}`
   try {
     const res = await fetch(url, {
@@ -39,7 +51,10 @@ async function fetchApi<T>(endpoint: string, options?: { revalidate?: number; ta
   }
 }
 
-export async function apiGet<T>(endpoint: string, options?: { revalidate?: number; tags?: string[] }): Promise<T> {
+export async function apiGet<T>(
+  endpoint: string,
+  options?: { revalidate?: number; tags?: string[] },
+): Promise<T> {
   return fetchApi<T>(endpoint, options)
 }
 

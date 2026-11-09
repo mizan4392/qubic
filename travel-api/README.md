@@ -53,6 +53,7 @@ The file is loaded from `.env.local` then `.env`.
 | `API_PREFIX` | no | `api` | Global URL prefix. |
 | `API_VERSION` | no | `1` | URI version segment. |
 | `CORS_ORIGINS` | **yes** | — | Comma-separated allowlist of the website and admin origins. |
+| `UPLOADS_DIR` | no | `uploads` | Local directory for uploaded service images; configure persistent storage before production use. |
 
 ### CORS is an explicit allowlist
 
@@ -111,6 +112,21 @@ Errors from every endpoint use one consistent shape:
   "timestamp": "2026-10-22T01:04:59.404Z"
 }
 ```
+
+### Local service image uploads
+
+Authenticated admins and editors can upload a service image with
+`POST /api/v1/admin/uploads/service-image`, using a multipart field named
+`file`. JPEG, PNG, and WebP files up to 5 MB are accepted. The API stores
+images under `UPLOADS_DIR` (by default, `travel-api/uploads`, independent of
+the shell's current directory) and serves them from the API origin at
+`/uploads/<filename>`. The returned relative URL is saved on the service and
+rendered by the website.
+
+This filesystem storage is intended for local development. Before deploying,
+replace it with persistent object storage or mount a durable volume, and
+configure the public image URL/storage lifecycle accordingly. Ephemeral
+application filesystems can lose uploaded media on restart or redeployment.
 
 ## Deployment assumptions
 

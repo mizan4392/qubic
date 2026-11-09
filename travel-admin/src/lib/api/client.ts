@@ -1,5 +1,15 @@
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:4000/api/v1"
+const API_ORIGIN = new URL(API_BASE_URL).origin
+
+export function apiAssetUrl(path: string | null | undefined): string | null {
+  if (!path) return null
+  try {
+    return new URL(path, API_ORIGIN).toString()
+  } catch {
+    return null
+  }
+}
 
 export class ApiError extends Error {
   constructor(
@@ -15,7 +25,11 @@ export class ApiError extends Error {
 async function request<T>(endpoint: string, init?: RequestInit): Promise<T> {
   const url = `${API_BASE_URL}${endpoint}`
   const headers = new Headers(init?.headers)
-  if (init?.body && !headers.has("Content-Type")) {
+  if (
+    init?.body &&
+    !(typeof FormData !== "undefined" && init.body instanceof FormData) &&
+    !headers.has("Content-Type")
+  ) {
     headers.set("Content-Type", "application/json")
   }
 
@@ -66,6 +80,8 @@ export const api = {
       body: body === undefined ? undefined : JSON.stringify(body),
       ...init,
     }),
+  upload: <T>(endpoint: string, body: FormData) =>
+    request<T>(endpoint, { method: "POST", body }),
   patch: <T>(endpoint: string, body?: unknown, init?: RequestInit) =>
     request<T>(endpoint, {
       method: "PATCH",

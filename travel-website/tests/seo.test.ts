@@ -52,6 +52,22 @@ test('content metadata has unique titles, descriptions, canonicals, and social m
   })
 })
 
+test('uploaded service images use the API origin and the authored image description', () => {
+  const metadata = buildContentMetadata(
+    {
+      title: 'Visa support',
+      slug: 'visa-support',
+      imageUrl: '/uploads/service-image.webp',
+      imageAlt: 'A traveler reviewing visa documents',
+    },
+    '/services/visa-support',
+  )
+  const socialImage = JSON.parse(JSON.stringify(metadata.openGraph)).images[0]
+
+  assert.equal(socialImage.url, 'http://localhost:4000/uploads/service-image.webp')
+  assert.equal(socialImage.alt, 'A traveler reviewing visa documents')
+})
+
 test('noindex and unpublished records receive noindex directives and are excluded from sitemap', () => {
   const visible = { title: 'Visible service', slug: 'visible', published: true }
   const hidden = { title: 'Hidden service', slug: 'hidden', published: true, noindex: true }

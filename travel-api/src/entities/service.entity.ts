@@ -21,6 +21,12 @@ export class Service extends BaseEntity {
   @Column({ type: 'varchar', length: 100, nullable: true })
   icon!: string | null
 
+  @Column({ type: 'varchar', length: 500, nullable: true, name: 'image_url' })
+  imageUrl!: string | null
+
+  @Column({ type: 'varchar', length: 200, nullable: true, name: 'image_alt' })
+  imageAlt!: string | null
+
   @Column({ type: 'int', default: 0 })
   order!: number
 

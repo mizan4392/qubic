@@ -10,6 +10,7 @@ import { Faq } from '../entities/faq.entity'
 import { Testimonial } from '../entities/testimonial.entity'
 import { SiteSettings } from '../entities/site-settings.entity'
 import { Inquiry } from '../entities/inquiry.entity'
+import { LocalImageStorageService } from './service/local-image-storage.service'
 
 /**
  * Admin module for content management.
@@ -29,7 +30,7 @@ import { Inquiry } from '../entities/inquiry.entity'
     ]),
   ],
   controllers: [AdminContentController],
-  providers: [AdminContentService],
+  providers: [AdminContentService, LocalImageStorageService],
   exports: [AdminContentService],
 })
 export class AdminModule {}

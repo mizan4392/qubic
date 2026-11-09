@@ -1,5 +1,6 @@
-import { Controller, Get, Post, Patch, Delete, Param, Query, Body, HttpCode, HttpStatus, UseGuards } from '@nestjs/common'
-import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery, ApiBearerAuth } from '@nestjs/swagger'
+import { Controller, Get, Post, Patch, Delete, Param, Query, Body, HttpCode, HttpStatus, UseGuards, UseInterceptors, UploadedFile } from '@nestjs/common'
+import { FileInterceptor } from '@nestjs/platform-express'
+import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiQuery, ApiBearerAuth, ApiBody, ApiConsumes } from '@nestjs/swagger'
 import { JwtAuthGuard } from '../../auth/guard/jwt-auth.guard'
 import { RolesGuard } from '../../auth/guard/roles.guard'
 import { Roles, AdminRole } from '../../auth/guard/roles.guard'
@@ -13,6 +14,7 @@ import { CreateFaqDto, UpdateFaqDto, FaqAdminDto } from '../dto/faq-admin.dto'
 import { CreateTestimonialDto, UpdateTestimonialDto, TestimonialAdminDto } from '../dto/testimonial-admin.dto'
 import { UpdateSiteSettingsDto, SiteSettingsAdminDto } from '../dto/site-settings-admin.dto'
 import { UpdateInquiryDto, InquiryAdminDto, AdminPaginationQueryDto as InquiryPaginationQueryDto } from '../dto/inquiry-admin.dto'
+import { LocalImageStorageService, UploadedImageFile } from '../service/local-image-storage.service'
 
 /**
  * Admin CRUD controller for all content types.
@@ -23,7 +25,10 @@ import { UpdateInquiryDto, InquiryAdminDto, AdminPaginationQueryDto as InquiryPa
 @UseGuards(JwtAuthGuard, RolesGuard)
 @ApiBearerAuth()
 export class AdminContentController {
-  constructor(private readonly adminContentService: AdminContentService) {}
+  constructor(
+    private readonly adminContentService: AdminContentService,
+    private readonly localImageStorageService: LocalImageStorageService,
+  ) {}
 
   // ============ SITE SETTINGS ============
 
@@ -44,6 +49,17 @@ export class AdminContentController {
   }
 
   // ============ SERVICES ============
+
+  @Post('uploads/service-image')
+  @Roles(AdminRole.ADMIN, AdminRole.EDITOR)
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', required: ['file'], properties: { file: { type: 'string', format: 'binary' } } } })
+  @ApiOperation({ summary: 'Upload a service image (JPEG, PNG, or WebP; up to 5 MB)' })
+  @ApiResponse({ status: 201, description: 'Image uploaded', schema: { example: { imageUrl: '/uploads/image.webp' } } })
+  async uploadServiceImage(@UploadedFile() file: UploadedImageFile | undefined): Promise<{ imageUrl: string }> {
+    return this.localImageStorageService.storeServiceImage(file)
+  }
 
   @Get('services')
   @Roles(AdminRole.ADMIN, AdminRole.EDITOR)
@@ -85,7 +101,7 @@ export class AdminContentController {
   @ApiResponse({ status: 201, description: 'Service created' })
   @ApiResponse({ status: 409, description: 'Slug already exists' })
   @ApiResponse({ status: 400, description: 'Validation error' })
-  async createService(@Body() dto: any): Promise<any> {
+  async createService(@Body() dto: CreateServiceDto): Promise<ServiceAdminDto> {
     return this.adminContentService.createService(dto)
   }
 
@@ -96,7 +112,7 @@ export class AdminContentController {
   @ApiResponse({ status: 404, description: 'Service not found' })
   @ApiResponse({ status: 409, description: 'Slug already exists' })
   @ApiParam({ name: 'id', description: 'Service UUID' })
-  async updateService(@Param('id') id: string, @Body() dto: any): Promise<any> {
+  async updateService(@Param('id') id: string, @Body() dto: UpdateServiceDto): Promise<ServiceAdminDto> {
     return this.adminContentService.updateService(id, dto)
   }
 

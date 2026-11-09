@@ -22,6 +22,14 @@ export const ADMIN_API = {
   login: (data: { email: string; password: string }) =>
     api.post<CurrentAdminDto>("/auth/login", data),
   logout: () => api.post<{ message: string }>("/auth/logout"),
+  uploadServiceImage: (file: File) => {
+    const formData = new FormData()
+    formData.append("file", file)
+    return api.upload<{ imageUrl: string }>(
+      "/admin/uploads/service-image",
+      formData,
+    )
+  },
 
   siteSettings: () => api.get<SiteSettingsAdminDto | null>("/admin/site-settings"),
   updateSiteSettings: (data: Partial<SiteSettingsAdminDto> & { seo?: AdminSeoFields }) =>
