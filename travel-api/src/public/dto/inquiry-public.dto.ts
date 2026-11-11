@@ -32,8 +32,15 @@ export class CreateInquiryPublicDto {
   @Expose()
   @IsOptional()
   @IsString()
-  @Transform(({ value }) => value?.trim())
+  @Transform(({ value, obj }) => value?.trim() || obj.subject?.trim())
   service?: string | null
+
+  @ApiPropertyOptional({ example: 'Visa Help' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Transform(({ value, obj }) => value?.trim() || obj.service?.trim())
+  subject?: string | null
 
   @ApiPropertyOptional({ example: 'I would like to apply for a tourist visa for my family of 4...' })
   @Expose()

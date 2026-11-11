@@ -21,7 +21,13 @@ export function ContactForm() {
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000/api/v1'}/public/inquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.subject,
+          message: formData.message,
+        }),
       })
       if (!res.ok) throw new Error('Failed')
       setStatus('success')
