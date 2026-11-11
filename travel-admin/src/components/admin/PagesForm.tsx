@@ -15,6 +15,7 @@ import { ADMIN_API } from "@/lib/api/admin"
 import { slugify } from "@/lib/utils"
 import { seoWarnings } from "@/lib/seo"
 import type { ContentPageAdminDto } from "@/lib/types/api"
+import { PageSectionsBuilder } from "./PageSectionsBuilder"
 
 interface PagesFormProps {
   mode: "create" | "edit"
@@ -144,12 +145,7 @@ export function PagesForm({ mode, initial }: PagesFormProps) {
 
           <OrderField value={order} onChange={setOrder} />
 
-          <JsonField
-            label="Flexible content"
-            value={content}
-            onChange={setContent}
-            helpText="Optional structured content sections for the page."
-          />
+          <PageSectionsBuilder value={content} onChange={setContent} />
         </div>
       </div>
 

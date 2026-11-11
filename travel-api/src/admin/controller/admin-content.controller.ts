@@ -61,6 +61,17 @@ export class AdminContentController {
     return this.localImageStorageService.storeServiceImage(file)
   }
 
+  @Post('uploads/destination-image')
+  @Roles(AdminRole.ADMIN, AdminRole.EDITOR)
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024 } }))
+  @ApiConsumes('multipart/form-data')
+  @ApiBody({ schema: { type: 'object', required: ['file'], properties: { file: { type: 'string', format: 'binary' } } } })
+  @ApiOperation({ summary: 'Upload a destination image (JPEG, PNG, or WebP; up to 5 MB)' })
+  @ApiResponse({ status: 201, description: 'Image uploaded', schema: { example: { imageUrl: '/uploads/image.webp' } } })
+  async uploadDestinationImage(@UploadedFile() file: UploadedImageFile | undefined): Promise<{ imageUrl: string }> {
+    return this.localImageStorageService.storeServiceImage(file)
+  }
+
   @Get('services')
   @Roles(AdminRole.ADMIN, AdminRole.EDITOR)
   @ApiOperation({ summary: 'Get paginated list of services' })

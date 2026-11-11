@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/Button'
-import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
+import { Card } from '@/components/ui/Card'
 import { EmptyState } from '@/components/states/EmptyState'
-import { ErrorState } from '@/components/states/ErrorState'
 import { PUBLIC_API } from '@/lib/api/public'
 import type { Service } from '@/lib/types/api'
 import { buildStaticMetadata } from '@/lib/seo'
@@ -19,21 +17,12 @@ export const metadata: Metadata = buildStaticMetadata(
 )
 
 export default async function ServicesPage() {
-  let services: Service[] = []
-  let error = false
-  try {
-    const res = await PUBLIC_API.services(1, 100)
-    services = res.items.filter((service) => service.published !== false)
-  } catch {
-    error = true
-  }
-
-  if (error) {
-    return <ErrorState title="Unable to load services" />
-  }
+  const services = await PUBLIC_API.services(1, 100).then((res) =>
+    res.items.filter((service) => service.published !== false)
+  )
 
   return (
-    <div className="section">
+    <section className="section bg-white">
       <div className="container">
         <div className="section-header">
           <Badge variant="primary" className="mb-4">
@@ -48,53 +37,50 @@ export default async function ServicesPage() {
         {services.length === 0 ? (
           <EmptyState
             title="No services available"
-            description="Services will appear here once published by the admin."
+            description="Services will appear here once published."
           />
         ) : (
-          <div className="grid-auto-fit-md">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <Card
+              <Link
                 key={service.id}
-                variant="hover"
-                className={service.imageUrl ? 'overflow-hidden' : 'p-6'}
+                href={`/services/${service.slug}`}
+                className="group block rounded-2xl border border-surface-200 bg-white shadow-sm overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-brand-300 hover:-translate-y-1"
               >
                 {service.imageUrl ? (
-                  <>
+                  <div className="aspect-[16/10] overflow-hidden bg-surface-100">
                     <img
                       src={apiAssetUrl(service.imageUrl) ?? service.imageUrl}
                       alt={service.imageAlt || service.title}
-                      className="aspect-[16/10] w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="p-5 sm:p-6">
-                      <h3 className="heading-md mb-2">{service.title}</h3>
-                      <p className="body-sm mb-4 text-surface-600">{service.description}</p>
-                      <Link
-                        href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
-                      >
-                        Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </>
+                  </div>
                 ) : (
-                  <>
-                    <div className="text-3xl mb-4">{service.icon || '✈️'}</div>
-                    <h3 className="heading-md mb-2">{service.title}</h3>
-                    <p className="body-sm text-surface-600 mb-4">{service.description}</p>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
-                    >
-                      Learn more <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </>
+                  <div
+                    className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-brand-50 to-accent-50 rounded-t-2xl"
+                  >
+                    <span className="text-5xl">
+                      {service.icon || '✈️'}
+                    </span>
+                  </div>
                 )}
-              </Card>
+                <div className="p-5 sm:p-6">
+                  <h3 className="heading-md mb-2 group-hover:text-brand-600 transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="body-sm mb-4 text-surface-600 line-clamp-2">
+                    {service.description}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 group-hover:gap-2 transition-all">
+                    Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
             ))}
           </div>
         )}
       </div>
-    </div>
+    </section>
   )
 }

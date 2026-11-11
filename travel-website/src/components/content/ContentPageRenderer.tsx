@@ -1,5 +1,8 @@
-import { type ReactNode } from 'react'
-import { Card } from '@/components/ui/Card'
+'use client'
+
+import { useState } from 'react'
+import { ChevronDown, Sparkles } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 interface ContentSection {
   type?: string
@@ -20,43 +23,96 @@ export function ContentPageRenderer({ page }: { page: ContentPageData }) {
     ? (content.sections as ContentSection[])
     : []
 
+  // Track which sections are expanded by index
+  const [expandedIndices, setExpandedIndices] = useState<Record<number, boolean>>({
+    0: true, // Expand first section by default
+  })
+
+  const toggleSection = (index: number) => {
+    setExpandedIndices((prev) => ({
+      ...prev,
+      [index]: !prev[index],
+    }))
+  }
+
   return (
-    <div className="section">
+    <div className="section bg-gradient-to-b from-surface-50 via-white to-surface-50">
       <div className="container">
         <div className="max-w-4xl mx-auto">
-          <h1 className="display-lg text-surface-950 mb-6">{page.title}</h1>
-          {page.description && (
-            <p className="body-lg text-surface-600 mb-8">{page.description}</p>
-          )}
+          {/* Header */}
+          <div className="text-center mb-12">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-100 text-brand-700 text-xs font-semibold uppercase tracking-wider mb-4 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5" /> About Qubic
+            </span>
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-surface-950 tracking-tight mb-6">
+              {page.title}
+            </h1>
+            {page.description && (
+              <p className="text-lg sm:text-xl text-surface-600 max-w-2xl mx-auto leading-relaxed">
+                {page.description}
+              </p>
+            )}
+          </div>
 
           {sections.length === 0 ? (
-            <Card variant="padded">
-              <p className="body text-surface-600">Content coming soon.</p>
-            </Card>
+            <div className="rounded-2xl border border-surface-200 bg-white p-8 text-center shadow-sm">
+              <p className="text-surface-600">Content coming soon.</p>
+            </div>
           ) : (
-            <div className="space-y-8">
-              {sections.map((section, i) => (
-                <Card key={i} variant="padded">
-                  {section.title && (
-                    <h2 className="heading-lg mb-4">{section.title}</h2>
-                  )}
-                  {section.content && (
-                    <div className="body text-surface-600 whitespace-pre-wrap">
-                      {section.content}
-                    </div>
-                  )}
-                  {section.items && section.items.length > 0 && (
-                    <ul className="space-y-2 mt-4">
-                      {section.items.map((item, j) => (
-                        <li key={j} className="flex items-start gap-3 body text-surface-700">
-                          <span className="text-brand-600 mt-1">•</span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </Card>
-              ))}
+            <div className="space-y-4">
+              {sections.map((section, i) => {
+                const isExpanded = !!expandedIndices[i]
+
+                return (
+                  <div
+                    key={i}
+                    className={cn(
+                      'rounded-2xl border bg-white shadow-sm transition-all duration-300 overflow-hidden',
+                      isExpanded ? 'border-brand-300 ring-2 ring-brand-500/10 shadow-md' : 'border-surface-200 hover:border-surface-300'
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => toggleSection(i)}
+                      className="w-full px-6 py-5 sm:px-8 sm:py-6 flex items-center justify-between gap-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                      aria-expanded={isExpanded}
+                    >
+                      <h2 className="text-xl sm:text-2xl font-bold text-surface-950 tracking-tight">
+                        {section.title || `Section ${i + 1}`}
+                      </h2>
+                      <div
+                        className={cn(
+                          'w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300',
+                          isExpanded ? 'bg-brand-600 text-white rotate-180 shadow-md shadow-brand-500/25' : 'bg-surface-100 text-surface-700 hover:bg-surface-200'
+                        )}
+                        aria-hidden="true"
+                      >
+                        <ChevronDown className="w-5 h-5" />
+                      </div>
+                    </button>
+
+                    {isExpanded && (
+                      <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-0 border-t border-surface-100 animate-slide-down">
+                        {section.content && (
+                          <div className="text-base sm:text-lg text-surface-700 leading-relaxed whitespace-pre-wrap mt-4">
+                            {section.content}
+                          </div>
+                        )}
+                        {section.items && section.items.length > 0 && (
+                          <ul className="space-y-3 mt-6">
+                            {section.items.map((item, j) => (
+                              <li key={j} className="flex items-start gap-3 text-base text-surface-700">
+                                <span className="w-2 h-2 rounded-full bg-brand-600 mt-2 shrink-0 shadow-sm" aria-hidden="true" />
+                                <span className="leading-relaxed">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
             </div>
           )}
         </div>

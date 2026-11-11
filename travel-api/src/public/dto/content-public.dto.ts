@@ -217,8 +217,14 @@ export class DestinationPublicDto {
   @ApiPropertyOptional({ example: 'https://example.com/bali.jpg' })
   @Expose()
   @IsOptional()
-  @IsUrl()
+  @IsString()
   imageUrl?: string | null
+
+  @ApiPropertyOptional({ example: 'Tropical paradise with temples' })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  imageAlt?: string | null
 
   @ApiPropertyOptional({ example: '$899+' })
   @Expose()

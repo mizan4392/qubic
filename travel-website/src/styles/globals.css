@@ -137,20 +137,20 @@
 
   /* Section spacing */
   .section {
-    @apply py-space-5xl lg:py-space-6xl;
+    @apply py-16 lg:py-24;
   }
 
   .section-sm {
-    @apply py-space-4xl lg:py-space-5xl;
+    @apply py-12 lg:py-16;
   }
 
   .section-lg {
-    @apply py-space-6xl lg:py-space-7xl;
+    @apply py-20 lg:py-32;
   }
 
   /* Section headers */
   .section-header {
-    @apply text-center max-w-3xl mx-auto mb-space-5xl lg:mb-space-6xl;
+    @apply text-center max-w-3xl mx-auto mb-12 lg:mb-16;
   }
 
   .section-title {

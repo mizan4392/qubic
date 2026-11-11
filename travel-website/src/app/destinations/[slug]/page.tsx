@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge'
 import { getPublicDestination } from '@/lib/api/content'
 import { buildContentMetadata } from '@/lib/seo'
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs'
+import { apiAssetUrl } from '@/lib/api/client'
 
 export const revalidate = 60
 
@@ -69,8 +70,8 @@ export default async function DestinationDetailPage({ params }: DestinationPageP
           <div className="container">
             <div className="aspect-video bg-surface-200 rounded-2xl overflow-hidden">
               <img
-                src={destination.imageUrl}
-                alt={destination.title}
+                src={apiAssetUrl(destination.imageUrl) ?? destination.imageUrl}
+                alt={destination.imageAlt || destination.title}
                 className="w-full h-full object-cover"
               />
             </div>

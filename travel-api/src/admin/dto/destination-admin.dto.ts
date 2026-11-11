@@ -32,9 +32,16 @@ export class CreateDestinationDto {
   @ApiPropertyOptional({ description: 'Image URL' })
   @Expose()
   @IsOptional()
-  @IsUrl()
+  @IsString()
   @Length(0, 500)
   imageUrl?: string | null
+
+  @ApiPropertyOptional({ description: 'Image description for accessibility and SEO', maxLength: 200 })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 200)
+  imageAlt?: string | null
 
   @ApiPropertyOptional({ description: 'Price range', maxLength: 50 })
   @Expose()
@@ -104,9 +111,16 @@ export class UpdateDestinationDto {
   @ApiPropertyOptional({ description: 'Image URL' })
   @Expose()
   @IsOptional()
-  @IsUrl()
+  @IsString()
   @Length(0, 500)
   imageUrl?: string | null
+
+  @ApiPropertyOptional({ description: 'Image description for accessibility and SEO', maxLength: 200 })
+  @Expose()
+  @IsOptional()
+  @IsString()
+  @Length(0, 200)
+  imageAlt?: string | null
 
   @ApiPropertyOptional({ description: 'Price range', maxLength: 50 })
   @Expose()
@@ -169,6 +183,10 @@ export class DestinationAdminDto {
   @ApiPropertyOptional({ example: 'https://example.com/bali.jpg' })
   @Expose()
   imageUrl?: string | null
+
+  @ApiPropertyOptional({ example: 'A sunny beach in Bali' })
+  @Expose()
+  imageAlt?: string | null
 
   @ApiPropertyOptional({ example: '$899+' })
   @Expose()

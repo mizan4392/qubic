@@ -24,6 +24,9 @@ export class Destination extends BaseEntity {
   @Column({ type: 'varchar', length: 500, nullable: true, name: 'image_url' })
   imageUrl!: string | null
 
+  @Column({ type: 'varchar', length: 200, nullable: true, name: 'image_alt' })
+  imageAlt!: string | null
+
   @Column({ type: 'varchar', length: 50, nullable: true })
   price!: string | null
 

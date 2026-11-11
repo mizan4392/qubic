@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger'
 import { Expose, Transform, Type } from 'class-transformer'
-import { IsString, IsOptional, IsEmail, IsPhoneNumber, IsIn, IsUUID, Length, IsInt, Min, Max } from 'class-validator'
+import { IsString, IsOptional, IsEmail, IsIn, IsUUID, Length, IsInt, Min, Max } from 'class-validator'
 
 /**
  * Public inquiry creation request
@@ -23,7 +23,8 @@ export class CreateInquiryPublicDto {
   @ApiPropertyOptional({ example: '+1 (555) 123-4567' })
   @Expose()
   @IsOptional()
-  @IsPhoneNumber()
+  @IsString()
+  @Length(0, 50)
   @Transform(({ value }) => value?.trim())
   phone?: string | null
 

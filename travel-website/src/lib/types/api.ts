@@ -50,6 +50,7 @@ export interface Destination {
   country?: string | null
   description?: string | null
   imageUrl?: string | null
+  imageAlt?: string | null
   price?: string | null
   order?: number
   noindex?: boolean

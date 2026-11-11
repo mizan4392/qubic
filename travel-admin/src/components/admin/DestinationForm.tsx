@@ -15,6 +15,7 @@ import { ADMIN_API } from "@/lib/api/admin"
 import { slugify } from "@/lib/utils"
 import { seoWarnings } from "@/lib/seo"
 import type { DestinationAdminDto } from "@/lib/types/api"
+import { DestinationImageField } from "./DestinationImageField"
 
 interface DestinationFormProps {
   mode: "create" | "edit"
@@ -31,7 +32,10 @@ export function DestinationForm({ mode, initial }: DestinationFormProps) {
   const [autoSlug, setAutoSlug] = useState(!initial)
   const [country, setCountry] = useState(initial?.country ?? "")
   const [description, setDescription] = useState(initial?.description ?? "")
-  const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? "")
+  const [imageUrl, setImageUrl] = useState<string | null>(initial?.imageUrl ?? null)
+  const [imageAlt, setImageAlt] = useState(initial?.imageAlt ?? "")
+  const [uploading, setUploading] = useState(false)
+  const [pendingUpload, setPendingUpload] = useState(false)
   const [price, setPrice] = useState(initial?.price ?? "")
   const [order, setOrder] = useState(initial?.order ?? 0)
   const [published, setPublished] = useState(initial?.published ?? false)
@@ -73,6 +77,7 @@ export function DestinationForm({ mode, initial }: DestinationFormProps) {
         country: country || null,
         description: description || null,
         imageUrl: imageUrl || null,
+        imageAlt: imageAlt || null,
         price: price || null,
         order,
         published,
@@ -172,19 +177,14 @@ export function DestinationForm({ mode, initial }: DestinationFormProps) {
             />
           </div>
 
-          <div className="space-y-2">
-            <label htmlFor="imageUrl" className="block text-sm font-medium text-surface-700">
-              Image URL
-            </label>
-            <input
-              id="imageUrl"
-              type="url"
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://example.com/bali.jpg"
-              className="w-full rounded-lg border border-surface-300 bg-white px-4 py-2.5 text-sm text-surface-900 placeholder:text-surface-400 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent"
-            />
-          </div>
+          <DestinationImageField
+            imageUrl={imageUrl}
+            imageAlt={imageAlt}
+            onImageUrlChange={setImageUrl}
+            onImageAltChange={setImageAlt}
+            onUploadingChange={setUploading}
+            onPendingUploadChange={setPendingUpload}
+          />
 
           <OrderField value={order} onChange={setOrder} />
         </div>

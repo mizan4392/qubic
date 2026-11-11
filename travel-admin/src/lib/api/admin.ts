@@ -31,6 +31,15 @@ export const ADMIN_API = {
     )
   },
 
+  uploadDestinationImage: (file: File) => {
+    const formData = new FormData()
+    formData.append("file", file)
+    return api.upload<{ imageUrl: string }>(
+      "/admin/uploads/destination-image",
+      formData,
+    )
+  },
+
   siteSettings: () => api.get<SiteSettingsAdminDto | null>("/admin/site-settings"),
   updateSiteSettings: (data: Partial<SiteSettingsAdminDto> & { seo?: AdminSeoFields }) =>
     api.patch<SiteSettingsAdminDto>("/admin/site-settings", data),
