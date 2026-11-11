@@ -5,7 +5,7 @@
 @layer base {
   :root {
     --font-inter: 'Inter', system-ui, sans-serif;
-    --font-display: 'Cal Sans', 'Inter', system-ui, sans-serif;
+    --font-display: var(--font-display), 'Playfair Display', Georgia, serif;
 
     /* Color variables for CSS access */
     --color-brand-50: #f0f9ff;
@@ -100,19 +100,19 @@
 
   /* Typography (components layer so utilities like text-white can override) */
   .display-xl {
-    @apply text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight;
+    @apply text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight font-[family-name:var(--font-display)];
   }
 
   .display-md {
-    @apply text-3xl lg:text-4xl font-bold tracking-tight;
+    @apply text-3xl lg:text-4xl font-bold tracking-tight font-[family-name:var(--font-display)];
   }
 
   .display-sm {
-    @apply text-xl lg:text-2xl;
+    @apply text-xl lg:text-2xl font-[family-name:var(--font-display)];
   }
 
   .heading-lg {
-    @apply text-2xl lg:text-3xl font-bold text-surface-950;
+    @apply text-2xl lg:text-3xl font-bold text-surface-950 font-[family-name:var(--font-display)];
   }
 
   .heading-md {
@@ -154,7 +154,7 @@
   }
 
   .section-title {
-    @apply display-md font-bold text-surface-950 tracking-tight;
+    @apply display-md font-bold text-surface-950 tracking-tight font-[family-name:var(--font-display)];
   }
 
   .section-subtitle {

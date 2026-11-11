@@ -30,16 +30,16 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       {/* Hero Section */}
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate overflow-hidden bg-surface-950"
+        className="relative isolate overflow-hidden bg-surface-900 py-24 sm:py-32 lg:py-40"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-105 transition-transform duration-1000 animate-fade-in"
-          style={{ backgroundImage: "url('/images/coastal-hero.jpg')" }}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-45 mix-blend-overlay"
+          style={{ backgroundImage: "url('/images/travel-hero-art.svg')" }}
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-surface-950/80 via-surface-950/50 to-surface-950/80"
+          className="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-950/70 to-surface-950/90 backdrop-blur-sm"
         />
 
         {/* Flight path SVGs */}
@@ -103,11 +103,11 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
 
             <h1
               id="home-hero-title"
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-[-0.04em] text-white mb-6 drop-shadow-sm"
+              className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-[-0.04em] text-white mb-6 drop-shadow-md"
             >
               {heroTitle}
             </h1>
-            <p className="text-lg lg:text-xl text-white/85 mb-10 leading-relaxed max-w-2xl mx-auto drop-shadow">
+            <p className="text-lg lg:text-xl text-white/90 font-medium mb-10 leading-relaxed max-w-2xl mx-auto drop-shadow">
               {heroSubtitle}
             </p>
 
@@ -124,7 +124,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-white/80 bg-white/10 backdrop-blur-md text-white hover:border-white hover:bg-white/20 px-8 py-4 text-base transform transition-all duration-300 hover:scale-105"
+                  className="rounded-full border-white/80 bg-white/10 backdrop-blur-md text-white hover:border-white hover:bg-white/20 px-8 py-4 text-base shadow-sm transform transition-all duration-300 hover:scale-105"
                 >
                   Get in Touch
                 </Button>
