@@ -34,13 +34,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            'w-full rounded-lg border bg-white px-4 py-3 text-sm text-surface-900 placeholder:text-surface-400 transition-all duration-fast',
+            'w-full rounded-xl border bg-white px-4 py-3 text-sm text-surface-900 placeholder:text-surface-400 transition-all duration-fast',
             'focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent',
             'disabled:bg-surface-100 disabled:cursor-not-allowed',
             'invalid:border-red-500 invalid:focus:ring-red-500',
             error
               ? 'border-red-500 focus:ring-red-500'
-              : 'border-surface-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent',
+              : 'border-surface-300',
             'placeholder:text-surface-400',
             'disabled:bg-surface-100 disabled:cursor-not-allowed',
           )}
@@ -92,12 +92,12 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           ref={ref}
           id={textareaId}
           className={cn(
-            'w-full rounded-lg border border-surface-300 bg-white px-4 py-3 text-sm text-surface-900 placeholder:text-surface-400 transition-all duration-fast resize-y min-h-[120px]',
+            'w-full rounded-xl border bg-white px-4 py-3 text-sm text-surface-900 placeholder:text-surface-400 transition-all duration-fast resize-y min-h-[120px]',
             'focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent',
             'disabled:bg-surface-100 disabled:cursor-not-allowed',
             error
               ? 'border-red-500 focus:ring-red-500'
-              : 'border-surface-300 focus:ring-2 focus:ring-brand-500 focus:border-transparent',
+              : 'border-surface-300',
             'disabled:bg-surface-100 disabled:cursor-not-allowed',
           )}
           aria-invalid={error ? 'true' : 'false'}

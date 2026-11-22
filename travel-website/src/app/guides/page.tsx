@@ -47,19 +47,23 @@ export default async function GuidesPage() {
             description="Guides will appear here once published."
           />
         ) : (
-          <div className="grid-auto-fit-md">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {guides.map((guide) => (
-              <Card key={guide.id} variant="hover" className="p-6">
+              <Card key={guide.id} variant="interactive" className="p-6 sm:p-8 h-full flex flex-col overflow-hidden">
                 <Badge variant="neutral" className="mb-3">
                   {guide.country || 'Guide'}
                 </Badge>
-                <h3 className="heading-md mb-2">{guide.title}</h3>
-                <p className="body-sm text-surface-600 mb-4">{guide.description}</p>
+                <h3 className="heading-md mb-2 group-hover:text-brand-600 transition-colors">
+                  {guide.title}
+                </h3>
+                <p className="body-sm text-surface-600 line-clamp-2 leading-relaxed flex-1 mb-6">
+                  {guide.description}
+                </p>
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="text-brand-600 hover:text-brand-700 font-medium text-sm inline-flex items-center gap-1"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all"
                 >
-                  Read guide <ArrowRight className="w-4 h-4" />
+                  Read guide <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
               </Card>
             ))}

@@ -30,20 +30,20 @@ export function Header({ settings }: HeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 transition-all duration-300 backdrop-blur-md',
+        'sticky top-0 z-50 transition-all duration-300 backdrop-blur-md border-b',
         scrolled
-          ? 'bg-white/90 border-b border-surface-200/80 shadow-sm py-3'
-          : 'bg-white/70 border-b border-surface-200/40 py-4'
+          ? 'bg-white/90 border-surface-200/80 shadow-sm py-3'
+          : 'bg-white/70 border-surface-200/40 py-4'
       )}
     >
       <div className="container flex items-center justify-between">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-brand-500 text-white flex items-center justify-center shadow-md shadow-brand-500/20 transition-transform duration-300 group-hover:scale-105">
-            <Plane className="w-5 h-5 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
+        <Link href="/" className="flex items-center gap-3 group">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-brand-500 to-accent-500 text-white flex items-center justify-center shadow-lg shadow-brand/25 transition-all duration-300 group-hover:scale-105">
+            <Plane className="w-6 h-6 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg text-surface-950 tracking-tight leading-none group-hover:text-brand-600 transition-colors">
+            <span className="font-bold text-lg text-surface-950 tracking-tight leading-none group-hover:text-brand-700 transition-colors">
               {siteName}
             </span>
             <span className="text-[11px] text-surface-500 font-medium tracking-wide uppercase mt-0.5">
@@ -53,7 +53,7 @@ export function Header({ settings }: HeaderProps) {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-surface-100/70 p-1.5 rounded-full border border-surface-200/60 shadow-inner">
+        <nav className="hidden md:flex items-center gap-8">
           {brandConfig.nav.main.map((item) => {
             const isActive = pathname === item.href
             return (
@@ -61,10 +61,10 @@ export function Header({ settings }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'px-5 py-2 rounded-full text-sm font-medium transition-all duration-200',
+                  'text-sm font-medium transition-all duration-200',
                   isActive
-                    ? 'bg-white text-surface-950 shadow-sm font-semibold'
-                    : 'text-surface-600 hover:text-surface-950 hover:bg-white/50'
+                    ? 'text-brand-600 font-semibold'
+                    : 'text-surface-600 hover:text-brand-700'
                 )}
               >
                 {item.label}
@@ -76,7 +76,7 @@ export function Header({ settings }: HeaderProps) {
         {/* Action Button */}
         <div className="hidden md:flex items-center gap-3">
           <Link href="/contact">
-            <Button size="sm" className="rounded-full shadow-md shadow-brand-500/20 px-5">
+            <Button size="sm" variant="primary" className="rounded-full shadow-brand px-6">
               Book Consultation <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </Link>
@@ -86,7 +86,7 @@ export function Header({ settings }: HeaderProps) {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2.5 rounded-xl bg-surface-100 text-surface-700 hover:bg-surface-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+          className="md:hidden p-3 rounded-2xl bg-surface-100 text-surface-700 hover:bg-surface-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
           aria-label="Toggle navigation menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -95,8 +95,8 @@ export function Header({ settings }: HeaderProps) {
 
       {/* Mobile Dropdown Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-surface-200 shadow-xl p-6 animate-slide-down">
-          <nav className="flex flex-col gap-2">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-white border-b border-surface-200 shadow-2xl p-8 animate-slide-down">
+          <nav className="flex flex-col gap-1">
             {brandConfig.nav.main.map((item) => {
               const isActive = pathname === item.href
               return (
@@ -105,10 +105,10 @@ export function Header({ settings }: HeaderProps) {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    'px-4 py-3 rounded-xl text-base font-medium transition-all',
+                    'px-4 py-4 rounded-2xl text-base font-medium transition-all',
                     isActive
-                      ? 'bg-brand-50 text-brand-700 font-semibold'
-                      : 'text-surface-700 hover:bg-surface-100'
+                      ? 'bg-brand-50 text-brand-700 font-semibold shadow-sm'
+                      : 'text-surface-700 hover:bg-surface-50'
                   )}
                 >
                   {item.label}
@@ -116,9 +116,9 @@ export function Header({ settings }: HeaderProps) {
               )
             })}
           </nav>
-          <div className="mt-6 pt-6 border-t border-surface-200">
+          <div className="mt-8 pt-8 border-t border-surface-200">
             <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-              <Button size="lg" fullWidth className="rounded-xl shadow-md">
+              <Button size="lg" fullWidth variant="primary" className="rounded-xl shadow-brand">
                 Book Consultation <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </Link>

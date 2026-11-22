@@ -38,19 +38,19 @@ export default async function FAQPage() {
             description="FAQs will appear here once published."
           />
         ) : (
-          <div className="max-w-3xl mx-auto space-y-4">
+          <div className="max-w-3xl mx-auto space-y-3">
             {faqs.map((faq, i) => (
               <details
                 key={faq.id}
-                className="bg-white border border-surface-200 rounded-xl p-6 group"
+                className="group bg-white border border-surface-200 rounded-2xl p-6 sm:p-8 shadow-travel-sm transition-all duration-300 hover:shadow-travel-md hover:border-brand-300/50"
               >
                 <summary className="font-semibold text-surface-900 cursor-pointer list-none flex items-center justify-between">
                   <span>{faq.question}</span>
-                  <span className="text-brand-600 group-open:rotate-180 transition-transform">
+                  <span className="w-6 h-6 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center group-open:bg-brand-600 group-open:text-white transition-all">
                     ▼
                   </span>
                 </summary>
-                <p className="mt-4 body text-surface-600">{faq.answer}</p>
+                <p className="mt-5 body text-surface-600 leading-relaxed">{faq.answer}</p>
               </details>
             ))}
           </div>

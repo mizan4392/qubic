@@ -32,11 +32,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseClasses = 'inline-flex items-center justify-center gap-2 font-semibold transition-all duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed'
     
     const variantClasses = {
-      primary: 'bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800 shadow-brand focus-visible:ring-brand-500',
+      primary: 'bg-gradient-to-r from-brand-600 to-brand-700 text-white hover:from-brand-700 hover:to-brand-800 active:from-brand-800 active:to-brand-900 shadow-brand focus-visible:ring-brand-500',
       secondary: 'bg-surface-100 text-surface-900 hover:bg-surface-200 active:bg-surface-300 focus-visible:ring-surface-400',
       outline: 'border-2 border-surface-300 bg-transparent text-surface-700 hover:bg-surface-50 hover:border-surface-400 focus-visible:ring-surface-400',
       ghost: 'bg-transparent text-surface-700 hover:bg-surface-100 focus-visible:ring-surface-400',
-      accent: 'bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-700 shadow-accent focus-visible:ring-accent-500',
+      accent: 'bg-gradient-to-r from-accent-500 to-accent-600 text-white hover:from-accent-600 hover:to-accent-700 active:from-accent-700 active:to-accent-800 shadow-accent focus-visible:ring-accent-500',
       destructive: 'bg-red-600 text-white hover:bg-red-700 active:bg-red-800 focus-visible:ring-red-500',
     }
     

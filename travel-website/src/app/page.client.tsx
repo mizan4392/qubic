@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, Globe, Star, Quote } from 'lucide-react'
+import { ArrowRight, Globe, Star, Quote, MapPin, Clock, Plane } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Badge } from '@/components/ui/Badge'
@@ -11,14 +11,16 @@ import { apiAssetUrl } from '@/lib/api/client'
 import type { Service, Destination, Testimonial, SiteSettings } from '@/lib/types/api'
 import { brandConfig } from '@/lib/brand'
 
-const DESKTOP_FLIGHT_PATH = 'M 560 320 C 620 110 690 390 760 215 S 840 80 900 145'
-const MOBILE_FLIGHT_PATH = 'M 185 105 C 220 45 255 150 286 92 S 330 45 365 80'
-
 interface HomeClientProps {
   settings: SiteSettings | null
   services: Service[]
   destinations: Destination[]
   testimonials: Testimonial[]
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: { opacity: 1, y: 0 },
 }
 
 export function HomeClient({ settings, services, destinations, testimonials }: HomeClientProps) {
@@ -30,101 +32,59 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       {/* Hero Section */}
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate overflow-hidden bg-surface-900 py-24 sm:py-32 lg:py-40"
+        className="relative isolate overflow-hidden bg-surface-950 py-24 sm:py-32 lg:py-44"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-45 mix-blend-overlay"
-          style={{ backgroundImage: "url('/images/travel-hero-art.svg')" }}
+          className="absolute inset-0 bg-[url('/images/travel-hero-art.svg')] bg-cover bg-center bg-no-repeat opacity-30 mix-blend-overlay"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-surface-950/90 via-surface-950/70 to-surface-950/90 backdrop-blur-sm"
+          className="absolute inset-0 bg-gradient-to-b from-surface-950/95 via-surface-950/80 to-surface-950/100 backdrop-blur-sm"
         />
 
-        {/* Flight path SVGs */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full hidden sm:block opacity-60"
-          viewBox="0 0 1000 500"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            d={DESKTOP_FLIGHT_PATH}
-            fill="none"
-            stroke="currentColor"
-            strokeDasharray="2 12"
-            strokeLinecap="round"
-            strokeOpacity="0.5"
-            strokeWidth="2"
-            className="text-brand-300"
-          />
-          <circle cx="560" cy="320" r="5" fill="currentColor" className="text-brand-400" fillOpacity="0.8" />
-          <circle cx="900" cy="145" r="5" fill="currentColor" className="text-accent-400" fillOpacity="0.8" />
-        </svg>
-
-        {/* Mobile Flight path SVG */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 h-full w-full sm:hidden opacity-60"
-          viewBox="0 0 400 600"
-          preserveAspectRatio="xMidYMid slice"
-        >
-          <path
-            d={MOBILE_FLIGHT_PATH}
-            fill="none"
-            stroke="currentColor"
-            strokeDasharray="2 10"
-            strokeLinecap="round"
-            strokeOpacity="0.5"
-            strokeWidth="1.5"
-            className="text-brand-300"
-          />
-          <circle cx="185" cy="105" r="4" fill="currentColor" className="text-brand-400" fillOpacity="0.8" />
-          <circle cx="365" cy="80" r="4" fill="currentColor" className="text-accent-400" fillOpacity="0.8" />
-        </svg>
-
-        <div className="container relative z-10 min-h-[38rem] flex flex-col items-center justify-center py-20 sm:min-h-[52rem] lg:min-h-[64px]">
+        <div className="container relative z-10 min-h-[40rem] flex flex-col items-center justify-center py-20 sm:min-h-[56rem]">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={itemVariants.hidden}
+            animate={itemVariants.visible}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-4xl w-full text-center"
+            className="max-w-5xl w-full text-center px-4"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md text-brand-300 text-xs font-semibold tracking-wide uppercase mb-6 border border-white/20 shadow-lg"
+              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-300 text-xs font-semibold tracking-wider uppercase shadow-lg"
             >
-              <span className="w-2 h-2 rounded-full bg-brand-400 animate-pulse" />
+              <Plane className="w-3.5 h-3.5 text-brand-400" />
               Explore The World With Confidence
             </motion.div>
 
             <h1
               id="home-hero-title"
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-[-0.04em] text-white mb-6 drop-shadow-md"
+              className="display-xl text-white mb-6 tracking-[-0.03em]"
             >
               {heroTitle}
             </h1>
-            <p className="text-lg lg:text-xl text-white/90 font-medium mb-10 leading-relaxed max-w-2xl mx-auto drop-shadow">
+            <p className="text-lg lg:text-xl text-white/90 font-medium mb-10 leading-relaxed max-w-2xl mx-auto">
               {heroSubtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-5 justify-center">
               <Link href="/services">
                 <Button
                   size="lg"
-                  className="rounded-full shadow-xl shadow-brand-500/25 px-8 py-4 text-base transform transition-all duration-300 hover:scale-105"
+                  variant="primary"
+                  className="rounded-full shadow-brand px-10 py-4 text-base"
                 >
-                  Explore Services <ArrowRight className="h-5 w-5 ml-1" />
+                  Explore Services <ArrowRight className="w-5 h-5 ml-1" />
                 </Button>
               </Link>
               <Link href="/contact">
                 <Button
                   size="lg"
                   variant="outline"
-                  className="rounded-full border-white/80 bg-white/10 backdrop-blur-md text-white hover:border-white hover:bg-white/20 px-8 py-4 text-base shadow-sm transform transition-all duration-300 hover:scale-105"
+                  className="rounded-full border-white/80 bg-white/10 backdrop-blur-md text-white hover:border-white hover:bg-white/20 shadow-sm px-10 py-4 text-base"
                 >
                   Get in Touch
                 </Button>
@@ -134,12 +94,42 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
         </div>
       </section>
 
+      {/* Stats Bar */}
+      <section className="relative isolate overflow-hidden bg-white py-12 sm:py-16 border-t border-surface-200/50">
+        <div className="absolute inset-0 bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
+        <div className="container relative z-10">
+          <motion.div
+            initial={itemVariants.hidden}
+            animate={itemVariants.visible}
+            transition={{ delay: 0.4, duration: 0.6 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 border-y border-surface-200/60 py-8 sm:py-12"
+          >
+            <div className="text-center">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">150+</div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Destinations</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">98%</div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Visa Approval Rate</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">24h</div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Support</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">50+</div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Countries</p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Services Section */}
-      <section className="section bg-white">
+      <section className="section bg-surface-50">
         <div className="container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={itemVariants.hidden}
+            whileInView={itemVariants.visible}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="section-header"
@@ -163,47 +153,56 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
               {services.map((service, idx) => (
                 <motion.div
                   key={service.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={itemVariants.hidden}
+                  whileInView={itemVariants.visible}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1, duration: 0.5 }}
+                  transition={{ delay: idx * 0.08, duration: 0.5 }}
                 >
-                  <Link
-                    href={`/services/${service.slug}`}
-                    className="group block rounded-3xl border border-surface-200 bg-white shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-brand-300 hover:-translate-y-1.5 h-full flex flex-col justify-between"
-                  >
-                    <div>
+                  <Card variant="interactive" className="h-full flex flex-col overflow-hidden">
+                    <div className="relative aspect-[16/10] overflow-hidden bg-surface-100">
                       {service.imageUrl ? (
-                        <div className="aspect-[16/10] overflow-hidden bg-surface-100">
-                          <img
-                            src={apiAssetUrl(service.imageUrl) ?? service.imageUrl}
-                            alt={service.imageAlt || service.title}
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        </div>
+                        <img
+                          src={apiAssetUrl(service.imageUrl) ?? service.imageUrl}
+                          alt={service.imageAlt || service.title}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
                       ) : (
-                        <div className="flex aspect-[16/10] items-center justify-center bg-gradient-to-br from-brand-50 to-accent-50 rounded-t-3xl">
-                          <span className="text-6xl group-hover:scale-110 transition-transform duration-300">
+                        <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-50 to-accent-50 rounded-t-3xl">
+                          <span className="text-5xl group-hover:scale-110 transition-transform duration-300">
                             {service.icon || '✈️'}
                           </span>
                         </div>
                       )}
-                      <div className="p-6 sm:p-8">
-                        <h3 className="heading-md mb-2 group-hover:text-brand-600 transition-colors">
+                      {Boolean(((service as unknown) as Record<string, unknown>).featured) && (
+                        <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-semibold shadow-brand">
+                          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" aria-hidden="true" />
+                          Featured
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                      <div className="flex items-center gap-2 mb-3">
+                        <h3 className="heading-md group-hover:text-brand-600 transition-colors">
                           {service.title}
                         </h3>
-                        <p className="body-sm text-surface-600 line-clamp-2 leading-relaxed">
-                          {service.description}
-                        </p>
+                        {Boolean(((service as unknown) as Record<string, unknown>).featured) && (
+                          <Badge variant="accent" size="sm">Popular</Badge>
+                        )}
                       </div>
+                      <p className="body-sm text-surface-600 line-clamp-3 leading-relaxed flex-1">
+                        {service.description}
+                      </p>
                     </div>
-                    <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-0">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all">
-                        Learn more <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                      </span>
+                    <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
+                      <Link
+                        href={`/services/${service.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all"
+                      >
+                        Learn more <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
                     </div>
-                  </Link>
+                  </Card>
                 </motion.div>
               ))}
             </div>
@@ -212,11 +211,11 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       </section>
 
       {/* Destinations Section */}
-      <section className="section bg-surface-50">
+      <section className="section bg-white">
         <div className="container">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={itemVariants.hidden}
+            whileInView={itemVariants.visible}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="section-header"
@@ -238,53 +237,57 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
               {destinations.map((dest, idx) => (
                 <motion.div
                   key={dest.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={itemVariants.hidden}
+                  whileInView={itemVariants.visible}
                   viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1, duration: 0.5 }}
+                  transition={{ delay: idx * 0.08, duration: 0.5 }}
                 >
-                  <Link
-                    href={`/destinations/${dest.slug}`}
-                    className="group block rounded-3xl border border-surface-200 bg-white shadow-sm overflow-hidden transition-all duration-300 hover:shadow-xl hover:border-brand-300 hover:-translate-y-1.5 h-full flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="aspect-[4/3] overflow-hidden bg-surface-200 relative">
-                        {dest.imageUrl ? (
-                          <img
-                            src={apiAssetUrl(dest.imageUrl) ?? dest.imageUrl}
-                            alt={dest.imageAlt || dest.title}
-                            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            loading="lazy"
-                          />
-                        ) : (
-                          <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-50 to-accent-50">
-                            <Globe className="h-12 w-12 text-brand-300" />
-                          </div>
-                        )}
-                        {dest.price && (
-                          <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-surface-950/80 backdrop-blur-md text-white font-semibold text-xs shadow-lg">
-                            {dest.price}
-                          </div>
-                        )}
-                      </div>
-                      <div className="p-6 sm:p-8">
-                        <div className="flex items-center justify-between mb-3">
-                          <h3 className="heading-md group-hover:text-brand-600 transition-colors">
-                            {dest.title}
-                          </h3>
-                          {dest.country && <Badge variant="neutral">{dest.country}</Badge>}
+                  <Card variant="interactive" className="h-full flex flex-col overflow-hidden">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-200 group">
+                      {dest.imageUrl ? (
+                        <img
+                          src={apiAssetUrl(dest.imageUrl) ?? dest.imageUrl}
+                          alt={dest.imageAlt || dest.title}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="flex h-full items-center justify-center bg-gradient-to-br from-brand-50 to-accent-50">
+                          <Globe className="h-12 w-12 text-brand-300" />
                         </div>
-                        <p className="body-sm text-surface-600 line-clamp-2 leading-relaxed">
-                          {dest.description}
-                        </p>
+                      )}
+                      <div className="absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-surface-950/85 backdrop-blur-md text-white font-semibold text-xs shadow-lg">
+                        {dest.price}
+                      </div>
+                      <div className="absolute bottom-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-surface-900 text-xs font-semibold shadow-sm border border-white/60">
+                        <MapPin className="w-3 h-3 text-accent-500" />
+                        {dest.country}
                       </div>
                     </div>
-                    <div className="px-6 pb-6 sm:px-8 sm:pb-8 pt-0">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all">
-                        View details <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </span>
+                    <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="heading-md group-hover:text-brand-600 transition-colors">
+                          {dest.title}
+                        </h3>
+                        {Boolean(((dest as unknown) as Record<string, unknown>).duration) && (
+                          <Badge variant="neutral" size="sm">
+                            {String(((dest as unknown) as Record<string, unknown>).duration)}
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="body-sm text-surface-600 line-clamp-2 leading-relaxed mb-4">
+                        {dest.description}
+                      </p>
+                      <div className="mt-auto">
+                        <Link
+                          href={`/destinations/${dest.slug}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all"
+                        >
+                          View details <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        </Link>
+                      </div>
                     </div>
-                  </Link>
+                  </Card>
                 </motion.div>
               ))}
             </div>
@@ -294,11 +297,11 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
 
       {/* Testimonials Section */}
       {testimonials.length > 0 && (
-        <section className="section bg-white">
+        <section className="section bg-surface-50">
           <div className="container">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={itemVariants.hidden}
+              whileInView={itemVariants.visible}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
               className="section-header"
@@ -326,11 +329,11 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                 return (
                   <motion.div
                     key={t.id}
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={itemVariants.hidden}
+                    whileInView={itemVariants.visible}
                     viewport={{ once: true }}
-                    transition={{ delay: idx * 0.1, duration: 0.5 }}
-                    className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-brand-300 hover:shadow-xl relative"
+                    transition={{ delay: idx * 0.08, duration: 0.5 }}
+                    className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-travel-md transition-all duration-300 hover:-translate-y-2 hover:border-brand-300 hover:shadow-travel-xl relative"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-5">
@@ -343,7 +346,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                             />
                           ))}
                         </div>
-                        <Quote className="w-8 h-8 text-brand-100" aria-hidden="true" />
+                        <Quote className="w-7 h-7 text-brand-100" aria-hidden="true" />
                       </div>
 
                       <p className="text-surface-700 text-base leading-relaxed mb-6 italic">
@@ -361,7 +364,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                         />
                       ) : (
                         <div
-                          className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-md shadow-brand-500/20"
+                          className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-md shadow-brand/20"
                           aria-hidden="true"
                         >
                           {initials}
@@ -387,25 +390,28 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       )}
 
       {/* CTA Section */}
-      <section className="section bg-gradient-to-br from-brand-600 via-brand-700 to-brand-800 relative overflow-hidden">
-        <div className="absolute inset-0 bg-black/20" />
-        <div className="absolute -left-20 -bottom-20 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
+      <section className="section relative isolate overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[url('/images/travel-hero-art.svg')] bg-cover bg-center bg-no-repeat opacity-10 mix-blend-overlay"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-transparent to-transparent" />
         <div className="container relative z-10 text-center max-w-4xl mx-auto">
           <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={itemVariants.hidden}
+            whileInView={itemVariants.visible}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
             <h2 className="display-md text-white mb-4">Ready to Start Your Journey?</h2>
-            <p className="body-lg text-brand-100 mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="body-lg text-brand-100 mb-10 max-w-2xl mx-auto leading-relaxed">
               Contact us today for a free consultation and let us help you plan your perfect trip.
             </p>
             <Link href="/contact">
               <Button
                 size="lg"
-                variant="secondary"
-                className="shadow-2xl hover:shadow-3xl transform transition-all duration-300 hover:scale-105 px-8 py-4 text-base rounded-full"
+                variant="accent"
+                className="rounded-full shadow-accent px-10 py-4 text-base"
               >
                 Get Started <ArrowRight className="w-5 h-5 ml-1" />
               </Button>
