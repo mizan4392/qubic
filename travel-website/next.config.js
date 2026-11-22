@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-const { getSeoRedirects } = require('./scripts/seo-redirects.cjs')
+import { getSeoRedirects } from './scripts/seo-redirects.cjs'
 
 const nextConfig = {
   reactStrictMode: true,
@@ -21,4 +21,4 @@ const nextConfig = {
   },
 }
 
-module.exports = nextConfig
+export default nextConfig

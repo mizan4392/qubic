@@ -70,10 +70,24 @@ Keep the existing component APIs and page structure. Refine the design tokens (r
 - 2026-11-22 — T8 DONE: Footer redesigned (dark theme, brand, company/support/legal columns, contact cards, social links)
 - 2026-11-22 — T9 DONE: Polished services, destinations, FAQ, guides pages with interactive cards and consistent spacing
 - 2026-11-22 — T10 DONE: Typecheck passes; ESLint 0 errors; next build compilation passes. Prerender error is pre-existing (public API backend at localhost:4000 not running), unrelated to UI changes.
+- 2026-11-22 — UPGRADE DONE: Upgraded all packages to latest versions:
+  - Next.js 16.4.3 → 16.4.6
+  - React 18.3.1 → 19.3.1, react-dom 18.3.1 → 19.3.1
+  - TypeScript 5.5.4 → 5.9.3 (downgraded from 7.0.2 due to typescript-eslint incompatibility)
+  - Tailwind CSS 3.4.19 → 4.3.5 (migrated globals.css from v3 JS config to v4 @theme CSS syntax)
+  - framer-motion 11.3.19 → 14.14.0
+  - lucide-react 0.428.0 → 1.77.0
+  - tailwind-merge 2.4.0 → 3.7.1
+  - zod 3.23.8 → 4.6.7
+  - eslint 8.57.0 → 10.15.0 (migrated .eslintrc.json → eslint.config.js flat config)
+  - eslint-config-next 14.2.5 → 16.4.6
+  - All other deps updated to latest
+  - Converted next.config.js and postcss.config.js from CommonJS to ESM ("type": "module")
 
 ## Decisions and risks
 - Risk: Changing color tokens may affect pages using `text-brand-*`/`bg-surface-*` utilities. Mitigation: kept existing utility class names working via CSS variables + Tailwind config; typecheck + build pass.
 - Risk: Tailwind config had a large commented-out block at the top. Cleaned into a single coherent config.
+- Risk: TypeScript 7.0.2 is incompatible with typescript-eslint. Downgraded TypeScript to 5.9.3 (latest stable 5.x).
 
 ## Next action
 All tasks complete. Waiting for your review.
