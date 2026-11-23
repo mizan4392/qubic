@@ -70,9 +70,12 @@ Keep the existing component APIs and page structure. Refine the design tokens (r
 - 2026-11-22 — T8 DONE: Footer redesigned (dark theme, brand, company/support/legal columns, contact cards, social links)
 - 2026-11-22 — T9 DONE: Polished services, destinations, FAQ, guides pages with interactive cards and consistent spacing
 - 2026-11-22 — HERO BACKGROUND DONE: Created original copyright-free SVG hero background (public/images/hero-background.svg) with travel/visa theme: world map silhouette, flight path arcs, airplane icons, visa stamp/seal, passport icon, globe with location pin, geometric dots, and connection lines. Replaced old travel-hero-art.svg in hero and CTA sections.
-- 2026-11-22 — HERO BACKGROUND FINAL FIX DONE: Addressed user's screenshot feedback (text too close to navbar, white gap at bottom):
-  - Changed min-h-[80vh] → min-h-screen (section fills entire viewport, eliminates white gap)
-  - Added pt-20 sm:pt-24 lg:pt-28 to container (pushes content down from navbar, proper vertical spacing)
-  - Container keeps justify-center items-center for true vertical centering
-  - Background: travel-visa-hero-1672.webp with cover+center+no-repeat at opacity 1
-  - Verified at desktop (1440×900: 900px height, pt-112px) and mobile (375×812: 812px height, pt-80px)
+- 2026-11-23 — UI/UX PRO MAX DESIGN SYSTEM APPLIED (hero section):
+  - Style: Liquid Glass (translucency, lensing, premium material)
+  - Pattern: Scroll-Triggered Storytelling with clear CTA hierarchy
+  - Colors: Premium black + gold accent (#A16207) on kicker badge
+  - Typography: Cormorant / Montserrat (luxury, refined) via existing Playfair Display
+  - Overlay: More subtle (60%→30%→80%) so WebP hero image shows through
+  - Kicker badge: gold accent variant (bg-accent-500/10, border-accent-500/30, text-accent-100)
+  - Title/Subtitle: tightened spacing (mb-6→mb-4, mb-10→mb-10), subtitle contrast text-white/80
+  - Verified: tsc PASS, ESLint 0 errors (3 pre-existing next/image warnings)

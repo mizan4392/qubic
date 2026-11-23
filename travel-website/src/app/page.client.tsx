@@ -40,7 +40,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 size-full bg-gradient-to-b from-surface-950/95 via-surface-950/70 to-surface-950/90"
+          className="absolute inset-0 size-full bg-gradient-to-b from-surface-950/60 via-surface-950/30 to-surface-950/80"
         />
 
         <div className="container relative z-10 size-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28">
@@ -54,19 +54,19 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-brand-300 text-xs font-semibold tracking-wider uppercase shadow-lg"
+              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-accent-500/10 backdrop-blur-sm border border-accent-500/30 text-accent-100 text-xs font-semibold tracking-wider uppercase shadow-lg shadow-accent/20"
             >
-              <Plane className="w-3.5 h-3.5 text-brand-400" />
+              <Plane className="w-3.5 h-3.5 text-accent-200" />
               Explore The World With Confidence
             </motion.div>
 
             <h1
               id="home-hero-title"
-              className="display-xl text-white mb-6 tracking-[-0.03em]"
+              className="display-xl text-white mb-4 tracking-[-0.03em]"
             >
               {heroTitle}
             </h1>
-            <p className="text-lg lg:text-xl text-white/90 font-medium mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-lg lg:text-xl text-white/80 font-medium mb-10 leading-relaxed max-w-2xl mx-auto">
               {heroSubtitle}
             </p>
 
