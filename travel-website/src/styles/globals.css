@@ -148,7 +148,7 @@
     .container {
       padding-left: 2rem;
       padding-right: 2rem;
-      max-width: 7rem;
+      max-width: 80rem;
     }
   }
 
@@ -241,10 +241,12 @@
   }
 
   .section-title {
-    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
     font-weight: 700;
     color: theme('colors.surface-950');
-    letter-spacing: -0.02em;
+    font-family: var(--font-display);
   }
 
   .section-subtitle {
