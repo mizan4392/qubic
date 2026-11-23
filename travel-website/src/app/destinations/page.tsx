@@ -78,7 +78,7 @@ export default async function DestinationsPage() {
                       {dest.description}
                     </p>
                     <div className="mt-auto">
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all">
+                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-gap duration-150 ease-out">
                         View details <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>

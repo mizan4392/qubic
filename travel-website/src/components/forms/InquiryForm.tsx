@@ -114,7 +114,7 @@ export function InquiryForm({ onSuccess, onError }: InquiryFormProps) {
         name="service"
         value={service}
         onChange={(e) => setService(e.target.value as 'contact' | 'visa-assistance' | 'flight-ticket')}
-        className="w-full rounded-lg border bg-white px-4 py-3 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all duration-fast"
+        className="w-full rounded-lg border bg-white px-4 py-3 text-sm text-surface-900 placeholder:text-surface-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-colors transition-borders duration-fast ease-out"
       >
         <option value="contact">General Contact</option>
         <option value="visa-assistance">Visa Assistance Request</option>

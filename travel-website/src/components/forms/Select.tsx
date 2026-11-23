@@ -32,7 +32,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             ref={ref}
             id={selectId}
             className={cn(
-              'w-full appearance-none rounded-lg border border-surface-300 bg-white px-4 py-3 pr-10 text-sm text-surface-900 transition-all duration-fast',
+              'w-full appearance-none rounded-lg border border-surface-300 bg-white px-4 py-3 pr-10 text-sm text-surface-900 transition-colors transition-borders duration-fast ease-out',
               'focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent',
               'disabled:bg-surface-100 disabled:cursor-not-allowed',
               error

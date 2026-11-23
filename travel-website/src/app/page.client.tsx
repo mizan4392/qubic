@@ -164,7 +164,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                         <img
                           src={apiAssetUrl(service.imageUrl) ?? service.imageUrl}
                           alt={service.imageAlt || service.title}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                           loading="lazy"
                         />
                       ) : (
@@ -197,7 +197,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                     <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
                       <Link
                         href={`/services/${service.slug}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-gap duration-150 ease-out"
                       >
                         Learn more <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
@@ -248,7 +248,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                         <img
                           src={apiAssetUrl(dest.imageUrl) ?? dest.imageUrl}
                           alt={dest.imageAlt || dest.title}
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 outline outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
                           loading="lazy"
                         />
                       ) : (
@@ -281,7 +281,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                       <div className="mt-auto">
                         <Link
                           href={`/destinations/${dest.slug}`}
-                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all"
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-gap duration-150 ease-out"
                         >
                           View details <ArrowRight className="w-4 h-4" aria-hidden="true" />
                         </Link>
@@ -333,7 +333,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                     whileInView={itemVariants.visible}
                     viewport={{ once: true }}
                     transition={{ delay: idx * 0.08, duration: 0.5 }}
-                    className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-travel-md transition-all duration-300 hover:-translate-y-2 hover:border-brand-300 hover:shadow-travel-xl relative"
+                    className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-travel-md transition-transform transition-borders transition-shadow duration-300 ease-out hover:-translate-y-2 hover:border-brand-300 hover:shadow-travel-xl relative"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-5">
@@ -393,7 +393,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       <section className="section relative isolate overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[url('/images/hero-background.svg')] bg-cover bg-center bg-no-repeat opacity-10 mix-blend-overlay"
+          className="absolute inset-0 size-full bg-[url('/images/travel-visa-hero-1672.webp')] bg-cover bg-center bg-no-repeat opacity-10 mix-blend-overlay"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-transparent to-transparent" />
         <div className="container relative z-10 text-center max-w-4xl mx-auto">

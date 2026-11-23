@@ -68,7 +68,7 @@ export default async function ContactPage() {
                   {email && (
                     <a
                       href={`mailto:${email}`}
-                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface-50 border border-surface-200/60 transition-all hover:bg-brand-50/50 hover:border-brand-200 group"
+                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface-50 border border-surface-200/60 transition-colors transition-background duration-150 ease-out hover:bg-brand-50/50 hover:border-brand-200 group"
                     >
                       <div className="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 transition group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white">
                         <Mail className="w-5 h-5" />
@@ -83,7 +83,7 @@ export default async function ContactPage() {
                   {phone && (
                     <a
                       href={`tel:${phone}`}
-                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface-50 border border-surface-200/60 transition-all hover:bg-brand-50/50 hover:border-brand-200 group"
+                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface-50 border border-surface-200/60 transition-colors transition-background duration-150 ease-out hover:bg-brand-50/50 hover:border-brand-200 group"
                     >
                       <div className="w-12 h-12 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 transition group-hover:scale-105 group-hover:bg-brand-600 group-hover:text-white">
                         <Phone className="w-5 h-5" />
@@ -100,7 +100,7 @@ export default async function ContactPage() {
                       href={`https://wa.me/${whatsapp.replace(/[^0-9]/g, '')}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface-50 border border-surface-200/60 transition-all hover:bg-green-50/50 hover:border-green-200 group"
+                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface-50 border border-surface-200/60 transition-colors transition-background duration-150 ease-out hover:bg-green-50/50 hover:border-green-200 group"
                     >
                       <div className="w-12 h-12 rounded-xl bg-green-100 text-green-700 flex items-center justify-center shrink-0 transition group-hover:scale-105 group-hover:bg-green-600 group-hover:text-white">
                         <MessageCircle className="w-5 h-5" />

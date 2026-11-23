@@ -30,7 +30,7 @@ export function Header({ settings }: HeaderProps) {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 transition-all duration-300 backdrop-blur-md border-b',
+        'sticky top-0 z-50 transition-property: background-color, border-color, box-shadow, transform transition-duration-300 transition-timing-function-ease-out backdrop-blur-md border-b',
         scrolled
           ? 'bg-white/90 border-surface-200/80 shadow-sm py-3'
           : 'bg-white/70 border-surface-200/40 py-4'
@@ -39,7 +39,7 @@ export function Header({ settings }: HeaderProps) {
       <div className="container flex items-center justify-between">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3 group">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-brand-500 to-accent-500 text-white flex items-center justify-center shadow-lg shadow-brand/25 transition-all duration-300 group-hover:scale-105">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 via-brand-500 to-accent-500 text-white flex items-center justify-center shadow-lg shadow-brand/25 transition-transform duration-300 ease-out group-hover:scale-105">
             <Plane className="w-6 h-6 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
           </div>
           <div className="flex flex-col">
@@ -61,7 +61,7 @@ export function Header({ settings }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'text-sm font-medium transition-all duration-200',
+                  'text-sm font-medium transition-colors duration-200',
                   isActive
                     ? 'text-brand-600 font-semibold'
                     : 'text-surface-600 hover:text-brand-700'
@@ -105,7 +105,7 @@ export function Header({ settings }: HeaderProps) {
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={cn(
-                    'px-4 py-4 rounded-2xl text-base font-medium transition-all',
+                    'px-4 py-4 rounded-2xl text-base font-medium transition-colors',
                     isActive
                       ? 'bg-brand-50 text-brand-700 font-semibold shadow-sm'
                       : 'text-surface-700 hover:bg-surface-50'

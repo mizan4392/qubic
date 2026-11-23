@@ -67,7 +67,7 @@ export function ContentPageRenderer({ page }: { page: ContentPageData }) {
                   <div
                     key={i}
                     className={cn(
-                      'rounded-2xl border bg-white shadow-sm transition-all duration-300 overflow-hidden',
+                      'rounded-2xl border bg-white shadow-sm transition-borders transition-shadow duration-300 ease-out overflow-hidden',
                       isExpanded ? 'border-brand-300 ring-2 ring-brand-500/10 shadow-md' : 'border-surface-200 hover:border-surface-300'
                     )}
                   >

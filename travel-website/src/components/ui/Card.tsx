@@ -10,8 +10,8 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 const variantClasses = {
   default: 'bg-white rounded-3xl border border-surface-200 shadow-travel-sm',
-  hover: 'bg-white rounded-3xl border border-surface-200 shadow-travel-sm transition-all duration-300 hover:shadow-travel-xl hover:border-brand-300 hover:-translate-y-2',
-  interactive: 'bg-white rounded-3xl border border-surface-200 shadow-travel-sm transition-all duration-300 hover:shadow-travel-xl hover:border-brand-300 hover:-translate-y-2 hover:shadow-brand/20 cursor-pointer',
+  hover: 'bg-white rounded-3xl border border-surface-200 shadow-travel-sm transition-transform transition-shadow duration-300 ease-out hover:shadow-travel-xl hover:border-brand-300 hover:-translate-y-2',
+  interactive: 'bg-white rounded-3xl border border-surface-200 shadow-travel-sm transition-transform transition-shadow duration-300 ease-out hover:shadow-travel-xl hover:border-brand-300 hover:-translate-y-2 hover:shadow-brand/20 cursor-pointer',
   padded: 'bg-white rounded-3xl border border-surface-200 shadow-travel-sm p-6 lg:p-8',
 }
 

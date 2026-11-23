@@ -73,7 +73,7 @@ export default async function ServicesPage() {
                     </p>
                   </div>
                   <div className="px-6 sm:px-8 pb-6 sm:pb-8 pt-0">
-                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all">
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-gap duration-150 ease-out">
                       Learn more <ArrowRight className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </div>

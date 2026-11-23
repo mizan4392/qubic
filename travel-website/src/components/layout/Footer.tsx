@@ -40,17 +40,17 @@ export function Footer({ settings }: FooterProps) {
             </p>
             <div className="flex gap-4 mt-8">
               {settings?.socials?.facebook && (
-                <a href={settings.socials.facebook} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-surface-400 hover:text-brand-300 hover:bg-brand-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Facebook">
+                <a href={settings.socials.facebook} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-surface-400 hover:text-brand-300 hover:bg-brand-600 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Facebook">
                   <span className="sr-only">Facebook</span>
                 </a>
               )}
               {settings?.socials?.instagram && (
-                <a href={settings.socials.instagram} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-surface-400 hover:text-brand-300 hover:bg-brand-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Instagram">
+                <a href={settings.socials.instagram} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-surface-400 hover:text-brand-300 hover:bg-brand-600 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Instagram">
                   <span className="sr-only">Instagram</span>
                 </a>
               )}
               {settings?.socials?.twitter && (
-                <a href={settings.socials.twitter} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-surface-400 hover:text-brand-300 hover:bg-brand-600 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Twitter">
+                <a href={settings.socials.twitter} className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-surface-400 hover:text-brand-300 hover:bg-brand-600 transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500" aria-label="Twitter">
                   <span className="sr-only">Twitter</span>
                 </a>
               )}
@@ -105,7 +105,7 @@ export function Footer({ settings }: FooterProps) {
             {email && (
               <a
                 href={`mailto:${email}`}
-                className="flex items-start gap-4 mb-4 p-4 rounded-2xl bg-white/5 border border-white/10 text-white transition-all hover:bg-white/10 hover:border-brand-300/50"
+                className="flex items-start gap-4 mb-4 p-4 rounded-2xl bg-white/5 border border-white/10 text-white transition-colors transition-background duration-150 ease-out hover:bg-white/10 hover:border-brand-300/50"
               >
                 <div className="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 transition group-hover:bg-brand-600 group-hover:text-white">
                   <Mail className="w-5 h-5" />
@@ -119,7 +119,7 @@ export function Footer({ settings }: FooterProps) {
             {phone && (
               <a
                 href={`tel:${phone}`}
-                className="flex items-start gap-4 mb-4 p-4 rounded-2xl bg-white/5 border border-white/10 text-white transition-all hover:bg-white/10 hover:border-brand-300/50"
+                className="flex items-start gap-4 mb-4 p-4 rounded-2xl bg-white/5 border border-white/10 text-white transition-colors duration-150 ease-out hover:bg-white/10 hover:border-brand-300/50"
               >
                 <div className="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0 transition group-hover:bg-brand-600 group-hover:text-white">
                   <Phone className="w-5 h-5" />

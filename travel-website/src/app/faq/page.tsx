@@ -42,11 +42,11 @@ export default async function FAQPage() {
             {faqs.map((faq, i) => (
               <details
                 key={faq.id}
-                className="group bg-white border border-surface-200 rounded-2xl p-6 sm:p-8 shadow-travel-sm transition-all duration-300 hover:shadow-travel-md hover:border-brand-300/50"
+                className="group bg-white border border-surface-200 rounded-2xl p-6 sm:p-8 shadow-travel-sm transition-shadow transition-borders duration-300 ease-out hover:shadow-travel-md hover:border-brand-300/50"
               >
                 <summary className="font-semibold text-surface-900 cursor-pointer list-none flex items-center justify-between">
                   <span>{faq.question}</span>
-                  <span className="w-6 h-6 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center group-open:bg-brand-600 group-open:text-white transition-all">
+                  <span className="w-6 h-6 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center group-open:bg-brand-600 group-open:text-white transition-transform duration-200 ease-out">
                     ▼
                   </span>
                 </summary>

@@ -61,7 +61,7 @@ export default async function GuidesPage() {
                 </p>
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-all"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 group-hover:gap-2.5 transition-gap duration-150 ease-out"
                 >
                   Read guide <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
