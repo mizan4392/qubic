@@ -32,18 +32,18 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       {/* Hero Section */}
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate overflow-hidden bg-surface-950 py-24 sm:py-32 lg:py-44"
+        className="relative isolate overflow-hidden bg-surface-950 size-full min-h-screen"
       >
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[url('/images/travel-hero-art.svg')] bg-cover bg-center bg-no-repeat opacity-30 mix-blend-overlay"
+          className="absolute inset-0 size-full bg-[url('/images/travel-visa-hero-1672.webp')] bg-cover bg-center bg-no-repeat"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-surface-950/95 via-surface-950/80 to-surface-950/100 backdrop-blur-sm"
+          className="absolute inset-0 size-full bg-gradient-to-b from-surface-950/95 via-surface-950/70 to-surface-950/90"
         />
 
-        <div className="container relative z-10 min-h-[40rem] flex flex-col items-center justify-center py-20 sm:min-h-[56rem]">
+        <div className="container relative z-10 size-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28">
           <motion.div
             initial={itemVariants.hidden}
             animate={itemVariants.visible}
@@ -393,7 +393,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       <section className="section relative isolate overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900">
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[url('/images/travel-hero-art.svg')] bg-cover bg-center bg-no-repeat opacity-10 mix-blend-overlay"
+          className="absolute inset-0 bg-[url('/images/hero-background.svg')] bg-cover bg-center bg-no-repeat opacity-10 mix-blend-overlay"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-transparent to-transparent" />
         <div className="container relative z-10 text-center max-w-4xl mx-auto">

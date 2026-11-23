@@ -1,0 +1,215 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "Qubic International Travel Global Travel & Visas" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e9]:
+          - generic [ref=e10]: Qubic International Travel
+          - generic [ref=e11]: Global Travel & Visas
+      - navigation [ref=e12]:
+        - link "Home" [ref=e13] [cursor=pointer]:
+          - /url: /
+        - link "Services" [ref=e14] [cursor=pointer]:
+          - /url: /services
+        - link "Destinations" [ref=e15] [cursor=pointer]:
+          - /url: /destinations
+        - link "Guides" [ref=e16] [cursor=pointer]:
+          - /url: /guides
+        - link "About" [ref=e17] [cursor=pointer]:
+          - /url: /about
+        - link "Contact" [ref=e18] [cursor=pointer]:
+          - /url: /contact
+      - link [ref=e20] [cursor=pointer]:
+        - /url: /contact
+        - button "Book Consultation" [ref=e21]
+  - main [ref=e24]:
+    - region "Your World, Simplified." [ref=e25]:
+      - generic [ref=e29]:
+        - generic [ref=e30]: Explore The World With Confidence
+        - heading "Your World, Simplified." [level=1] [ref=e33]
+        - paragraph [ref=e34]: Discover amazing destinations with confidence. We handle visas, flights, and everything in between.
+        - generic [ref=e35]:
+          - link [ref=e36] [cursor=pointer]:
+            - /url: /services
+            - button "Explore Services" [ref=e37]
+          - link [ref=e40] [cursor=pointer]:
+            - /url: /contact
+            - button "Get in Touch" [ref=e41]
+    - generic [ref=e44]:
+      - generic [ref=e45]:
+        - generic [ref=e46]: 150+
+        - paragraph [ref=e47]: Destinations
+      - generic [ref=e48]:
+        - generic [ref=e49]: 98%
+        - paragraph [ref=e50]: Visa Approval Rate
+      - generic [ref=e51]:
+        - generic [ref=e52]: 24h
+        - paragraph [ref=e53]: Support
+      - generic [ref=e54]:
+        - generic [ref=e55]: 50+
+        - paragraph [ref=e56]: Countries
+    - generic [ref=e58]:
+      - generic [ref=e59]:
+        - text: Our Services
+        - heading "What We Offer" [level=2] [ref=e60]
+        - paragraph [ref=e61]: Professional travel and visa services tailored to your needs.
+      - generic [ref=e62]:
+        - generic [ref=e64] [cursor=pointer]:
+          - img "dfd" [ref=e66]
+          - generic [ref=e67]:
+            - heading "ভিসা প্রসেসিং ও ট্রাভেল সহায়তা" [level=3] [ref=e69]
+            - paragraph [ref=e70]: বিদেশ ভ্রমণের প্রতিটি ধাপে আমরা আছি আপনার পাশে। ভিসা আবেদন, প্রয়োজনীয় ডকুমেন্ট প্রস্তুত, অ্যাপয়েন্টমেন্ট বুকিং এবং ভ্রমণ সংক্রান্ত পরামর্শসহ সকল সেবা পাবেন এক জায়গায়। অভিজ্ঞ টিমের সহযোগিতায় আপনার বিদেশ যাত্রা হোক সহজ, নিরাপদ ও ঝামেলামুক্ত।
+          - link "Learn more" [ref=e72]:
+            - /url: /services/tourist-visa-assistance-sd
+        - generic [ref=e76] [cursor=pointer]:
+          - img "dsfsdfsd" [ref=e78]
+          - generic [ref=e79]:
+            - heading "Tourist Visa Assistance" [level=3] [ref=e81]
+            - paragraph [ref=e82]: Complete support for tourist visa applications including document preparation, appointment scheduling, and submission guidance.
+          - link "Learn more" [ref=e84]:
+            - /url: /services/tourist-visa-assistance
+        - generic [ref=e88] [cursor=pointer]:
+          - generic [ref=e89]: passport
+          - generic [ref=e92]:
+            - heading "sdfsdv" [level=3] [ref=e94]
+            - paragraph [ref=e95]: dfsdf
+          - link "Learn more" [ref=e97]:
+            - /url: /services/sdfsdv
+        - generic [ref=e101] [cursor=pointer]:
+          - generic [ref=e102]: passport
+          - generic [ref=e105]:
+            - heading "Dummy Service" [level=3] [ref=e107]
+            - paragraph [ref=e108]: scfnsdjkxhfb,dxzmcvn.kxzdjv,b,zsdx.kvjn;lsgydkfhjcnaszdkcmns,djhxgvcjghszdvbf.nc/svozdxlicvkjb skxv.
+          - link "Learn more" [ref=e110]:
+            - /url: /services/dummy-service
+        - generic [ref=e114] [cursor=pointer]:
+          - generic [ref=e115]: briefcase
+          - generic [ref=e118]:
+            - heading "Business Visa Services" [level=3] [ref=e120]
+            - paragraph [ref=e121]: Specialized business visa processing for corporate travelers, including invitation letters and expedited options.
+          - link "Learn more" [ref=e123]:
+            - /url: /services/business-visa-services
+        - generic [ref=e127] [cursor=pointer]:
+          - generic [ref=e128]: passport
+          - generic [ref=e131]:
+            - heading "jhjhjhbjhgjhgj" [level=3] [ref=e133]
+            - paragraph [ref=e134]: asefhsdkjfhsdj,f
+          - link "Learn more" [ref=e136]:
+            - /url: /services/jhjhjhbjhgjhgj
+    - generic [ref=e140]:
+      - generic [ref=e141]:
+        - text: Destinations
+        - heading "Explore the World" [level=2] [ref=e142]
+        - paragraph [ref=e143]: Curated destinations with expert local knowledge.
+      - generic [ref=e144]:
+        - generic [ref=e146] [cursor=pointer]:
+          - generic [ref=e147]:
+            - img "dfxd" [ref=e148]
+            - generic [ref=e149]: $899+
+            - generic [ref=e150]: Indonesia
+          - generic [ref=e154]:
+            - 'heading "DRAFT: Bali, Indonesia" [level=3] [ref=e156]'
+            - paragraph [ref=e157]: Draft example - Tropical paradise with temples, rice terraces, and vibrant culture.
+            - link "View details" [ref=e159]:
+              - /url: /destinations/draft-bali-indonesia
+        - generic [ref=e163] [cursor=pointer]:
+          - generic [ref=e164]:
+            - img "dfdf" [ref=e165]
+            - generic [ref=e166]: $1,299+
+            - generic [ref=e167]: Japan
+          - generic [ref=e171]:
+            - 'heading "DRAFT: Kyoto, Japan" [level=3] [ref=e173]'
+            - paragraph [ref=e174]: Draft example - Ancient capital with temples, gardens, and traditional culture.
+            - link "View details" [ref=e176]:
+              - /url: /destinations/draft-kyoto-japan
+    - generic [ref=e180]:
+      - generic [ref=e181]:
+        - text: Testimonials
+        - heading "What Our Travelers Say" [level=2] [ref=e182]
+        - paragraph [ref=e183]: Real experiences and stories from travelers who explored the world with us.
+      - generic [ref=e184]:
+        - generic [ref=e185]:
+          - paragraph [ref=e202]: “Qubic made my business visa process seamless. Their team handled everything professionally and kept me informed at every step.”
+          - generic [ref=e203]:
+            - generic [aria-hidden] [ref=e204]: SM
+            - generic [ref=e205]:
+              - paragraph [ref=e206]: Sarah Mitchell
+              - paragraph [ref=e207]: Frequent Business Traveler
+        - generic [ref=e208]:
+          - paragraph [ref=e225]: “The student visa guidance was invaluable. They coordinated with my university and ensured all documents were perfect.”
+          - generic [ref=e226]:
+            - generic [aria-hidden] [ref=e227]: JC
+            - generic [ref=e228]:
+              - paragraph [ref=e229]: James Chen
+              - paragraph [ref=e230]: Study Abroad Student
+        - generic [ref=e231]:
+          - paragraph [ref=e248]: “Our family tourist visas were processed quickly. Excellent communication and support throughout the entire process.”
+          - generic [ref=e249]:
+            - generic [aria-hidden] [ref=e250]: MR
+            - generic [ref=e251]:
+              - paragraph [ref=e252]: Maria Rodriguez
+              - paragraph [ref=e253]: Family Vacation Planner
+    - generic [ref=e258]:
+      - heading "Ready to Start Your Journey?" [level=2] [ref=e259]
+      - paragraph [ref=e260]: Contact us today for a free consultation and let us help you plan your perfect trip.
+      - link [ref=e261] [cursor=pointer]:
+        - /url: /contact
+        - button "Get Started" [ref=e262]
+  - contentinfo [ref=e265]:
+    - generic [ref=e266]:
+      - generic [ref=e267]:
+        - generic [ref=e268]:
+          - generic [ref=e269]: Qubic International TravelGlobal Travel & Visas
+          - paragraph [ref=e274]: Your trusted travel partner
+        - generic [ref=e275]:
+          - heading "Company" [level=4] [ref=e276]
+          - list [ref=e277]:
+            - listitem [ref=e278]:
+              - link "About Us" [ref=e279] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e280]:
+              - link "Careers" [ref=e281] [cursor=pointer]:
+                - /url: /careers
+            - listitem [ref=e282]:
+              - link "Press" [ref=e283] [cursor=pointer]:
+                - /url: /press
+            - listitem [ref=e284]:
+              - link "Blog" [ref=e285] [cursor=pointer]:
+                - /url: /blog
+        - generic [ref=e286]:
+          - heading "Support" [level=4] [ref=e287]
+          - list [ref=e288]:
+            - listitem [ref=e289]:
+              - link "Contact Us" [ref=e290] [cursor=pointer]:
+                - /url: /contact
+            - listitem [ref=e291]:
+              - link "FAQ" [ref=e292] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e293]:
+              - link "Help Center" [ref=e294] [cursor=pointer]:
+                - /url: /help
+        - generic [ref=e295]:
+          - heading "Legal" [level=4] [ref=e296]
+          - list [ref=e297]:
+            - listitem [ref=e298]:
+              - link "Privacy Policy" [ref=e299] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e300]:
+              - link "Terms of Service" [ref=e301] [cursor=pointer]:
+                - /url: /terms
+            - listitem [ref=e302]:
+              - link "Cookie Policy" [ref=e303] [cursor=pointer]:
+                - /url: /cookies
+        - heading "Contact" [level=4] [ref=e305]
+      - generic [ref=e306]:
+        - paragraph [ref=e307]: © 2026 Qubic International Travel. All rights reserved.
+        - generic [ref=e308]:
+          - link "Privacy Policy" [ref=e309] [cursor=pointer]:
+            - /url: /privacy
+          - link "Terms of Service" [ref=e310] [cursor=pointer]:
+            - /url: /terms
+          - link "Cookie Policy" [ref=e311] [cursor=pointer]:
+            - /url: /cookies
+  - button "Open Next.js Dev Tools" [ref=e317] [cursor=pointer]
