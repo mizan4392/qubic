@@ -79,6 +79,7 @@ export function InquiryForm({ onSuccess, onError }: InquiryFormProps) {
         id="name"
         name="name"
         placeholder="John Doe"
+        autoComplete="name"
         required
         value={formErrors.name || ''}
         onChange={(e) => setFormErrors(prev => ({ ...prev, name: e.target.value }))}
@@ -91,6 +92,7 @@ export function InquiryForm({ onSuccess, onError }: InquiryFormProps) {
         id="email"
         name="email"
         type="email"
+        autoComplete="email"
         placeholder="john.doe@example.com"
         required
         value={formErrors.email || ''}
@@ -103,6 +105,8 @@ export function InquiryForm({ onSuccess, onError }: InquiryFormProps) {
       <Input
         id="phone"
         name="phone"
+        type="tel"
+        autoComplete="tel"
         placeholder="+1 (555) 123-4567"
         value={formErrors.phone || ''}
         onChange={(e) => setFormErrors(prev => ({ ...prev, phone: e.target.value }))}
@@ -128,6 +132,7 @@ export function InquiryForm({ onSuccess, onError }: InquiryFormProps) {
         id="message"
         name="message"
         rows={4}
+        autoComplete="off"
         placeholder="Describe your inquiry..."
         value={formErrors.message || ''}
         onChange={(e) => setFormErrors(prev => ({ ...prev, message: e.target.value }))}

@@ -247,6 +247,7 @@
     font-weight: 700;
     color: theme('colors.surface-950');
     font-family: var(--font-display);
+    text-wrap: balance;
   }
 
   .section-subtitle {

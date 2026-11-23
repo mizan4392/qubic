@@ -32,7 +32,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       {/* Hero Section */}
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate overflow-hidden bg-surface-950 size-full min-h-screen"
+        className="relative isolate overflow-hidden bg-surface-950 size-full min-h-screen [&:not(safari)]:env-safe-area-inset-top-[env(safe-area-inset-top)]"
       >
         <div
           aria-hidden="true"
@@ -48,7 +48,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
             initial={itemVariants.hidden}
             animate={itemVariants.visible}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-5xl w-full text-center px-4"
+            className="max-w-5xl w-full text-center px-4 min-w-0"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}

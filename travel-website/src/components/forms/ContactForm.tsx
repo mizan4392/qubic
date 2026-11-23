@@ -41,23 +41,23 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-6">
       <div>
         <Label htmlFor="name">Name</Label>
-        <Input id="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
+        <Input id="name" autoComplete="name" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} required />
       </div>
       <div>
         <Label htmlFor="email">Email</Label>
-        <Input id="email" type="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
+        <Input id="email" type="email" autoComplete="email" value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} required />
       </div>
       <div>
         <Label htmlFor="phone">Phone</Label>
-        <Input id="phone" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
+        <Input id="phone" type="tel" autoComplete="tel" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} />
       </div>
       <div>
         <Label htmlFor="subject">Subject</Label>
-        <Input id="subject" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} required />
+        <Input id="subject" autoComplete="off" value={formData.subject} onChange={(e) => setFormData({ ...formData, subject: e.target.value })} required />
       </div>
       <div>
         <Label htmlFor="message">Message</Label>
-        <Textarea id="message" rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} required />
+        <Textarea id="message" autoComplete="off" rows={5} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} required />
       </div>
       <Button type="submit" disabled={status === 'submitting'}>
         {status === 'submitting' ? 'Sending...' : 'Send Message'}
