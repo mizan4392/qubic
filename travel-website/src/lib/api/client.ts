@@ -1,5 +1,11 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000/api/v1'
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
 const REVALIDATE = Number(process.env.NEXT_REVALIDATE_SECONDS || '60')
+
+if (!API_BASE_URL) {
+  throw new Error('NEXT_PUBLIC_API_BASE_URL must be configured')
+}
+
+const API_ORIGIN = new URL(API_BASE_URL).origin
 
 export const API_CONFIG = {
   baseUrl: API_BASE_URL,
@@ -9,7 +15,11 @@ export const API_CONFIG = {
 export function apiAssetUrl(path: string | null | undefined): string | null {
   if (!path) return null
   try {
-    return new URL(path, new URL(API_CONFIG.baseUrl).origin).toString()
+    const url = new URL(path, API_ORIGIN)
+    // Only allow http/https and same-origin URLs
+    if (!['http:', 'https:'].includes(url.protocol)) return null
+    if (url.origin !== API_ORIGIN) return null
+    return url.toString()
   } catch {
     return null
   }
@@ -26,18 +36,24 @@ export class ApiError extends Error {
   }
 }
 
+const REQUEST_TIMEOUT_MS = 10000
+
 async function fetchApi<T>(
   endpoint: string,
   options?: { revalidate?: number; tags?: string[] },
 ): Promise<T> {
   const url = `${API_CONFIG.baseUrl}${endpoint}`
   try {
+    const controller = new AbortController()
+    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)
     const res = await fetch(url, {
+      signal: controller.signal,
       next: {
         revalidate: options?.revalidate ?? API_CONFIG.revalidate,
         tags: options?.tags,
       },
     })
+    clearTimeout(timeoutId)
 
     if (!res.ok) {
       const data = await res.json().catch(() => null)
@@ -60,9 +76,13 @@ export async function apiGet<T>(
 
 export async function apiPost<T>(endpoint: string, body: unknown): Promise<T> {
   const url = `${API_CONFIG.baseUrl}${endpoint}`
+  const csrfToken = typeof document !== 'undefined' ? document.cookie.match('(?:^|; )x-csrf-token=([^;]*)')?.[1] : undefined
   const res = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(csrfToken ? { 'X-CSRF-Token': csrfToken } : {}),
+    },
     body: JSON.stringify(body),
   })
 

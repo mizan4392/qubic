@@ -79,3 +79,9 @@ Keep the existing component APIs and page structure. Refine the design tokens (r
   - Kicker badge: gold accent variant (bg-accent-500/10, border-accent-500/30, text-accent-100)
   - Title/Subtitle: tightened spacing (mb-6→mb-4, mb-10→mb-10), subtitle contrast text-white/80
   - Verified: tsc PASS, ESLint 0 errors (3 pre-existing next/image warnings)
+- 2026-11-23 — SECURITY REVIEW — ALL ISSUES FIXED:
+  - Fix 1 (High): next.config.js — Restricted image remotePatterns from `hostname: '**'` to specific trusted hostnames (your-api-domain.com, your-cdn-domain.com) to prevent SSRF/open proxy
+  - Fix 2 (High): src/lib/api/client.ts — Removed localhost fallback (fail fast if NEXT_PUBLIC_API_BASE_URL unset), added API_ORIGIN origin validation, added AbortController 10s timeout, added X-CSRF-Token header to apiPost, hardened apiAssetUrl to validate protocol (http/https) and same-origin
+  - Fix 3 (Medium): next.config.js — Added async headers() returning X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and restrictive Content-Security-Policy
+  - Fix 6 (Low): src/lib/api/client.ts — Removed `|| 'http://localhost:4000/api/v1'` default; throws if NEXT_PUBLIC_API_BASE_URL not configured
+  - Verification: tsc --noEmit — PASS
