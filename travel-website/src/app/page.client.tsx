@@ -1,6 +1,4 @@
 'use client'
-
-import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, Globe, Star, Quote, MapPin, Clock, Plane } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -16,11 +14,6 @@ interface HomeClientProps {
   services: Service[]
   destinations: Destination[]
   testimonials: Testimonial[]
-}
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
 }
 
 export function HomeClient({ settings, services, destinations, testimonials }: HomeClientProps) {
@@ -44,33 +37,23 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
         />
 
         <div className="container relative z-10 size-full flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-20 sm:pt-24 lg:pt-28">
-          <motion.div
-            initial={itemVariants.hidden}
-            animate={itemVariants.visible}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-5xl w-full text-center px-4 min-w-0"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-accent-500/10 backdrop-blur-sm border border-accent-500/30 text-accent-100 text-xs font-semibold tracking-wider uppercase shadow-lg shadow-accent/20"
-            >
+          <div className="max-w-5xl w-full text-center px-4 min-w-0 animate-fade-in animate-slide-up stagger-2">
+            <div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-accent-500/10 backdrop-blur-sm border border-accent-500/30 text-accent-100 text-xs font-semibold tracking-wider uppercase shadow-lg shadow-accent/20 stagger-1 animate-fade-in animate-slide-up">
               <Plane className="w-3.5 h-3.5 text-accent-200" />
               Explore The World With Confidence
-            </motion.div>
+            </div>
 
             <h1
               id="home-hero-title"
-              className="display-xl text-white mb-4 tracking-[-0.03em]"
+              className="display-xl text-white mb-4 tracking-[-0.03em] animate-fade-in animate-slide-up stagger-3"
             >
               {heroTitle}
             </h1>
-            <p className="text-lg lg:text-xl text-white/80 font-medium mb-10 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-lg lg:text-xl text-white/80 font-medium mb-10 leading-relaxed max-w-2xl mx-auto animate-fade-in animate-slide-up stagger-4">
               {heroSubtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-5 justify-center">
+            <div className="flex flex-col sm:flex-row gap-5 justify-center animate-fade-in animate-slide-up stagger-5">
               <Link href="/services">
                 <Button
                   size="lg"
@@ -90,7 +73,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                 </Button>
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -98,50 +81,57 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       <section className="relative isolate overflow-hidden bg-white py-12 sm:py-16 border-t border-surface-200/50">
         <div className="absolute inset-0 bg-gradient-to-b from-white/60 to-transparent pointer-events-none" />
         <div className="container relative z-10">
-          <motion.div
-            initial={itemVariants.hidden}
-            animate={itemVariants.visible}
-            transition={{ delay: 0.4, duration: 0.6 }}
-            className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 border-y border-surface-200/60 py-8 sm:py-12"
-          >
-            <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">150+</div>
-              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Destinations</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 sm:gap-12 border-y border-surface-200/60 py-8 sm:py-12 animate-fade-in animate-slide-up stagger-1">
+            <div className="text-center stagger-2 animate-fade-in animate-slide-up">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">
+                150+
+              </div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">
+                Destinations
+              </p>
             </div>
-            <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">98%</div>
-              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Visa Approval Rate</p>
+            <div className="text-center stagger-3 animate-fade-in animate-slide-up">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">
+                98%
+              </div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">
+                Visa Approval Rate
+              </p>
             </div>
-            <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">24h</div>
-              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Support</p>
+            <div className="text-center stagger-4 animate-fade-in animate-slide-up">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">
+                24h
+              </div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">
+                Support
+              </p>
             </div>
-            <div className="text-center">
-              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">50+</div>
-              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">Countries</p>
+            <div className="text-center stagger-5 animate-fade-in animate-slide-up">
+              <div className="text-3xl lg:text-4xl font-bold text-surface-950 font-[family-name:var(--font-display)] mb-1">
+                50+
+              </div>
+              <p className="text-surface-500 text-sm font-medium uppercase tracking-wider">
+                Countries
+              </p>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Services Section */}
       <section className="section bg-surface-50">
         <div className="container">
-          <motion.div
-            initial={itemVariants.hidden}
-            whileInView={itemVariants.visible}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="section-header"
-          >
-            <Badge variant="primary" className="mb-4">
+          <div className="section-header animate-fade-in animate-slide-up stagger-1">
+            <Badge variant="primary" className="mb-4 stagger-2 animate-fade-in animate-slide-up">
               Our Services
             </Badge>
-            <h2 className="section-title">What We Offer</h2>
-            <p className="section-subtitle">
+            <h2 className="section-title stagger-3 animate-fade-in animate-slide-up">
+              What We Offer
+            </h2>
+            <p className="section-subtitle stagger-4 animate-fade-in animate-slide-up">
               Professional travel and visa services tailored to your needs.
             </p>
-          </motion.div>
+          </div>
 
           {services.length === 0 ? (
             <EmptyState
@@ -149,16 +139,17 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
               description="Services will appear here once published."
             />
           ) : (
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in animate-slide-up stagger-5">
               {services.map((service, idx) => (
-                <motion.div
+                <div
                   key={service.id}
-                  initial={itemVariants.hidden}
-                  whileInView={itemVariants.visible}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08, duration: 0.5 }}
+                  className="animate-fade-in animate-slide-up"
+                  style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
                 >
-                  <Card variant="interactive" className="h-full flex flex-col overflow-hidden">
+                  <Card
+                    variant="interactive"
+                    className="h-full flex flex-col overflow-hidden stagger-1 animate-fade-in animate-slide-up"
+                  >
                     <div className="relative aspect-[16/10] overflow-hidden bg-surface-100">
                       {service.imageUrl ? (
                         <img
@@ -174,9 +165,12 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                           </span>
                         </div>
                       )}
-                      {Boolean(((service as unknown) as Record<string, unknown>).featured) && (
+                      {Boolean((service as unknown as Record<string, unknown>).featured) && (
                         <div className="absolute top-4 left-4 z-20 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-600 text-white text-xs font-semibold shadow-brand">
-                          <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" aria-hidden="true" />
+                          <span
+                            className="w-2 h-2 rounded-full bg-green-400 animate-pulse"
+                            aria-hidden="true"
+                          />
                           Featured
                         </div>
                       )}
@@ -186,8 +180,10 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                         <h3 className="heading-md group-hover:text-brand-600 transition-colors">
                           {service.title}
                         </h3>
-                        {Boolean(((service as unknown) as Record<string, unknown>).featured) && (
-                          <Badge variant="accent" size="sm">Popular</Badge>
+                        {Boolean((service as unknown as Record<string, unknown>).featured) && (
+                          <Badge variant="accent" size="sm">
+                            Popular
+                          </Badge>
                         )}
                       </div>
                       <p className="body-sm text-surface-600 line-clamp-3 leading-relaxed flex-1">
@@ -203,7 +199,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                       </Link>
                     </div>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           )}
@@ -213,19 +209,17 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       {/* Destinations Section */}
       <section className="section bg-white">
         <div className="container">
-          <motion.div
-            initial={itemVariants.hidden}
-            whileInView={itemVariants.visible}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="section-header"
-          >
-            <Badge variant="accent" className="mb-4">
+          <div className="section-header animate-fade-in animate-slide-up stagger-1">
+            <Badge variant="accent" className="mb-4 stagger-2 animate-fade-in animate-slide-up">
               Destinations
             </Badge>
-            <h2 className="section-title">Explore the World</h2>
-            <p className="section-subtitle">Curated destinations with expert local knowledge.</p>
-          </motion.div>
+            <h2 className="section-title stagger-3 animate-fade-in animate-slide-up">
+              Explore the World
+            </h2>
+            <p className="section-subtitle stagger-4 animate-fade-in animate-slide-up">
+              Curated destinations with expert local knowledge.
+            </p>
+          </div>
 
           {destinations.length === 0 ? (
             <EmptyState
@@ -233,16 +227,17 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
               description="Destinations will appear here once published."
             />
           ) : (
-            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3 animate-fade-in animate-slide-up stagger-5">
               {destinations.map((dest, idx) => (
-                <motion.div
+                <div
                   key={dest.id}
-                  initial={itemVariants.hidden}
-                  whileInView={itemVariants.visible}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.08, duration: 0.5 }}
+                  className="animate-fade-in animate-slide-up"
+                  style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
                 >
-                  <Card variant="interactive" className="h-full flex flex-col overflow-hidden">
+                  <Card
+                    variant="interactive"
+                    className="h-full flex flex-col overflow-hidden stagger-1 animate-fade-in animate-slide-up"
+                  >
                     <div className="relative aspect-[4/3] overflow-hidden bg-surface-200 group">
                       {dest.imageUrl ? (
                         <img
@@ -269,9 +264,9 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                         <h3 className="heading-md group-hover:text-brand-600 transition-colors">
                           {dest.title}
                         </h3>
-                        {Boolean(((dest as unknown) as Record<string, unknown>).duration) && (
+                        {Boolean((dest as unknown as Record<string, unknown>).duration) && (
                           <Badge variant="neutral" size="sm">
-                            {String(((dest as unknown) as Record<string, unknown>).duration)}
+                            {String((dest as unknown as Record<string, unknown>).duration)}
                           </Badge>
                         )}
                       </div>
@@ -288,7 +283,7 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                       </div>
                     </div>
                   </Card>
-                </motion.div>
+                </div>
               ))}
             </div>
           )}
@@ -296,26 +291,22 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
       </section>
 
       {/* Testimonials Section */}
-      {testimonials.length > 0 && (
+      {/* {testimonials.length > 0 && (
         <section className="section bg-surface-50">
           <div className="container">
-            <motion.div
-              initial={itemVariants.hidden}
-              whileInView={itemVariants.visible}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="section-header"
-            >
-              <Badge variant="success" className="mb-4">
+            <div className="section-header animate-fade-in animate-slide-up stagger-1">
+              <Badge variant="success" className="mb-4 stagger-2 animate-fade-in animate-slide-up">
                 Testimonials
               </Badge>
-              <h2 className="section-title">What Our Travelers Say</h2>
-              <p className="section-subtitle">
+              <h2 className="section-title stagger-3 animate-fade-in animate-slide-up">
+                What Our Travelers Say
+              </h2>
+              <p className="section-subtitle stagger-4 animate-fade-in animate-slide-up">
                 Real experiences and stories from travelers who explored the world with us.
               </p>
-            </motion.div>
+            </div>
 
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 animate-fade-in animate-slide-up stagger-5">
               {testimonials.map((t, idx) => {
                 const initials = t.name
                   ? t.name
@@ -327,61 +318,149 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
                   : 'TR'
 
                 return (
-                  <motion.div
+                  <div
                     key={t.id}
-                    initial={itemVariants.hidden}
-                    whileInView={itemVariants.visible}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.08, duration: 0.5 }}
-                    className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-travel-md transition-transform transition-borders transition-shadow duration-300 ease-out hover:-translate-y-2 hover:border-brand-300 hover:shadow-travel-xl relative"
+                    className="animate-fade-in animate-slide-up stagger-6"
+                    style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
                   >
-                    <div>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="flex items-center gap-1">
-                          {Array.from({ length: Math.min(Math.max(t.rating || 5, 1), 5) }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className="w-4 h-4 fill-amber-400 text-amber-400"
-                              aria-hidden="true"
-                            />
-                          ))}
+                    <div className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-travel-md transition-transform transition-borders transition-shadow duration-300 ease-out hover:-translate-y-2 hover:border-brand-300 hover:shadow-travel-xl relative stagger-7 animate-fade-in animate-slide-up">
+                      <div>
+                        <div className="flex items-center justify-between mb-5">
+                          <div className="flex items-center gap-1">
+                            {Array.from({ length: Math.min(Math.max(t.rating || 5, 1), 5) }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className="w-4 h-4 fill-amber-400 text-amber-400"
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
+                          <Quote className="w-7 h-7 text-brand-100" aria-hidden="true" />
                         </div>
-                        <Quote className="w-7 h-7 text-brand-100" aria-hidden="true" />
-                      </div>
 
-                      <p className="text-surface-700 text-base leading-relaxed mb-6 italic">
-                        &ldquo;{t.text}&rdquo;
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-3.5 pt-5 border-t border-surface-100">
-                      {t.imageUrl ? (
-                        <img
-                          src={apiAssetUrl(t.imageUrl) ?? t.imageUrl}
-                          alt={t.name}
-                          className="w-12 h-12 rounded-full object-cover ring-2 ring-brand-100 shadow-sm"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div
-                          className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-md shadow-brand/20"
-                          aria-hidden="true"
-                        >
-                          {initials}
-                        </div>
-                      )}
-                      <div className="min-w-0">
-                        <p className="font-semibold text-surface-950 text-sm truncate">
-                          {t.name}
+                        <p className="text-surface-700 text-base leading-relaxed mb-6 italic">
+                          &ldquo;{t.text}&rdquo;
                         </p>
-                        {t.role && (
-                          <p className="text-xs text-surface-500 truncate mt-0.5">
-                            {t.role}
-                          </p>
+                      </div>
+
+                      <div className="flex items-center gap-3.5 pt-5 border-t border-surface-100">
+                        {t.imageUrl ? (
+                          <img
+                            src={apiAssetUrl(t.imageUrl) ?? t.imageUrl}
+                            alt={t.name}
+                            className="w-12 h-12 rounded-full object-cover ring-2 ring-brand-100 shadow-sm"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-md shadow-brand/20"
+                            aria-hidden="true"
+                          >
+                            {initials}
+                          </div>
                         )}
+                        <div className="min-w-0">
+                          <p className="font-semibold text-surface-950 text-sm truncate">
+                            {t.name}
+                          </p>
+                          {t.role && (
+                            <p className="text-xs text-surface-500 truncate mt-0.5">
+                              {t.role}
+                            </p>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
+             
+              ))}
+            </div>
+          </div>
+        </section>
+      )} */}
+
+      {/* Testimonials Section */}
+      {testimonials.length > 0 && (
+        <section className="section bg-surface-50">
+          <div className="container">
+            <div className="section-header animate-fade-in animate-slide-up stagger-1">
+              <Badge variant="success" className="mb-4 stagger-2 animate-fade-in animate-slide-up">
+                Testimonials
+              </Badge>
+              <h2 className="section-title stagger-3 animate-fade-in animate-slide-up">
+                What Our Travelers Say
+              </h2>
+              <p className="section-subtitle stagger-4 animate-fade-in animate-slide-up">
+                Real experiences and stories from travelers who explored the world with us.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3 animate-fade-in animate-slide-up stagger-5">
+              {testimonials.map((t, idx) => {
+                const initials = t.name
+                  ? t.name
+                      .split(' ')
+                      .map((n) => n[0])
+                      .slice(0, 2)
+                      .join('')
+                      .toUpperCase()
+                  : 'TR'
+
+                return (
+                  <div
+                    key={t.id}
+                    className="animate-fade-in animate-slide-up stagger-6"
+                    style={{ animationDelay: `${0.08 * (idx + 1)}s` }}
+                  >
+                    <div className="flex flex-col justify-between rounded-3xl border border-surface-200 bg-white p-6 sm:p-8 shadow-travel-md transition-transform transition-borders transition-shadow duration-300 ease-out hover:-translate-y-2 hover:border-brand-300 hover:shadow-travel-xl relative stagger-7 animate-fade-in animate-slide-up">
+                      <div>
+                        <div className="flex items-center justify-between mb-5">
+                          <div className="flex items-center gap-1">
+                            {Array.from({
+                              length: Math.min(Math.max(t.rating || 5, 1), 5),
+                            }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className="w-4 h-4 fill-amber-400 text-amber-400"
+                                aria-hidden="true"
+                              />
+                            ))}
+                          </div>
+                          <Quote className="w-7 h-7 text-brand-100" aria-hidden="true" />
+                        </div>
+
+                        <p className="text-surface-700 text-base leading-relaxed mb-6 italic">
+                          &ldquo;{t.text}&rdquo;
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-3.5 pt-5 border-t border-surface-100">
+                        {t.imageUrl ? (
+                          <img
+                            src={apiAssetUrl(t.imageUrl) ?? t.imageUrl}
+                            alt={t.name}
+                            className="w-12 h-12 rounded-full object-cover ring-2 ring-brand-100 shadow-sm"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div
+                            className="w-12 h-12 rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white font-semibold text-sm flex items-center justify-center shrink-0 shadow-md shadow-brand/20"
+                            aria-hidden="true"
+                          >
+                            {initials}
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <p className="font-semibold text-surface-950 text-sm truncate">
+                            {t.name}
+                          </p>
+                          {t.role && (
+                            <p className="text-xs text-surface-500 truncate mt-0.5">{t.role}</p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 )
               })}
             </div>
@@ -397,26 +476,23 @@ export function HomeClient({ settings, services, destinations, testimonials }: H
         />
         <div className="absolute inset-0 bg-gradient-to-t from-brand-900/90 via-transparent to-transparent" />
         <div className="container relative z-10 text-center max-w-4xl mx-auto">
-          <motion.div
-            initial={itemVariants.hidden}
-            whileInView={itemVariants.visible}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <h2 className="display-md text-white mb-4">Ready to Start Your Journey?</h2>
-            <p className="body-lg text-brand-100 mb-10 max-w-2xl mx-auto leading-relaxed">
+          <div className="animate-fade-in animate-slide-up stagger-1">
+            <h2 className="display-md text-white mb-4 stagger-2 animate-fade-in animate-slide-up">
+              Ready to Start Your Journey?
+            </h2>
+            <p className="body-lg text-brand-100 mb-10 max-w-2xl mx-auto leading-relaxed stagger-3 animate-fade-in animate-slide-up">
               Contact us today for a free consultation and let us help you plan your perfect trip.
             </p>
             <Link href="/contact">
               <Button
                 size="lg"
                 variant="accent"
-                className="rounded-full shadow-accent px-10 py-4 text-base"
+                className="rounded-full shadow-accent px-10 py-4 text-base stagger-4 animate-fade-in animate-slide-up"
               >
                 Get Started <ArrowRight className="w-5 h-5 ml-1" />
               </Button>
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </>

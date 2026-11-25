@@ -18,7 +18,7 @@ export const metadata: Metadata = buildStaticMetadata(
 
 export default async function ServicesPage() {
   const services = await PUBLIC_API.services(1, 100).then((res) =>
-    res.items.filter((service) => service.published !== false)
+    res.items.filter((service) => service.published !== false),
   )
 
   return (
@@ -42,11 +42,7 @@ export default async function ServicesPage() {
         ) : (
           <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <Link
-                key={service.id}
-                href={`/services/${service.slug}`}
-                className="group block"
-              >
+              <Link key={service.id} href={`/services/${service.slug}`} className="group block">
                 <Card variant="interactive" className="h-full flex flex-col overflow-hidden">
                   <div className="relative aspect-[16/10] overflow-hidden bg-surface-100">
                     {service.imageUrl ? (

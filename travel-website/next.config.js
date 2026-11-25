@@ -1,6 +1,14 @@
 /** @type {import('next').NextConfig} */
 import { getSeoRedirects } from './scripts/seo-redirects.cjs'
 
+// Origin the public website is allowed to reach for API calls and images.
+// Derived from NEXT_PUBLIC_API_BASE_URL so it can be changed per environment
+// (e.g. http://localhost:4000 in dev, https://api.example.com in prod) without
+// editing this file. Falls back to the local dev origin for safety.
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:4000/api/v1';
+const API_ORIGIN = new URL(API_BASE_URL).origin;
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -42,7 +50,7 @@ const nextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://your-api-domain.com;",
+            value: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: ${API_ORIGIN}; font-src 'self'; connect-src 'self' https://your-api-domain.com ${API_ORIGIN};`,
           },
         ],
       },
