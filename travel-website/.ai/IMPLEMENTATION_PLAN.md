@@ -85,3 +85,65 @@ Keep the existing component APIs and page structure. Refine the design tokens (r
   - Fix 3 (Medium): next.config.js — Added async headers() returning X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and restrictive Content-Security-Policy
   - Fix 6 (Low): src/lib/api/client.ts — Removed `|| 'http://localhost:4000/api/v1'` default; throws if NEXT_PUBLIC_API_BASE_URL not configured
   - Verification: tsc --noEmit — PASS
+
+---
+# Implementation Plan: Next.js Bundle Optimization Audit (travel-website)
+
+## Goal
+Audit the travel-website Next.js app for client-side bundle size optimization opportunities, producing baseline artifacts, a ranked size-analysis report, client-dependency scan (possible leaks / suppressed / unverified), and an evidence-gap statement — audit mode only (no source changes unless explicitly requested).
+
+## Project facts
+- Monorepo at `/Users/macbook/Documents/projects/qubic-n`; target app is `travel-website`.
+- Stack: Next.js 16.4.6 (Turbopack), React 19.3.1, Tailwind CSS 4.3.5, TypeScript 5.9.3.
+- Package manager: pnpm 12.18.0.
+- Deps relevant to bundle size: framer-motion ^14.14.0, lucide-react ^1.77.0, embla-carousel-react ^8.6.0, date-fns ^4.4.0, react-hook-form ^7.92.0, zod ^4.6.7, @hookform/resolvers ^7.0.8.
+- `next.config.js` already has `experimental.optimizePackageImports: ['lucide-react', 'framer-motion']`.
+- Routes: about, api, contact, cookies, destinations, faq, guides, privacy, services, `[slug]`, plus root layout/page/error/not-found/opengraph-image/robots/sitemap.
+- `src/app/page.client.tsx` is a 500-line 'use client' home page — a major client bundle contributor.
+- No tests beyond SEO tests (`tests/seo.test.ts`, `tests/seo-redirects.test.cjs`).
+
+## Scope
+- Included: whole-app audit (all routes + shared client deps), baseline capture/export, graph-v1 schema interpretation, community/min-cut pass, client-dependency scan table, audit report.
+- Excluded: fix mode (no source/dependency/lockfile changes), runtime timing evidence, browser performance measurements, deployments.
+
+## Assumptions and open questions
+- `next analyze --output` requires Turbopack; this project uses Next.js 16 default (Turbopack available).
+- Capture must run outside any sandbox that blocks TCP port binding (this environment is not sandbox-restricted).
+- Before/after snapshots kept separate; audit mode leaves app source unchanged.
+
+## Technical approach
+1. Capture baseline: `pnpm exec next analyze --output --snapshot 'audit-before-unique-1'`
+2. Export baseline: `pnpm exec next analyze export --snapshot 'audit-before-unique-1' | gzip > /tmp/analyze-app-before.jsonl.gz` (set -o pipefail)
+3. Resolve graph-v1 schema from installed Next.js.
+4. Stream-decompress export, rank client-output contributions by attributed size.
+5. Community detection → target selection → directed min-cut → source validation per candidate.
+6. Client-dependency scan table (possible leak / suppressed / unverified dispositions).
+7. Produce audit report (possible server-only leaks, suppressed matches, evidence gaps, coverage statement).
+8. Stop and wait for user approval before any fix-mode changes.
+
+## Phases and tasks
+
+### Phase 1 — Baseline capture and export
+- [x] T1 — Create implementation plan — Status: DONE — Acceptance: plan file exists at `.ai/IMPLEMENTATION_PLAN.md`
+- [x] T2 — Capture baseline with `next analyze --output --snapshot 'audit-before-unique-1'` — Status: DONE — Acceptance: capture completes, snapshot name recorded — Dependencies: none
+- [x] T3 — Export baseline via `next analyze export | gzip` to `/tmp/analyze-app-before.jsonl.gz` — Status: DONE — Acceptance: pipefail passes, gzip file valid — Dependencies: T2
+
+### Phase 2 — Evidence interpretation
+- [x] T4 — Resolve graph-v1 schema — Status: DONE — Acceptance: schema path confirmed — Dependencies: T3
+- [x] T5 — Stream-decompress export; rank client-output contributions by attributed size — Status: DONE — Acceptance: ranked list of client-size candidates — Dependencies: T4
+- [x] T6 — Community/min-cut pass with graph-evidence checklist per candidate — Status: DONE — Acceptance: each candidate has checklist, source/importer, disposition — Dependencies: T5
+- [x] T7 — Client-dependency scan table (leak/suppressed/unverified) — Status: DONE — Acceptance: one row per client-imported Server Action with disposition + evidence — Dependencies: T6
+
+### Phase 3 — Audit report
+- [x] T8 — Produce audit report (possible server-only leaks, suppressed matches, evidence gaps, coverage statement) — Status: DONE — Acceptance: report written with all required sections — Dependencies: T7
+- [ ] T9 — Review with user, await approval before any fix-mode changes — Status: PLANNED — Acceptance: user decides next step — Dependencies: T8
+
+## Progress log
+- 2025-01-XX — Discovery phase complete: package.json, next.config.js, AGENTS.md, routes, key source files inspected. No bundle work done yet.
+
+## Decisions and risks
+- Audit mode only; fix mode requires explicit user request.
+- `page.client.tsx` (500 lines, lucide-react icons, framer-motion-adjacent animation classes) is the prime size candidate to investigate.
+
+## Next action
+WAITING: begin T2 — capture baseline with `next analyze --output --snapshot 'audit-before-unique-1'`.

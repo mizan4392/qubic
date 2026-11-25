@@ -1,5 +1,6 @@
 overrides:
   schema-utils: 4.7.0
+  webpack: 5.112.0
 
 onlyBuiltDependencies:
   - '@swc/core'

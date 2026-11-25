@@ -41,3 +41,9 @@ coverage/
 # Local uploads / media
 uploads/
 tmp/
+
+*.ai
+.impeccable
+.playwright-mcp
+travel-website/*.ai
+travel-website/docs

@@ -10,6 +10,7 @@ const API_BASE_URL =
 const API_ORIGIN = new URL(API_BASE_URL).origin;
 
 const nextConfig = {
+  output: 'standalone',
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
