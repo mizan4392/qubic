@@ -29,8 +29,8 @@ Connect from a local database client with host `127.0.0.1`, port `5433`,
 database `travel_api`, user `postgres`, and the `POSTGRES_PASSWORD` from the
 root `.env` (defaults to `postgres` for local development only).
 
-The browser-facing API URL defaults to `http://localhost:4000/api/v1`. The
-website also uses `API_INTERNAL_BASE_URL` for server-side requests so those
+The browser-facing API URL defaults to `http://localhost:4000/api/v1`. Both
+Next.js apps use `API_INTERNAL_BASE_URL` for server-side requests so those
 requests use the Compose network rather than the browser's `localhost`.
 
 ## Development workflow
