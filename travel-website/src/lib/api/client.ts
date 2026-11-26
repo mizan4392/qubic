@@ -1,4 +1,5 @@
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
+const API_INTERNAL_BASE_URL = process.env.API_INTERNAL_BASE_URL
 const REVALIDATE = Number(process.env.NEXT_REVALIDATE_SECONDS || '60')
 
 if (!API_BASE_URL) {
@@ -42,7 +43,11 @@ async function fetchApi<T>(
   endpoint: string,
   options?: { revalidate?: number; tags?: string[] },
 ): Promise<T> {
-  const url = `${API_CONFIG.baseUrl}${endpoint}`
+  const baseUrl =
+    typeof window === 'undefined'
+      ? API_INTERNAL_BASE_URL || API_CONFIG.baseUrl
+      : API_CONFIG.baseUrl
+  const url = `${baseUrl}${endpoint}`
   try {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS)

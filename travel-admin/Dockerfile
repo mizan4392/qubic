@@ -1,46 +1,34 @@
+FROM node:22-bookworm-slim AS base
 
-# # ---- Build Stage ----
-# FROM node:lts-alpine as builder
-
-# WORKDIR /app
-# COPY package.json package-lock.json ./
-# RUN npm install --legacy-peer-deps
-# COPY . .
-# RUN npm run build
-
-# # ---- Production Stage ----
-# FROM nginx:alpine
-
-# RUN rm -rf /usr/share/nginx/html/*
-# COPY --from=builder /app/dist /usr/share/nginx/html
-
-# EXPOSE 80
-# CMD ["nginx", "-g", "daemon off;"]
-
-FROM node:26-alpine
-
+ENV PNPM_HOME=/pnpm
+ENV PATH="${PNPM_HOME}:${PATH}"
 WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@12.11.2 --activate
 
-# Install dependencies
-COPY package*.json ./
-RUN npm install --legacy-peer-deps
+FROM base AS dependencies
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
-# Copy project
+FROM dependencies AS development
 COPY . .
-
-# Build the Vite app
-RUN npm run build
-
-# Install lightweight static server
-RUN npm install -g serve
-
-# Start the static server
-CMD ["serve", "-s", "dist", "-l", "3000"]
-
 EXPOSE 3000
+CMD ["pnpm", "exec", "next", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
 
+FROM dependencies AS build
+ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:4000/api/v1
+ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+ENV NODE_ENV=production
+COPY . .
+RUN pnpm run build
 
-
-
-
-
+FROM node:22-bookworm-slim AS production
+ENV NODE_ENV=production
+ENV PORT=3000
+ENV HOSTNAME=0.0.0.0
+WORKDIR /app
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
+EXPOSE 3000
+USER node
+CMD ["node", "server.js"]

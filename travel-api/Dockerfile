@@ -1,41 +1,36 @@
-# ---------------------------
-# Stage 1: Build the NestJS app
-# ---------------------------
-FROM node:26-alpine AS builder
+FROM node:22-bookworm-slim AS base
 
-# Set working directory
-WORKDIR /usr/src/app
+ENV PNPM_HOME=/pnpm
+ENV PATH="${PNPM_HOME}:${PATH}"
+WORKDIR /app
+RUN corepack enable && corepack prepare pnpm@12.11.2 --activate
 
-# Copy package files
-COPY package*.json ./
-COPY .env ./
-# Install dependencies
-RUN npm install --legacy-peer-deps
+FROM base AS dependencies
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --frozen-lockfile
 
-# Copy the rest of the app
+FROM dependencies AS development
 COPY . .
+EXPOSE 4000
+CMD ["pnpm", "run", "dev"]
 
-# Build the NestJS app
-RUN npm run build
+FROM dependencies AS build
+COPY . .
+RUN pnpm run build
 
-# ---------------------------
-# Stage 2: Run the NestJS app
-# ---------------------------
-FROM node:26-alpine AS runner
+FROM base AS production-dependencies
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN pnpm install --prod --frozen-lockfile
 
-# Set working directory
-WORKDIR /usr/src/app
-
-# Copy only the compiled dist folder and necessary files
-COPY --from=builder /usr/src/app/dist ./dist
-COPY package*.json ./
-COPY .env ./
-
-# Install only production dependencies
-RUN npm install --only=production --legacy-peer-deps
-
-# Expose the port (default 3000 for NestJS)
-EXPOSE 3000
-
-# Command to run the app
+FROM node:22-bookworm-slim AS production
+ENV NODE_ENV=production
+ENV PORT=4000
+ENV UPLOADS_DIR=/app/uploads
+WORKDIR /app
+COPY --from=production-dependencies --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
+COPY --chown=node:node package.json ./
+RUN mkdir -p /app/uploads && chown node:node /app/uploads
+EXPOSE 4000
+USER node
 CMD ["node", "dist/main.js"]

@@ -17,9 +17,13 @@ export const metadata: Metadata = buildStaticMetadata(
 )
 
 export default async function ServicesPage() {
-  const services = await PUBLIC_API.services(1, 100).then((res) =>
-    res.items.filter((service) => service.published !== false),
-  )
+  let services: Service[] = []
+  try {
+    const res = await PUBLIC_API.services(1, 100)
+    services = res.items.filter((service) => service.published !== false)
+  } catch {
+    services = []
+  }
 
   return (
     <section className="section bg-white">

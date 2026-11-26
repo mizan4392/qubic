@@ -8,14 +8,18 @@ export const dynamic = 'force-dynamic'
 async function getAllPages<T>(
   fetchPage: (page: number, limit: number) => Promise<PaginatedResponse<T>>,
 ): Promise<T[]> {
-  const firstPage = await fetchPage(1, 100)
-  if (firstPage.totalPages <= 1) return firstPage.items
+  try {
+    const firstPage = await fetchPage(1, 100)
+    if (firstPage.totalPages <= 1) return firstPage.items
 
-  const remainingPages = await Promise.all(
-    Array.from({ length: firstPage.totalPages - 1 }, (_, index) => fetchPage(index + 2, 100)),
-  )
+    const remainingPages = await Promise.all(
+      Array.from({ length: firstPage.totalPages - 1 }, (_, index) => fetchPage(index + 2, 100)),
+    )
 
-  return [firstPage, ...remainingPages].flatMap((response) => response.items)
+    return [firstPage, ...remainingPages].flatMap((response) => response.items)
+  } catch {
+    return []
+  }
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

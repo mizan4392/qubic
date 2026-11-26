@@ -17,9 +17,13 @@ export const metadata: Metadata = buildStaticMetadata(
 )
 
 export default async function DestinationsPage() {
-  const destinations = await PUBLIC_API.destinations(1, 100).then((res) =>
-    res.items.filter((destination) => destination.published !== false)
-  )
+  let destinations: Destination[] = []
+  try {
+    const res = await PUBLIC_API.destinations(1, 100)
+    destinations = res.items.filter((destination) => destination.published !== false)
+  } catch {
+    destinations = []
+  }
 
   return (
     <section className="section bg-surface-50">
