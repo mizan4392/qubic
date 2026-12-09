@@ -1,13 +1,11 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
 import { ADMIN_API } from "@/lib/api/admin";
 import { ApiError } from "@/lib/api/client";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -21,8 +19,7 @@ export default function LoginPage() {
     try {
       await ADMIN_API.login({ email: email.trim(), password });
       await ADMIN_API.me();
-      router.replace("/admin/dashboard");
-      router.refresh();
+      window.location.replace("/admin/dashboard");
     } catch (cause) {
       setError(
         cause instanceof ApiError

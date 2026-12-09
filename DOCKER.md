@@ -35,6 +35,12 @@ Compose passes this value into the admin image build and both apps at runtime.
 Both Next.js apps use `API_INTERNAL_BASE_URL` for server-side requests so those
 requests use the Compose network rather than the browser's `localhost`.
 
+When deploying the admin and API on different subdomains of the same parent
+domain, set `AUTH_COOKIE_DOMAIN` on the API to that shared parent domain (for
+example, `.mizan-dev.com`) so the admin server can read the API session cookie.
+Also include the exact admin origin in the API's `CORS_ORIGINS`. Leave the
+cookie domain empty for local development.
+
 ## Development workflow
 
 The app source directories are bind-mounted for hot reload. Dependencies and
