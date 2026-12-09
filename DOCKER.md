@@ -29,8 +29,10 @@ Connect from a local database client with host `127.0.0.1`, port `5433`,
 database `travel_api`, user `postgres`, and the `POSTGRES_PASSWORD` from the
 root `.env` (defaults to `postgres` for local development only).
 
-The browser-facing API URL defaults to `http://localhost:4000/api/v1`. Both
-Next.js apps use `API_INTERNAL_BASE_URL` for server-side requests so those
+Set `NEXT_PUBLIC_API_BASE_URL` in the root `.env` to choose the browser-facing
+API URL; it defaults to `http://localhost:4000/api/v1` for local development.
+Compose passes this value into the admin image build and both apps at runtime.
+Both Next.js apps use `API_INTERNAL_BASE_URL` for server-side requests so those
 requests use the Compose network rather than the browser's `localhost`.
 
 ## Development workflow
@@ -72,3 +74,13 @@ non-root `node` user. Next.js uses its standalone output. Supply production
 configuration and secrets through your deployment platform, and run database
 migrations as a separate deployment step rather than starting the development
 Compose stack in production.
+
+`NEXT_PUBLIC_API_BASE_URL` is embedded in the admin browser bundle during image
+build, so setting it only as a runtime container variable has no effect on
+browser requests. The admin Dockerfile requires this build argument. Compose
+reads it from the root `.env` and passes it to the build. For other build
+systems, configure the same variable as a build argument or build-time
+variable in your deployment settings.
+
+Configure `API_INTERNAL_BASE_URL` at runtime as well when the admin server can
+reach the API through a private network address.

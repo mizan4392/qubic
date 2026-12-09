@@ -1,5 +1,7 @@
 FROM node:22-bookworm-slim AS base
 
+ARG NEXT_PUBLIC_API_BASE_URL
+ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
 ENV PNPM_HOME=/pnpm
 ENV PATH="${PNPM_HOME}:${PATH}"
 WORKDIR /app
@@ -15,8 +17,8 @@ EXPOSE 3000
 CMD ["pnpm", "exec", "next", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
 
 FROM dependencies AS build
-ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:4000/api/v1
-ENV NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL}
+RUN test -n "$NEXT_PUBLIC_API_BASE_URL" || \
+    (echo "NEXT_PUBLIC_API_BASE_URL build argument is required" >&2 && exit 1)
 ENV NODE_ENV=production
 COPY . .
 RUN pnpm run build

@@ -8,10 +8,18 @@ import type { CurrentAdminDto } from "@/lib/types/api";
 
 export const dynamic = "force-dynamic";
 
-const API_BASE_URL =
-  process.env.API_INTERNAL_BASE_URL ||
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  "http://localhost:4000/api/v1";
+function getApiBaseUrl(): string {
+  const apiBaseUrl =
+    process.env.API_INTERNAL_BASE_URL ||
+    process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (!apiBaseUrl) {
+    throw new Error(
+      "API_INTERNAL_BASE_URL or NEXT_PUBLIC_API_BASE_URL must be configured",
+    );
+  }
+  return apiBaseUrl;
+}
+const API_BASE_URL = getApiBaseUrl();
 const SESSION_COOKIE_NAME = process.env.AUTH_COOKIE_NAME || "admin_session";
 
 function isCurrentAdmin(value: unknown): value is CurrentAdminDto {

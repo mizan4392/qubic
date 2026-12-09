@@ -129,6 +129,8 @@ services:
       context: ./travel-admin
       dockerfile: Dockerfile
       target: development
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000/api/v1}
     ports:
       - "127.0.0.1:6002:3000"
     environment:
