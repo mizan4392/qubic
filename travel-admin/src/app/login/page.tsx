@@ -40,7 +40,7 @@ export default function LoginPage() {
         message: "Signed in successfully. Opening the admin panel…",
       });
       await new Promise<void>((resolve) => window.setTimeout(resolve, 700));
-      window.location.replace("/admin/dashboard");
+      // window.location.replace("/admin/dashboard");
     } catch (cause) {
       const message =
         cause instanceof ApiError
