@@ -1,31 +1,54 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { ADMIN_API } from "@/lib/api/admin";
 import { ApiError } from "@/lib/api/client";
 
+type LoginFeedback = {
+  type: "error" | "success";
+  message: string;
+};
+
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [feedback, setFeedback] = useState<LoginFeedback | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  useEffect(() => {
+    const error = new URLSearchParams(window.location.search).get("error");
+    if (error === "session") {
+      setFeedback({
+        type: "error",
+        message:
+          "Your login was accepted, but the admin app could not verify the session. Check the API cookie domain and cookie name settings.",
+      });
+    }
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setError("");
+    setFeedback(null);
     setIsSubmitting(true);
 
     try {
       await ADMIN_API.login({ email: email.trim(), password });
       await ADMIN_API.me();
+      setFeedback({
+        type: "success",
+        message: "Signed in successfully. Opening the admin panel…",
+      });
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 700));
       window.location.replace("/admin/dashboard");
     } catch (cause) {
-      setError(
+      const message =
         cause instanceof ApiError
           ? cause.message
-          : "Unable to sign in right now. Check your connection and try again.",
-      );
+          : cause instanceof Error
+            ? `Login failed: ${cause.message}`
+            : "Login failed. Check your connection and try again.";
+      setFeedback({ type: "error", message });
     } finally {
       setIsSubmitting(false);
     }
@@ -90,12 +113,16 @@ export default function LoginPage() {
             />
           </div>
 
-          {error && (
+          {feedback && (
             <p
-              role="alert"
-              className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-sm text-red-800"
+              role={feedback.type === "error" ? "alert" : "status"}
+              className={`rounded-xl border px-3.5 py-3 text-sm ${
+                feedback.type === "error"
+                  ? "border-red-200 bg-red-50 text-red-800"
+                  : "border-green-200 bg-green-50 text-green-800"
+              }`}
             >
-              {error}
+              {feedback.message}
             </p>
           )}
 
@@ -104,7 +131,11 @@ export default function LoginPage() {
             disabled={isSubmitting}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting ? "Signing in…" : "Sign in"}
+            {isSubmitting
+              ? feedback?.type === "success"
+                ? "Opening admin…"
+                : "Signing in…"
+              : "Sign in"}
           </button>
         </form>
       </section>

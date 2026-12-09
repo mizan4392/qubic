@@ -43,7 +43,7 @@ export default async function ProtectedAdminLayout({
 }) {
   const sessionCookie = (await cookies()).get(SESSION_COOKIE_NAME);
   if (!sessionCookie) {
-    redirect("/login");
+    redirect("/login?error=session");
   }
 
   let admin: CurrentAdminDto | null = null;
@@ -76,7 +76,7 @@ export default async function ProtectedAdminLayout({
   }
 
   if (unauthorized) {
-    redirect("/login");
+    redirect("/login?error=session");
   }
 
   if (!admin) {
