@@ -1,22 +1,22 @@
 name: qubic-travel
 
 x-api-environment: &api-environment
-  NODE_ENV: development
+  NODE_ENV: production
   PORT: "4000"
   API_PREFIX: api
   API_VERSION: "1"
   DB_HOST: qubic-db
   DB_PORT: "5432"
   DB_USERNAME: ${POSTGRES_USER:-postgres}
-  DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+  DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env}
   DB_NAME: ${POSTGRES_DB:-travel_api}
   DB_SSL: "false"
-  CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:6000,http://localhost:6002}"
-  AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-local-development-secret-change-before-deploy-32chars}
+  CORS_ORIGINS: "${CORS_ORIGINS:?Set CORS_ORIGINS in the root .env}"
+  AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?Set AUTH_JWT_SECRET in the root .env}
   AUTH_JWT_EXPIRES_IN: ${AUTH_JWT_EXPIRES_IN:-1h}
   AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-admin_session}
   AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
-  ADMIN_ORIGIN: ${ADMIN_ORIGIN:-http://localhost:6002}
+  ADMIN_ORIGIN: ${ADMIN_ORIGIN:?Set ADMIN_ORIGIN in the root .env}
   UPLOADS_DIR: /app/uploads
 
 services:
@@ -27,7 +27,7 @@ services:
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-travel_api}
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -48,9 +48,6 @@ services:
     depends_on:
       qubic-db:
         condition: service_healthy
-    volumes:
-      - ./travel-api:/app
-      - api_node_modules:/app/node_modules
     restart: "no"
 
   qubic-seed:
@@ -67,16 +64,13 @@ services:
     depends_on:
       qubic-migrate:
         condition: service_completed_successfully
-    volumes:
-      - ./travel-api:/app
-      - api_node_modules:/app/node_modules
     restart: "no"
 
   qubic-server:
     build:
       context: ./travel-api
       dockerfile: Dockerfile
-      target: development
+      target: production
     ports:
       - "127.0.0.1:6001:4000"
     environment: *api-environment
@@ -84,8 +78,6 @@ services:
       qubic-migrate:
         condition: service_completed_successfully
     volumes:
-      - ./travel-api:/app
-      - api_node_modules:/app/node_modules
       - api_uploads:/app/uploads
     healthcheck:
       test:
@@ -105,56 +97,44 @@ services:
     build:
       context: ./travel-website
       dockerfile: Dockerfile
-      target: development
+      target: production
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in the root .env}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in the root .env}
+        API_INTERNAL_BASE_URL: http://qubic-server:4000/api/v1
     ports:
       - "127.0.0.1:6000:3000"
     environment:
-      NODE_ENV: development
-      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:6001/api/v1}
+      NODE_ENV: production
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in the root .env}
       API_INTERNAL_BASE_URL: http://qubic-server:4000/api/v1
       AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-admin_session}
-      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in the root .env}
       NEXT_REVALIDATE_SECONDS: ${NEXT_REVALIDATE_SECONDS:-60}
     depends_on:
       qubic-server:
         condition: service_healthy
-    command:
-      ["pnpm", "exec", "next", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
-    volumes:
-      - ./travel-website:/app
-      - website_node_modules:/app/node_modules
-      - website_next:/app/.next
     restart: unless-stopped
 
   qubic-admin:
     build:
       context: ./travel-admin
       dockerfile: Dockerfile
-      target: development
+      target: production
       args:
-        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:6001/api/v1}
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in the root .env}
     ports:
       - "127.0.0.1:6002:3000"
     environment:
-      NODE_ENV: development
-      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:6001/api/v1}
+      NODE_ENV: production
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in the root .env}
       API_INTERNAL_BASE_URL: http://qubic-server:4000/api/v1
+      AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-admin_session}
     depends_on:
       qubic-server:
         condition: service_healthy
-    command:
-      ["pnpm", "exec", "next", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
-    volumes:
-      - ./travel-admin:/app
-      - admin_node_modules:/app/node_modules
-      - admin_next:/app/.next
     restart: unless-stopped
 
 volumes:
   postgres_data:
-  api_node_modules:
   api_uploads:
-  website_node_modules:
-  website_next:
-  admin_node_modules:
-  admin_next:
