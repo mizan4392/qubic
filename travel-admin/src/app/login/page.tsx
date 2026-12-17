@@ -15,6 +15,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [feedback, setFeedback] = useState<LoginFeedback | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isHydrated, setIsHydrated] = useState(false);
 
   useEffect(() => {
     const error = new URLSearchParams(window.location.search).get("error");
@@ -25,6 +26,7 @@ export default function LoginPage() {
           "Your login was accepted, but the admin app could not verify the session. Check the API cookie domain and cookie name settings.",
       });
     }
+    setIsHydrated(true);
   }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -135,10 +137,12 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !isHydrated}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-brand-600 px-4 text-sm font-semibold text-white transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting
+            {!isHydrated
+              ? "Preparing sign-in…"
+              : isSubmitting
               ? feedback?.type === "success"
                 ? "Opening admin…"
                 : "Signing in…"
