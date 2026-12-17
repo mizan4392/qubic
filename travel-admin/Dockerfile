@@ -16,7 +16,7 @@ RUN test -n "$NEXT_PUBLIC_API_BASE_URL" || \
     (echo "NEXT_PUBLIC_API_BASE_URL build argument is required" >&2 && exit 1)
 ENV NODE_ENV=production
 COPY . .
-RUN pnpm run build
+RUN mkdir -p public && pnpm run build
 
 FROM node:22-bookworm-slim AS production
 ENV NODE_ENV=production
