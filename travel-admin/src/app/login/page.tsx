@@ -32,16 +32,23 @@ export default function LoginPage() {
     setFeedback(null);
     setIsSubmitting(true);
 
+    let failedAt: "login" | "session verification" = "login";
     try {
       await ADMIN_API.login({ email: email.trim(), password });
+      failedAt = "session verification";
       await ADMIN_API.me();
       setFeedback({
         type: "success",
         message: "Signed in successfully. Opening the admin panel…",
       });
       await new Promise<void>((resolve) => window.setTimeout(resolve, 700));
-      // window.location.replace("/admin/dashboard");
+      window.location.replace("/admin/dashboard");
     } catch (cause) {
+      console.error("[admin-auth] Login flow failed", {
+        step: failedAt,
+        status: cause instanceof ApiError ? cause.status : undefined,
+        error: cause instanceof Error ? cause.message : "Unknown error",
+      });
       const message =
         cause instanceof ApiError
           ? cause.message

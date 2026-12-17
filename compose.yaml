@@ -2,7 +2,7 @@ name: qubic-travel
 
 x-api-environment: &api-environment
   NODE_ENV: development
-  PORT: "6001"
+  PORT: "4000"
   API_PREFIX: api
   API_VERSION: "1"
   DB_HOST: qubic-db
@@ -11,12 +11,12 @@ x-api-environment: &api-environment
   DB_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
   DB_NAME: ${POSTGRES_DB:-travel_api}
   DB_SSL: "false"
-  CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001}"
+  CORS_ORIGINS: "${CORS_ORIGINS:-http://localhost:6000,http://localhost:6002}"
   AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-local-development-secret-change-before-deploy-32chars}
   AUTH_JWT_EXPIRES_IN: ${AUTH_JWT_EXPIRES_IN:-1h}
   AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-admin_session}
   AUTH_COOKIE_DOMAIN: ${AUTH_COOKIE_DOMAIN:-}
-  ADMIN_ORIGIN: ${ADMIN_ORIGIN:-http://localhost:3001}
+  ADMIN_ORIGIN: ${ADMIN_ORIGIN:-http://localhost:6002}
   UPLOADS_DIR: /app/uploads
 
 services:
@@ -93,7 +93,7 @@ services:
           "CMD",
           "node",
           "-e",
-          "fetch('http://127.0.0.1:6001/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
+          "fetch('http://127.0.0.1:' + process.env.PORT + '/api/v1/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
         ]
       interval: 10s
       timeout: 5s
@@ -110,7 +110,7 @@ services:
       - "127.0.0.1:6000:3000"
     environment:
       NODE_ENV: development
-      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000/api/v1}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:6001/api/v1}
       API_INTERNAL_BASE_URL: http://qubic-server:4000/api/v1
       AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-admin_session}
       NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
@@ -132,12 +132,12 @@ services:
       dockerfile: Dockerfile
       target: development
       args:
-        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000/api/v1}
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:6001/api/v1}
     ports:
       - "127.0.0.1:6002:3000"
     environment:
       NODE_ENV: development
-      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:4000/api/v1}
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:6001/api/v1}
       API_INTERNAL_BASE_URL: http://qubic-server:4000/api/v1
     depends_on:
       qubic-server:

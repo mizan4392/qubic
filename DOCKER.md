@@ -13,10 +13,10 @@ Docker Engine and the Compose plugin are required.
 docker compose up --build
 ```
 
-Open the public website at <http://localhost:3000>, the admin app at
-<http://localhost:3001>, and the API docs at
-<http://localhost:4000/api/v1/docs>. The API health check is at
-<http://localhost:4000/api/v1/health>.
+Open the public website at <http://localhost:6000>, the admin app at
+<http://localhost:6002>, and the API docs at
+<http://localhost:6001/api/v1/docs>. The API health check is at
+<http://localhost:6001/api/v1/health>.
 
 Compose has local-only database credentials and a development JWT secret so
 the stack can start without extra setup. To customize them, copy `.env.example`
@@ -30,7 +30,7 @@ database `travel_api`, user `postgres`, and the `POSTGRES_PASSWORD` from the
 root `.env` (defaults to `postgres` for local development only).
 
 Set `NEXT_PUBLIC_API_BASE_URL` in the root `.env` to choose the browser-facing
-API URL; it defaults to `http://localhost:4000/api/v1` for local development.
+API URL; it defaults to `http://localhost:6001/api/v1` for local development.
 Compose passes this value into the admin image build and both apps at runtime.
 Both Next.js apps use `API_INTERNAL_BASE_URL` for server-side requests so those
 requests use the Compose network rather than the browser's `localhost`.
@@ -40,6 +40,28 @@ domain, set `AUTH_COOKIE_DOMAIN` on the API to that shared parent domain (for
 example, `.mizan-dev.com`) so the admin server can read the API session cookie.
 Also include the exact admin origin in the API's `CORS_ORIGINS`. Leave the
 cookie domain empty for local development.
+
+If login succeeds but the admin panel does not open, check the browser
+Developer Tools **Console** and **Network** tabs for the `[admin-auth]` login
+step and API response status. For server-side session verification errors,
+inspect the container logs:
+
+```sh
+docker compose -f compose.yaml -f compose.production.yaml logs --tail=100 qubic-admin qubic-server
+```
+
+Confirm that the `NEXT_PUBLIC_API_BASE_URL` build-time value points to the
+public HTTPS API address and that the API's `CORS_ORIGINS`,
+`AUTH_COOKIE_DOMAIN`, and `AUTH_COOKIE_NAME` match the deployed admin/API
+domains and cookie settings.
+
+The base Compose file is for development and runs Next.js with `next dev`, which
+opens Next.js's hot-reload WebSocket. For deployment, use the production
+override so the frontends and API run their built production targets instead:
+
+```sh
+docker compose -f compose.yaml -f compose.production.yaml up --build -d
+```
 
 ## Development workflow
 

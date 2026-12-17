@@ -1,0 +1,33 @@
+services:
+  qubic-server:
+    build:
+      target: production
+    environment:
+      NODE_ENV: production
+      PORT: "4000"
+    command: !reset null
+    volumes: !override
+      - api_uploads:/app/uploads
+
+  qubic-client:
+    build:
+      target: production
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in the root .env}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?Set NEXT_PUBLIC_SITE_URL in the root .env}
+        API_INTERNAL_BASE_URL: http://qubic-server:4000/api/v1
+    environment:
+      NODE_ENV: production
+    command: !reset null
+    volumes: !reset []
+
+  qubic-admin:
+    build:
+      target: production
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:?Set NEXT_PUBLIC_API_BASE_URL in the root .env}
+    environment:
+      NODE_ENV: production
+      AUTH_COOKIE_NAME: ${AUTH_COOKIE_NAME:-admin_session}
+    command: !reset null
+    volumes: !reset []

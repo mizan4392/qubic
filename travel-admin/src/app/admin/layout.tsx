@@ -66,12 +66,19 @@ export default async function ProtectedAdminLayout({
       if (isCurrentAdmin(currentAdmin)) {
         admin = currentAdmin;
       } else {
+        console.error("[admin-auth] Session verification returned an invalid response");
         verificationFailed = true;
       }
     } else {
+      console.error("[admin-auth] Session verification failed", {
+        status: response.status,
+      });
       verificationFailed = true;
     }
-  } catch {
+  } catch (error) {
+    console.error("[admin-auth] Could not reach the API to verify the session", {
+      error: error instanceof Error ? error.message : "Unknown error",
+    });
     verificationFailed = true;
   }
 
