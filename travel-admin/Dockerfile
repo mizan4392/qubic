@@ -11,11 +11,6 @@ FROM base AS dependencies
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
-FROM dependencies AS development
-COPY . .
-EXPOSE 3000
-CMD ["pnpm", "exec", "next", "dev", "--hostname", "0.0.0.0", "--port", "3000"]
-
 FROM dependencies AS build
 RUN test -n "$NEXT_PUBLIC_API_BASE_URL" || \
     (echo "NEXT_PUBLIC_API_BASE_URL build argument is required" >&2 && exit 1)

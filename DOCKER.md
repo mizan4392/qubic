@@ -1,8 +1,9 @@
 # Docker deployment and local development
 
-The default Compose configuration builds and runs production images. It does
-not run Next.js development servers or their hot-reload WebSocket. Local
-development settings are isolated in `compose.development.yaml`.
+The default Compose configuration builds and runs production images. The admin
+always uses the production server; Next.js hot-reload WebSockets are not used
+by its login flow. Local development settings are isolated in
+`compose.development.yaml`.
 
 ## Production deployment
 
@@ -50,8 +51,24 @@ docker compose -f compose.yaml -f compose.development.yaml up --build
 
 Open the public website at <http://localhost:6000>, the admin app at
 <http://localhost:6002>, API docs at <http://localhost:6001/api/v1/docs>, and
-the API health check at <http://localhost:6001/api/v1/health>. Only this
-development configuration runs `next dev` and its HMR WebSocket.
+the API health check at <http://localhost:6001/api/v1/health>. The public
+website uses `next dev` and HMR in this configuration. The admin has no
+development/HMR target or script; it always uses its production image.
+
+Because the admin does not bind-mount its source or run `next dev`, rebuild it
+after local admin code changes:
+
+```sh
+docker compose -f compose.yaml -f compose.development.yaml up --build -d qubic-admin
+```
+
+To run the admin directly on the host without Docker, configure
+`NEXT_PUBLIC_API_BASE_URL`, then build and start it:
+
+```sh
+pnpm --dir travel-admin build
+pnpm --dir travel-admin start
+```
 
 The local defaults use a PostgreSQL database named `travel_api` and expose it
 to host tools at `127.0.0.1:5433`. Change `POSTGRES_HOST_PORT` in `.env` to
