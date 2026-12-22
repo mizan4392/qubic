@@ -44,7 +44,7 @@ async function bootstrap(): Promise<void> {
   // Only the explicitly configured website/admin origins may call this API.
   app.enableCors({
     origin: "*",
-    credentials: true,
+    credentials: false,
     methods: ["GET", "HEAD", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
   });
 
