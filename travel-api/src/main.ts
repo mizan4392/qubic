@@ -43,9 +43,10 @@ async function bootstrap(): Promise<void> {
 
   // Only the explicitly configured website/admin origins may call this API.
   app.enableCors({
-    origin: "*",
-    credentials: false,
+    origin: corsOrigins,
+    credentials: true,
     methods: ["GET", "HEAD", "POST", "PATCH", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   });
 
   // Every route lives under /<apiPrefix>/v<apiVersion> so the contract can
