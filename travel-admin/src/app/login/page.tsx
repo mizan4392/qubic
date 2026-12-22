@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { ShieldCheck } from "lucide-react";
 import { ADMIN_API } from "@/lib/api/admin";
 import { ApiError } from "@/lib/api/client";
+import { useRouter } from "next/dist/client/components/navigation";
 
 type LoginFeedback = {
   type: "error" | "success";
@@ -15,6 +16,8 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [feedback, setFeedback] = useState<LoginFeedback | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const router = useRouter();
 
   useEffect(() => {
     const error = new URLSearchParams(window.location.search).get("error");
@@ -42,7 +45,7 @@ export default function LoginPage() {
         message: "Signed in successfully. Opening the admin panel…",
       });
       await new Promise<void>((resolve) => window.setTimeout(resolve, 700));
-      window.location.replace("/admin/dashboard");
+      router.push("/admin/dashboard");
     } catch (cause) {
       console.error("[admin-auth] Login flow failed", {
         step: failedAt,
